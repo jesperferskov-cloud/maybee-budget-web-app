@@ -1,0 +1,8 @@
+{
+  "name": "maybee budget — Lokal-først budget & scenarieplanlægning",
+  "description": "Nøgternt, lokal-først budgetværktøj til privatøkonomi og virksomhed — udforsk scenarier, startsaldo, saldooverførsler og likviditet direkte på din enhed.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

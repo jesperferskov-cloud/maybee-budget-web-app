@@ -1,0 +1,169 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-canvas: #F8FAFC;
+  --color-surface: #FFFFFF;
+  --color-surface-subtle: #F1F5F9;
+  --color-border-hairline: #E2E8F0;
+  --color-border-strong: #CBD5E1;
+
+  --color-ink: #0F172A;
+  --color-ink-secondary: #475569;
+  --color-ink-muted: #64748B;
+
+  --color-navy-action: #0F172A;
+  --color-navy-action-hover: #1E293B;
+
+  --color-domain-personal: #6B5E4F;
+  --color-domain-personal-tint: #F7F5F2;
+  --color-domain-smb: #3A4C86;
+  --color-domain-smb-tint: #F2F4FA;
+
+  --color-emerald-accent: #157A5B;
+  --color-emerald-tint: #EDF7F3;
+  --color-indigo-accent: #3A4C86;
+  --color-indigo-tint: #F2F4FA;
+  --color-amber-accent: #A65F14;
+  --color-rose-accent: #B42840;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  button,
+  [role="button"] {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid #3A4C86;
+    outline-offset: 2px;
+  }
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+@keyframes stickyBarEnter {
+  from {
+    opacity: 0;
+    transform: translateY(-2px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.sticky-bar-enter {
+  animation: stickyBarEnter 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sticky-bar-enter {
+    animation: none;
+  }
+}
+
+@media print {
+  @page {
+    size: A4 landscape;
+    margin: 0;
+  }
+
+  html,
+  body {
+    background: #FFFFFF !important;
+    color: #0F172A !important;
+    font-size: 9.5px !important;
+    print-color-adjust: exact !important;
+    -webkit-print-color-adjust: exact !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  /* Hide entire interactive web app chrome, navbars, AI strips, and modals */
+  .app-screen-shell,
+  .no-print,
+  nav,
+  footer.no-print,
+  input[type="range"] {
+    display: none !important;
+  }
+
+  /* Display ONLY the dedicated executive bank-advisor PDF report */
+  .bank-print-report {
+    display: block !important;
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #FFFFFF !important;
+    color: #0F172A !important;
+  }
+
+  .print-page-section {
+    padding: 10mm 11mm 10mm 11mm !important;
+    box-sizing: border-box !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .print-page-break-before {
+    padding: 10mm 11mm 10mm 11mm !important;
+    box-sizing: border-box !important;
+    box-decoration-break: clone !important;
+    -webkit-box-decoration-break: clone !important;
+    break-before: page !important;
+    page-break-before: always !important;
+  }
+
+  .bank-print-table {
+    width: 100% !important;
+    border-collapse: collapse !important;
+    table-layout: fixed !important;
+  }
+
+  .bank-print-table thead {
+    display: table-header-group !important;
+  }
+
+  .bank-print-table tr {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  .bank-print-table th,
+  .bank-print-table td {
+    padding: 3.5px 4.5px !important;
+    font-size: 8.5px !important;
+    line-height: 1.25 !important;
+    vertical-align: middle !important;
+    font-variant-numeric: tabular-nums lining-nums !important;
+  }
+
+  .bank-print-table th:first-child,
+  .bank-print-table td:first-child {
+    width: 19% !important;
+    padding-left: 7px !important;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .bank-print-table th:last-child,
+  .bank-print-table td:last-child {
+    padding-right: 7px !important;
+  }
+}
+
