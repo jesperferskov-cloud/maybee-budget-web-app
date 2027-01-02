@@ -122,15 +122,15 @@ const CsvMappingSelect: React.FC<CsvMappingSelectProps> = ({
         aria-expanded={isOpen}
         aria-label={ariaLabel}
         onClick={onToggle}
-        className={`w-full h-8 px-2.5 inline-flex items-center justify-between gap-2 rounded-md border text-[12px] text-left bg-[#FFFFFF] text-[#0F172A] transition-colors ${
+        className={`w-full h-8 px-2.5 inline-flex items-center justify-between gap-2 rounded-md border text-[12px] text-left bg-[#FFFFFF] dark:bg-[#111827] text-[#0F172A] dark:text-[#F1F5F9] transition-colors ${
           isOpen
-            ? 'border-[#0F172A] ring-1 ring-[#0F172A]/10'
-            : 'border-[#CBD5E1] hover:border-[#94A3B8]'
+            ? 'border-[#0F172A] dark:border-[#94A3B8] ring-1 ring-[#0F172A]/10 dark:ring-[#F1F5F9]/15'
+            : 'border-[#CBD5E1] dark:border-[#334155] hover:border-[#94A3B8] dark:hover:border-[#475569]'
         }`}
       >
         <span className="truncate">{selectedOption?.label ?? ''}</span>
         <ChevronDown
-          className={`w-3.5 h-3.5 text-[#64748B] shrink-0 transition-transform duration-150 motion-reduce:transition-none ${
+          className={`w-3.5 h-3.5 text-[#64748B] dark:text-[#94A3B8] shrink-0 transition-transform duration-150 motion-reduce:transition-none ${
             isOpen ? 'rotate-180' : ''
           }`}
         />
@@ -140,7 +140,7 @@ const CsvMappingSelect: React.FC<CsvMappingSelectProps> = ({
         <ul
           role="listbox"
           aria-labelledby={id}
-          className="absolute left-0 right-0 top-full mt-1 z-20 max-h-44 overflow-y-auto rounded-md border border-[#CBD5E1] bg-[#FFFFFF] py-1 shadow-md"
+          className="absolute left-0 right-0 top-full mt-1 z-20 max-h-44 overflow-y-auto rounded-md border border-[#CBD5E1] dark:border-[#334155] bg-[#FFFFFF] dark:bg-[#111827] py-1 shadow-md"
         >
           {options.map((opt) => {
             const active = opt.value === value;
@@ -154,12 +154,12 @@ const CsvMappingSelect: React.FC<CsvMappingSelectProps> = ({
                   }}
                   className={`w-full px-2.5 py-1.5 text-left text-[12px] flex items-center justify-between gap-2 transition-colors ${
                     active
-                      ? 'bg-[#F1F5F9] font-medium text-[#0F172A]'
-                      : 'text-[#334155] hover:bg-[#F8FAFC] hover:text-[#0F172A]'
+                      ? 'bg-[#F1F5F9] dark:bg-[#1E293B] font-medium text-[#0F172A] dark:text-[#F1F5F9]'
+                      : 'text-[#334155] dark:text-[#CBD5E1] hover:bg-[#F8FAFC] dark:hover:bg-[#1E293B]/70 hover:text-[#0F172A] dark:hover:text-[#F1F5F9]'
                   }`}
                 >
                   <span className="truncate">{opt.label}</span>
-                  {active && <Check className="w-3.5 h-3.5 text-[#0F172A] shrink-0" />}
+                  {active && <Check className="w-3.5 h-3.5 text-[#0F172A] dark:text-[#F1F5F9] shrink-0" />}
                 </button>
               </li>
             );
@@ -901,24 +901,24 @@ export const ImportCsvModal: React.FC<ImportCsvModalProps> = ({
 
   return (
     <div
-      className="no-print fixed inset-0 z-50 bg-[#0F172A]/40 flex items-center justify-center p-4"
+      className="no-print fixed inset-0 z-50 bg-[#0F172A]/40 dark:bg-black/60 flex items-center justify-center p-4"
       role="dialog"
       aria-modal="true"
       aria-labelledby="import-csv-title"
       onClick={onClose}
     >
       <div
-        className="bg-[#FFFFFF] border border-[#E2E8F0] rounded-lg w-full max-w-6xl flex flex-col max-h-[90vh]"
+        className="bg-[#FFFFFF] dark:bg-[#111827] border border-[#E2E8F0] dark:border-[#1E293B] rounded-lg w-full max-w-6xl flex flex-col max-h-[90vh]"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header (z-30 so body dropdowns never obscure modal chrome) */}
-        <div className="relative z-30 shrink-0 px-5 py-4 bg-[#FFFFFF] border-b border-[#E2E8F0] rounded-t-lg flex items-start justify-between gap-4">
+        <div className="relative z-30 shrink-0 px-5 py-4 bg-[#FFFFFF] dark:bg-[#111827] border-b border-[#E2E8F0] dark:border-[#1E293B] rounded-t-lg flex items-start justify-between gap-4">
           <div>
-            <h2 id="import-csv-title" className="text-[15px] font-semibold text-[#0F172A]">
+            <h2 id="import-csv-title" className="text-[15px] font-semibold text-[#0F172A] dark:text-[#F1F5F9]">
               {da ? 'Importér CSV-fil' : 'Import CSV File'}
             </h2>
-            <p className="text-[12px] text-[#64748B] mt-0.5 flex items-center gap-1.5">
-              <Lock className="w-3 h-3 text-[#059669] shrink-0" />
+            <p className="text-[12px] text-[#64748B] dark:text-[#94A3B8] mt-0.5 flex items-center gap-1.5">
+              <Lock className="w-3 h-3 text-[#059669] dark:text-[#34D399] shrink-0" />
               <span>
                 {da
                   ? 'Behandles lokalt · Danske talformater (34.500,00) og Jan–Dec kolonner'
@@ -930,22 +930,22 @@ export const ImportCsvModal: React.FC<ImportCsvModalProps> = ({
             type="button"
             onClick={onClose}
             aria-label={da ? 'Luk' : 'Close modal'}
-            className="w-8 h-8 inline-flex items-center justify-center rounded-md text-[#64748B] hover:text-[#0F172A] hover:bg-[#F1F5F9]"
+            className="w-8 h-8 inline-flex items-center justify-center rounded-md text-[#64748B] dark:text-[#94A3B8] hover:text-[#0F172A] dark:hover:text-[#F1F5F9] hover:bg-[#F1F5F9] dark:hover:bg-[#1E293B]"
           >
             <X className="w-4 h-4" />
           </button>
         </div>
 
         {/* Stepper (z-30 sticky above scrolling modal body) */}
-        <div className="relative z-30 shrink-0 px-5 py-2.5 bg-[#F8FAFC] border-b border-[#E2E8F0] flex items-center gap-4 text-[12px]">
+        <div className="relative z-30 shrink-0 px-5 py-2.5 bg-[#F8FAFC] dark:bg-[#0F172A] border-b border-[#E2E8F0] dark:border-[#1E293B] flex items-center gap-4 text-[12px]">
           <div
             className={`flex items-center gap-2 font-medium whitespace-nowrap ${
-              step === 1 ? 'text-[#0F172A]' : 'text-[#059669]'
+              step === 1 ? 'text-[#0F172A] dark:text-[#F1F5F9]' : 'text-[#059669] dark:text-[#34D399]'
             }`}
           >
             <span
               className={`w-5 h-5 rounded-full inline-flex items-center justify-center text-[11px] tabular shrink-0 ${
-                step === 1 ? 'bg-[#0F172A] text-[#FFFFFF]' : 'bg-[#059669] text-[#FFFFFF]'
+                step === 1 ? 'bg-[#0F172A] dark:bg-[#F1F5F9] dark:text-[#0B1120] text-[#FFFFFF]' : 'bg-[#059669] text-[#FFFFFF]'
               }`}
             >
               {step === 2 ? <Check className="w-3 h-3" /> : '1'}
@@ -953,18 +953,18 @@ export const ImportCsvModal: React.FC<ImportCsvModalProps> = ({
             <span>{da ? 'Upload & Kolonnemapning' : 'Upload & Column Mapping'}</span>
           </div>
 
-          <span className="text-[#CBD5E1]" aria-hidden="true">
+          <span className="text-[#CBD5E1] dark:text-[#334155]" aria-hidden="true">
             /
           </span>
 
           <div
             className={`flex items-center gap-2 font-medium whitespace-nowrap ${
-              step === 2 ? 'text-[#0F172A]' : 'text-[#94A3B8]'
+              step === 2 ? 'text-[#0F172A] dark:text-[#F1F5F9]' : 'text-[#94A3B8] dark:text-[#64748B]'
             }`}
           >
             <span
               className={`w-5 h-5 rounded-full inline-flex items-center justify-center text-[11px] tabular shrink-0 ${
-                step === 2 ? 'bg-[#0F172A] text-[#FFFFFF]' : 'bg-[#E2E8F0] text-[#64748B]'
+                step === 2 ? 'bg-[#0F172A] dark:bg-[#F1F5F9] dark:text-[#0B1120] text-[#FFFFFF]' : 'bg-[#E2E8F0] dark:bg-[#1E293B] text-[#64748B] dark:text-[#94A3B8]'
               }`}
             >
               2
@@ -995,8 +995,8 @@ export const ImportCsvModal: React.FC<ImportCsvModalProps> = ({
                 onDrop={handleDropFile}
                 className={`rounded-lg border-2 border-dashed px-5 py-5 text-center transition-colors ${
                   isDraggingFile
-                    ? 'border-[#0F172A] bg-[#F1F5F9]'
-                    : 'border-[#CBD5E1] bg-[#F8FAFC] hover:border-[#94A3B8]'
+                    ? 'border-[#0F172A] dark:border-[#94A3B8] bg-[#F1F5F9] dark:bg-[#1E293B]'
+                    : 'border-[#CBD5E1] dark:border-[#334155] bg-[#F8FAFC] dark:bg-[#0F172A] hover:border-[#94A3B8] dark:hover:border-[#475569]'
                 }`}
               >
                 <input
@@ -1007,12 +1007,12 @@ export const ImportCsvModal: React.FC<ImportCsvModalProps> = ({
                   className="hidden"
                 />
 
-                <FileSpreadsheet className="w-6 h-6 text-[#475569] mx-auto" />
+                <FileSpreadsheet className="w-6 h-6 text-[#475569] dark:text-[#94A3B8] mx-auto" />
 
                 {fileName && (
-                  <div className="mt-2 text-[12px] font-medium text-[#059669]">
+                  <div className="mt-2 text-[12px] font-medium text-[#059669] dark:text-[#34D399]">
                     {da ? 'Indlæst fil:' : 'Loaded file:'}{' '}
-                    <span className="text-[#0F172A]">{fileName}</span>
+                    <span className="text-[#0F172A] dark:text-[#F1F5F9]">{fileName}</span>
                   </div>
                 )}
 
@@ -1020,7 +1020,7 @@ export const ImportCsvModal: React.FC<ImportCsvModalProps> = ({
                   <button
                     type="button"
                     onClick={() => fileInputRef.current?.click()}
-                    className="h-9 px-4 inline-flex items-center gap-2 rounded-md bg-[#0F172A] text-[12px] font-medium text-[#FFFFFF] hover:bg-[#1E293B] whitespace-nowrap"
+                    className="h-9 px-4 inline-flex items-center gap-2 rounded-md bg-[#0F172A] dark:bg-[#F1F5F9] dark:text-[#0B1120] text-[12px] font-medium text-[#FFFFFF] hover:bg-[#1E293B] dark:hover:bg-[#E2E8F0] whitespace-nowrap"
                   >
                     <Upload className="w-3.5 h-3.5" />
                     <span>
@@ -1032,11 +1032,11 @@ export const ImportCsvModal: React.FC<ImportCsvModalProps> = ({
                 </div>
 
                 {/* Subtle Secondary Text Link */}
-                <div className="mt-2.5 flex items-center justify-center gap-2 text-[11.5px] text-[#64748B]">
+                <div className="mt-2.5 flex items-center justify-center gap-2 text-[11.5px] text-[#64748B] dark:text-[#94A3B8]">
                   <button
                     type="button"
                     onClick={() => setShowPasteBox((v) => !v)}
-                    className="hover:text-[#0F172A] underline-offset-2 hover:underline transition-colors"
+                    className="hover:text-[#0F172A] dark:hover:text-[#F1F5F9] underline-offset-2 hover:underline transition-colors"
                   >
                     {showPasteBox
                       ? da
@@ -1050,17 +1050,17 @@ export const ImportCsvModal: React.FC<ImportCsvModalProps> = ({
               </div>
 
               {/* Non-Destructive Demo Budget (CSV) Strip */}
-              <div className="rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+              <div className="rounded-lg border border-[#E2E8F0] dark:border-[#1E293B] bg-[#F8FAFC] dark:bg-[#0F172A] px-4 py-3 flex flex-wrap items-center justify-between gap-3">
                 <div className="min-w-0">
-                  <div className="flex items-center gap-1.5 text-[12px] font-medium text-[#0F172A]">
-                    <Sparkles className="w-3.5 h-3.5 text-[#475569] shrink-0" />
+                  <div className="flex items-center gap-1.5 text-[12px] font-medium text-[#0F172A] dark:text-[#F1F5F9]">
+                    <Sparkles className="w-3.5 h-3.5 text-[#475569] dark:text-[#94A3B8] shrink-0" />
                     <span>
                       {da
                         ? 'Afprøv uden egne data (Demo)'
                         : 'Explore without personal data (Demo)'}
                     </span>
                   </div>
-                  <p className="text-[11px] text-[#64748B] mt-0.5">
+                  <p className="text-[11px] text-[#64748B] dark:text-[#94A3B8] mt-0.5">
                     {da
                       ? 'Opretter et separat demobudget uden at overskrive dine egne budgetter, eller hent eksempel-CSV (UTF-8).'
                       : 'Creates a separate demo budget without overwriting your own budgets, or download the sample CSV (UTF-8).'}
@@ -1074,9 +1074,9 @@ export const ImportCsvModal: React.FC<ImportCsvModalProps> = ({
                         onLoadDemoBudget();
                         onClose();
                       }}
-                      className="h-8 px-3 inline-flex items-center gap-1.5 rounded-md border border-[#CBD5E1] bg-[#F1F5F9] text-[12px] font-medium text-[#0F172A] hover:bg-[#E2E8F0] hover:border-[#94A3B8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F172A]/25 focus-visible:ring-offset-1 transition-colors whitespace-nowrap"
+                      className="h-8 px-3 inline-flex items-center gap-1.5 rounded-md border border-[#CBD5E1] dark:border-[#334155] bg-[#F1F5F9] dark:bg-[#1E293B] text-[12px] font-medium text-[#0F172A] dark:text-[#F1F5F9] hover:bg-[#E2E8F0] dark:hover:bg-[#334155] hover:border-[#94A3B8] dark:hover:border-[#475569] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F172A]/25 dark:focus-visible:ring-[#93A8E8]/40 focus-visible:ring-offset-1 transition-colors whitespace-nowrap"
                     >
-                      <FileSpreadsheet className="w-3.5 h-3.5 text-[#334155]" />
+                      <FileSpreadsheet className="w-3.5 h-3.5 text-[#334155] dark:text-[#CBD5E1]" />
                       <span>
                         {da
                           ? 'Indlæs eksempelbudget (Demo)'
@@ -1087,9 +1087,9 @@ export const ImportCsvModal: React.FC<ImportCsvModalProps> = ({
                   <button
                     type="button"
                     onClick={() => downloadDemoBudgetCsv(language, currency, eurRate)}
-                    className="h-8 px-3 inline-flex items-center gap-1.5 rounded-md border border-[#CBD5E1] bg-[#FFFFFF] text-[12px] font-medium text-[#0F172A] hover:bg-[#F1F5F9] hover:border-[#94A3B8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F172A]/25 focus-visible:ring-offset-1 transition-colors whitespace-nowrap"
+                    className="h-8 px-3 inline-flex items-center gap-1.5 rounded-md border border-[#CBD5E1] dark:border-[#334155] bg-[#FFFFFF] dark:bg-[#111827] text-[12px] font-medium text-[#0F172A] dark:text-[#F1F5F9] hover:bg-[#F1F5F9] dark:hover:bg-[#1E293B] hover:border-[#94A3B8] dark:hover:border-[#475569] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F172A]/25 dark:focus-visible:ring-[#93A8E8]/40 focus-visible:ring-offset-1 transition-colors whitespace-nowrap"
                   >
-                    <Download className="w-3.5 h-3.5 text-[#475569]" />
+                    <Download className="w-3.5 h-3.5 text-[#475569] dark:text-[#94A3B8]" />
                     <span>{da ? 'Hent eksempel-CSV' : 'Download sample CSV'}</span>
                   </button>
                 </div>
@@ -1099,7 +1099,7 @@ export const ImportCsvModal: React.FC<ImportCsvModalProps> = ({
                 <div>
                   <label
                     htmlFor="raw-csv-paste"
-                    className="block text-[12px] font-medium text-[#475569] mb-1"
+                    className="block text-[12px] font-medium text-[#475569] dark:text-[#94A3B8] mb-1"
                   >
                     {da
                       ? 'Indsæt CSV-tekst (overskrifter på linje 1)'
@@ -1120,36 +1120,36 @@ export const ImportCsvModal: React.FC<ImportCsvModalProps> = ({
                         ? 'Kategori;Jan;Feb;Mar\nLøn;0,00;0,00;0,00\nHusleje;0,00;0,00;0,00'
                         : 'Category;Jan;Feb;Mar\nSalary;0.00;0.00;0.00\nRent;0.00;0.00;0.00'
                     }
-                    className="w-full p-2.5 text-[12px] font-mono bg-[#FFFFFF] border border-[#CBD5E1] rounded-md text-[#0F172A]"
+                    className="w-full p-2.5 text-[12px] font-mono bg-[#FFFFFF] dark:bg-[#111827] border border-[#CBD5E1] dark:border-[#334155] rounded-md text-[#0F172A] dark:text-[#F1F5F9]"
                   />
                 </div>
               )}
 
               {errorMsg && (
-                <div className="text-[12px] text-[#BE123C] bg-[#FFF1F2] border border-[#FECDD3] rounded-md px-3 py-2">
+                <div className="text-[12px] text-[#BE123C] dark:text-[#FB7185] bg-[#FFF1F2] dark:bg-[#3B111C]/55 border border-[#FECDD3] dark:border-[#6B1D30] rounded-md px-3 py-2">
                   {errorMsg}
                 </div>
               )}
 
               {/* Column Mapping Panel */}
               {parsedCsv && (
-                <div className="border border-[#E2E8F0] rounded-lg p-4 flex flex-col gap-4 bg-[#FFFFFF]">
-                  <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#F1F5F9]">
+                <div className="border border-[#E2E8F0] dark:border-[#1E293B] rounded-lg p-4 flex flex-col gap-4 bg-[#FFFFFF] dark:bg-[#111827]">
+                  <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#F1F5F9] dark:border-[#1E293B]">
                     <div>
-                      <h3 className="text-[13px] font-semibold text-[#0F172A]">
+                      <h3 className="text-[13px] font-semibold text-[#0F172A] dark:text-[#F1F5F9]">
                         {da ? 'Map CSV-kolonner' : 'Map CSV Columns'}
                       </h3>
-                      <p className="text-[12px] text-[#64748B] mt-0.5 tabular">
+                      <p className="text-[12px] text-[#64748B] dark:text-[#94A3B8] mt-0.5 tabular">
                         {parsedCsv.detectedFormat === 'matrix_12m' ? (
                           <>
-                            <span className="text-[#059669] font-medium">
+                            <span className="text-[#059669] dark:text-[#34D399] font-medium">
                               {da
                                 ? `12-måneders oversigt genkendt (${detectedMonthlyCount} mdr.)`
                                 : `12-month overview detected (${detectedMonthlyCount} mo)`}
                             </span>
                             {parsedCsv.skippedPreambleLines > 0 && (
                               <>
-                                <span className="mx-1.5 text-[#CBD5E1]">·</span>
+                                <span className="mx-1.5 text-[#CBD5E1] dark:text-[#334155]">·</span>
                                 <span>
                                   {da
                                     ? `Sprang ${parsedCsv.skippedPreambleLines} top-/KPI-linjer over`
@@ -1157,7 +1157,7 @@ export const ImportCsvModal: React.FC<ImportCsvModalProps> = ({
                                 </span>
                               </>
                             )}
-                            <span className="mx-1.5 text-[#CBD5E1]">·</span>
+                            <span className="mx-1.5 text-[#CBD5E1] dark:text-[#334155]">·</span>
                             <span>
                               {da
                                 ? `${step1Preview.activeCount} budgetposter`
@@ -1165,7 +1165,7 @@ export const ImportCsvModal: React.FC<ImportCsvModalProps> = ({
                             </span>
                             {step1Preview.summaryCount > 0 && (
                               <>
-                                <span className="mx-1.5 text-[#CBD5E1]">·</span>
+                                <span className="mx-1.5 text-[#CBD5E1] dark:text-[#334155]">·</span>
                                 <span>
                                   {da
                                     ? `${step1Preview.summaryCount} sumrækker fravælges`
@@ -1179,7 +1179,7 @@ export const ImportCsvModal: React.FC<ImportCsvModalProps> = ({
                             {da
                               ? `Fandt ${parsedCsv.headers.length} kolonner · ${parsedCsv.rows.length} rækker · Skilletegn: `
                               : `Detected ${parsedCsv.headers.length} columns · ${parsedCsv.rows.length} rows · Delimiter: `}
-                            <strong className="font-medium text-[#0F172A]">
+                            <strong className="font-medium text-[#0F172A] dark:text-[#F1F5F9]">
                               {parsedCsv.delimiter === ';'
                                 ? da
                                   ? 'Semikolon (;)'
@@ -1197,20 +1197,20 @@ export const ImportCsvModal: React.FC<ImportCsvModalProps> = ({
                   </div>
 
                   {/* Compact Pre-Import Summary Strip (categories, months mapped, skipped summary rows, currency) */}
-                  <div className="grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-[#E2E8F0] rounded-md border border-[#E2E8F0] bg-[#F8FAFC] text-[11.5px]">
+                  <div className="grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-[#E2E8F0] dark:divide-[#1E293B] rounded-md border border-[#E2E8F0] dark:border-[#1E293B] bg-[#F8FAFC] dark:bg-[#0F172A] text-[11.5px]">
                     <div className="px-3 py-2 min-w-0">
-                      <div className="text-[10.5px] font-medium text-[#64748B]">
+                      <div className="text-[10.5px] font-medium text-[#64748B] dark:text-[#94A3B8]">
                         {da ? 'Kategorier fundet' : 'Detected categories'}
                       </div>
-                      <div className="mt-0.5 font-semibold text-[#0F172A] tabular">
+                      <div className="mt-0.5 font-semibold text-[#0F172A] dark:text-[#F1F5F9] tabular">
                         {step1Preview.detectedCategories.length}{' '}
                         {da ? 'kategorier' : 'categories'}{' '}
-                        <span className="font-normal text-[#64748B]">
+                        <span className="font-normal text-[#64748B] dark:text-[#94A3B8]">
                           · {step1Preview.activeCount} {da ? 'poster' : 'lines'}
                         </span>
                       </div>
                       {step1Preview.detectedCategories.length > 0 && (
-                        <div className="mt-0.5 text-[10.5px] text-[#64748B] truncate">
+                        <div className="mt-0.5 text-[10.5px] text-[#64748B] dark:text-[#94A3B8] truncate">
                           {step1Preview.detectedCategories.slice(0, 3).join(', ')}
                           {step1Preview.detectedCategories.length > 3 ? '…' : ''}
                         </div>
@@ -1218,10 +1218,10 @@ export const ImportCsvModal: React.FC<ImportCsvModalProps> = ({
                     </div>
 
                     <div className="px-3 py-2 min-w-0">
-                      <div className="text-[10.5px] font-medium text-[#64748B]">
+                      <div className="text-[10.5px] font-medium text-[#64748B] dark:text-[#94A3B8]">
                         {da ? 'Måneder mappet' : 'Months mapped'}
                       </div>
-                      <div className="mt-0.5 font-semibold text-[#0F172A] tabular">
+                      <div className="mt-0.5 font-semibold text-[#0F172A] dark:text-[#F1F5F9] tabular">
                         {isMonthlyOverview
                           ? da
                             ? `${detectedMonthlyCount} mdr. (12-mdr. matrix)`
@@ -1230,7 +1230,7 @@ export const ImportCsvModal: React.FC<ImportCsvModalProps> = ({
                           ? `${step1Preview.mappedMonthIndices.length} mdr. (flad liste)`
                           : `${step1Preview.mappedMonthIndices.length} mo (flat list)`}
                       </div>
-                      <div className="mt-0.5 text-[10.5px] text-[#64748B] truncate">
+                      <div className="mt-0.5 text-[10.5px] text-[#64748B] dark:text-[#94A3B8] truncate">
                         {step1Preview.mappedMonthIndices.length === 12
                           ? `${monthShort[0]}–${monthShort[11]} (${workspace.annualPlan.year})`
                           : step1Preview.mappedMonthIndices.length > 0
@@ -1242,12 +1242,12 @@ export const ImportCsvModal: React.FC<ImportCsvModalProps> = ({
                     </div>
 
                     <div className="px-3 py-2 min-w-0">
-                      <div className="text-[10.5px] font-medium text-[#64748B]">
+                      <div className="text-[10.5px] font-medium text-[#64748B] dark:text-[#94A3B8]">
                         {da ? 'Sumrækker sprunget over' : 'Summary rows skipped'}
                       </div>
-                      <div className="mt-0.5 font-semibold text-[#0F172A] tabular">
+                      <div className="mt-0.5 font-semibold text-[#0F172A] dark:text-[#F1F5F9] tabular">
                         {step1Preview.summaryCount > 0 ? (
-                          <span className="text-[#059669]">
+                          <span className="text-[#059669] dark:text-[#34D399]">
                             {step1Preview.summaryCount}{' '}
                             {da ? 'fravalgt automatisk' : 'auto-skipped'}
                           </span>
@@ -1255,7 +1255,7 @@ export const ImportCsvModal: React.FC<ImportCsvModalProps> = ({
                           <span>{da ? '0 fundet' : '0 detected'}</span>
                         )}
                       </div>
-                      <div className="mt-0.5 text-[10.5px] text-[#64748B] truncate">
+                      <div className="mt-0.5 text-[10.5px] text-[#64748B] dark:text-[#94A3B8] truncate">
                         {step1Preview.summaryLabels.length > 0
                           ? step1Preview.summaryLabels.slice(0, 2).join(', ') +
                             (step1Preview.summaryLabels.length > 2 ? '…' : '')
@@ -1266,10 +1266,10 @@ export const ImportCsvModal: React.FC<ImportCsvModalProps> = ({
                     </div>
 
                     <div className="px-3 py-2 min-w-0">
-                      <div className="flex items-center justify-between gap-1.5 text-[10.5px] font-medium text-[#64748B]">
+                      <div className="flex items-center justify-between gap-1.5 text-[10.5px] font-medium text-[#64748B] dark:text-[#94A3B8]">
                         <span>{da ? 'Valuta i filen' : 'File currency'}</span>
                         {parsedCsv.detectedCurrency && (
-                          <span className="text-[#059669]">
+                          <span className="text-[#059669] dark:text-[#34D399]">
                             {da ? 'Auto' : 'Auto'}
                           </span>
                         )}
@@ -1284,15 +1284,15 @@ export const ImportCsvModal: React.FC<ImportCsvModalProps> = ({
                               onClick={() => setSourceCurrency(code)}
                               className={`h-6 px-2 rounded text-[11px] font-medium border transition-colors ${
                                 active
-                                  ? 'bg-[#0F172A] border-[#0F172A] text-[#FFFFFF]'
-                                  : 'bg-[#FFFFFF] border-[#CBD5E1] text-[#475569] hover:text-[#0F172A]'
+                                  ? 'bg-[#0F172A] dark:bg-[#F1F5F9] dark:text-[#0B1120] border-[#0F172A] dark:border-[#94A3B8] text-[#FFFFFF]'
+                                  : 'bg-[#FFFFFF] dark:bg-[#111827] border-[#CBD5E1] dark:border-[#334155] text-[#475569] dark:text-[#94A3B8] hover:text-[#0F172A] dark:hover:text-[#F1F5F9]'
                               }`}
                             >
                               {code}
                             </button>
                           );
                         })}
-                        <span className="text-[10.5px] text-[#64748B] truncate ml-1">
+                        <span className="text-[10.5px] text-[#64748B] dark:text-[#94A3B8] truncate ml-1">
                           {sourceCurrency === 'EUR'
                             ? `1 EUR = ${eurRate.toFixed(2)}`
                             : da
@@ -1309,7 +1309,7 @@ export const ImportCsvModal: React.FC<ImportCsvModalProps> = ({
                     <div>
                       <label
                         htmlFor="map-desc"
-                        className="block text-[12px] font-medium text-[#0F172A] mb-1"
+                        className="block text-[12px] font-medium text-[#0F172A] dark:text-[#F1F5F9] mb-1"
                       >
                         {da ? 'Titel / Beskrivelse' : 'Title / Description'}
                       </label>
@@ -1332,7 +1332,7 @@ export const ImportCsvModal: React.FC<ImportCsvModalProps> = ({
                           label: h,
                         }))}
                       />
-                      <p className="mt-1 text-[11px] text-[#64748B] truncate">
+                      <p className="mt-1 text-[11px] text-[#64748B] dark:text-[#94A3B8] truncate">
                         {da
                           ? 'Navn på postering eller budgetlinje.'
                           : 'Transaction or budget line name.'}
@@ -1343,7 +1343,7 @@ export const ImportCsvModal: React.FC<ImportCsvModalProps> = ({
                     <div>
                       <label
                         htmlFor="map-amount"
-                        className="block text-[12px] font-medium text-[#0F172A] mb-1"
+                        className="block text-[12px] font-medium text-[#0F172A] dark:text-[#F1F5F9] mb-1"
                       >
                         {da ? 'Beløb' : 'Amount'}
                       </label>
@@ -1388,7 +1388,7 @@ export const ImportCsvModal: React.FC<ImportCsvModalProps> = ({
                           })),
                         ]}
                       />
-                      <p className="mt-1 text-[11px] text-[#64748B] truncate">
+                      <p className="mt-1 text-[11px] text-[#64748B] dark:text-[#94A3B8] truncate">
                         {da
                           ? 'Enkelt beløbskolonne eller 12-mdr. kolonner.'
                           : 'Single amount column or Jan–Dec columns.'}
@@ -1400,7 +1400,7 @@ export const ImportCsvModal: React.FC<ImportCsvModalProps> = ({
                       <div className="flex items-center justify-between gap-2 mb-1">
                         <label
                           htmlFor="map-date"
-                          className="block text-[12px] font-medium text-[#0F172A]"
+                          className="block text-[12px] font-medium text-[#0F172A] dark:text-[#F1F5F9]"
                         >
                           {da ? 'Dato' : 'Date'}
                         </label>
@@ -1411,7 +1411,7 @@ export const ImportCsvModal: React.FC<ImportCsvModalProps> = ({
                               setOpenDropdownId(null);
                               setManualDateSelectOpen((v) => !v);
                             }}
-                            className="text-[11px] font-medium text-[#475569] hover:text-[#0F172A] underline-offset-2 hover:underline"
+                            className="text-[11px] font-medium text-[#475569] dark:text-[#94A3B8] hover:text-[#0F172A] dark:hover:text-[#F1F5F9] underline-offset-2 hover:underline"
                           >
                             {manualDateSelectOpen
                               ? da
@@ -1425,8 +1425,8 @@ export const ImportCsvModal: React.FC<ImportCsvModalProps> = ({
                       </div>
 
                       {isMonthlyOverview ? (
-                        <div className="h-8 px-2.5 rounded-md border border-[#E2E8F0] bg-[#F8FAFC] flex items-center gap-2 text-[12px] font-medium text-[#334155]">
-                          <Calendar className="w-3.5 h-3.5 text-[#059669] shrink-0" />
+                        <div className="h-8 px-2.5 rounded-md border border-[#E2E8F0] dark:border-[#1E293B] bg-[#F8FAFC] dark:bg-[#0F172A] flex items-center gap-2 text-[12px] font-medium text-[#334155] dark:text-[#CBD5E1]">
+                          <Calendar className="w-3.5 h-3.5 text-[#059669] dark:text-[#34D399] shrink-0" />
                           <span className="truncate">
                             {da
                               ? 'Periode fra 12-mdr. kolonner'
@@ -1463,15 +1463,15 @@ export const ImportCsvModal: React.FC<ImportCsvModalProps> = ({
                           ]}
                         />
                       ) : (
-                        <div className="h-8 px-2.5 rounded-md border border-[#E2E8F0] bg-[#F8FAFC] flex items-center gap-2 text-[12px] text-[#475569]">
-                          <Calendar className="w-3.5 h-3.5 text-[#64748B] shrink-0" />
+                        <div className="h-8 px-2.5 rounded-md border border-[#E2E8F0] dark:border-[#1E293B] bg-[#F8FAFC] dark:bg-[#0F172A] flex items-center gap-2 text-[12px] text-[#475569] dark:text-[#94A3B8]">
+                          <Calendar className="w-3.5 h-3.5 text-[#64748B] dark:text-[#94A3B8] shrink-0" />
                           <span className="truncate">
                             {da ? 'Ingen datokolonne i filen' : 'No date column in file'}
                           </span>
                         </div>
                       )}
 
-                      <p className="mt-1 text-[11px] text-[#64748B] truncate">
+                      <p className="mt-1 text-[11px] text-[#64748B] dark:text-[#94A3B8] truncate">
                         {isMonthlyOverview
                           ? da
                             ? 'Måneder indlæses automatisk fra Jan–Dec kolonner.'
@@ -1490,7 +1490,7 @@ export const ImportCsvModal: React.FC<ImportCsvModalProps> = ({
                     <div>
                       <label
                         htmlFor="map-type"
-                        className="block text-[12px] font-medium text-[#0F172A] mb-1"
+                        className="block text-[12px] font-medium text-[#0F172A] dark:text-[#F1F5F9] mb-1"
                       >
                         {da ? 'Type' : 'Type'}
                       </label>
@@ -1518,7 +1518,7 @@ export const ImportCsvModal: React.FC<ImportCsvModalProps> = ({
                           })),
                         ]}
                       />
-                      <p className="mt-1 text-[11px] text-[#64748B] truncate">
+                      <p className="mt-1 text-[11px] text-[#64748B] dark:text-[#94A3B8] truncate">
                         {da
                           ? 'Indtægt eller udgift (justeres pr. række i trin 2).'
                           : 'Income or expense (editable per row in step 2).'}
@@ -1528,9 +1528,9 @@ export const ImportCsvModal: React.FC<ImportCsvModalProps> = ({
 
                   {/* Single-Month / Undated Placement Selector (when single Amount column is used) */}
                   {mapping.amountMode === 'single' && (
-                    <div className="p-3 rounded-md bg-[#F8FAFC] border border-[#E2E8F0] space-y-2.5">
+                    <div className="p-3 rounded-md bg-[#F8FAFC] dark:bg-[#0F172A] border border-[#E2E8F0] dark:border-[#1E293B] space-y-2.5">
                       <div className="flex flex-wrap items-center justify-between gap-2">
-                        <span className="text-[12px] font-medium text-[#0F172A]">
+                        <span className="text-[12px] font-medium text-[#0F172A] dark:text-[#F1F5F9]">
                           {da
                             ? 'Placering i 12-måneders budgetmatrix'
                             : 'Placement in 12-Month Budget Matrix'}
@@ -1542,8 +1542,8 @@ export const ImportCsvModal: React.FC<ImportCsvModalProps> = ({
                               onClick={() => setPlacementMode('from_date')}
                               className={`h-7 px-2.5 rounded border font-medium transition-colors whitespace-nowrap ${
                                 placementMode === 'from_date'
-                                  ? 'bg-[#0F172A] border-[#0F172A] text-[#FFFFFF]'
-                                  : 'bg-[#FFFFFF] border-[#CBD5E1] text-[#475569] hover:text-[#0F172A]'
+                                  ? 'bg-[#0F172A] dark:bg-[#F1F5F9] dark:text-[#0B1120] border-[#0F172A] dark:border-[#94A3B8] text-[#FFFFFF]'
+                                  : 'bg-[#FFFFFF] dark:bg-[#111827] border-[#CBD5E1] dark:border-[#334155] text-[#475569] dark:text-[#94A3B8] hover:text-[#0F172A] dark:hover:text-[#F1F5F9]'
                               }`}
                             >
                               {da ? 'Brug datokolonne' : 'Use date column'}
@@ -1554,8 +1554,8 @@ export const ImportCsvModal: React.FC<ImportCsvModalProps> = ({
                             onClick={() => setPlacementMode('repeat_all')}
                             className={`h-7 px-2.5 rounded border font-medium transition-colors whitespace-nowrap ${
                               placementMode === 'repeat_all'
-                                ? 'bg-[#0F172A] border-[#0F172A] text-[#FFFFFF]'
-                                : 'bg-[#FFFFFF] border-[#CBD5E1] text-[#475569] hover:text-[#0F172A]'
+                                ? 'bg-[#0F172A] dark:bg-[#F1F5F9] dark:text-[#0B1120] border-[#0F172A] dark:border-[#94A3B8] text-[#FFFFFF]'
+                                : 'bg-[#FFFFFF] dark:bg-[#111827] border-[#CBD5E1] dark:border-[#334155] text-[#475569] dark:text-[#94A3B8] hover:text-[#0F172A] dark:hover:text-[#F1F5F9]'
                             }`}
                           >
                             {da
@@ -1567,8 +1567,8 @@ export const ImportCsvModal: React.FC<ImportCsvModalProps> = ({
                             onClick={() => setPlacementMode('selected_months')}
                             className={`h-7 px-2.5 rounded border font-medium transition-colors whitespace-nowrap ${
                               placementMode === 'selected_months'
-                                ? 'bg-[#0F172A] border-[#0F172A] text-[#FFFFFF]'
-                                : 'bg-[#FFFFFF] border-[#CBD5E1] text-[#475569] hover:text-[#0F172A]'
+                                ? 'bg-[#0F172A] dark:bg-[#F1F5F9] dark:text-[#0B1120] border-[#0F172A] dark:border-[#94A3B8] text-[#FFFFFF]'
+                                : 'bg-[#FFFFFF] dark:bg-[#111827] border-[#CBD5E1] dark:border-[#334155] text-[#475569] dark:text-[#94A3B8] hover:text-[#0F172A] dark:hover:text-[#F1F5F9]'
                             }`}
                           >
                             {da ? 'Vælg specifikke måneder' : 'Choose specific months'}
@@ -1587,8 +1587,8 @@ export const ImportCsvModal: React.FC<ImportCsvModalProps> = ({
                                 onClick={() => toggleSelectedMonth(idx)}
                                 className={`h-7 px-2.5 rounded text-[11px] font-medium border transition-colors ${
                                   active
-                                    ? 'bg-[#0F172A] border-[#0F172A] text-[#FFFFFF]'
-                                    : 'bg-[#FFFFFF] border-[#CBD5E1] text-[#475569] hover:text-[#0F172A]'
+                                    ? 'bg-[#0F172A] dark:bg-[#F1F5F9] dark:text-[#0B1120] border-[#0F172A] dark:border-[#94A3B8] text-[#FFFFFF]'
+                                    : 'bg-[#FFFFFF] dark:bg-[#111827] border-[#CBD5E1] dark:border-[#334155] text-[#475569] dark:text-[#94A3B8] hover:text-[#0F172A] dark:hover:text-[#F1F5F9]'
                                 }`}
                               >
                                 {mLabel}
@@ -1602,11 +1602,11 @@ export const ImportCsvModal: React.FC<ImportCsvModalProps> = ({
 
                   {/* Optional Business VAT Column */}
                   {showVatCol && (
-                    <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-[#F1F5F9]">
+                    <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-[#F1F5F9] dark:border-[#1E293B]">
                       <div className="flex items-center gap-2">
                         <label
                           htmlFor="map-vat"
-                          className="text-[11px] font-medium text-[#475569] whitespace-nowrap"
+                          className="text-[11px] font-medium text-[#475569] dark:text-[#94A3B8] whitespace-nowrap"
                         >
                           {da ? 'Momskolonne (valgfri):' : 'VAT column (optional):'}
                         </label>
@@ -1619,7 +1619,7 @@ export const ImportCsvModal: React.FC<ImportCsvModalProps> = ({
                               vatRateIndex: Number(e.target.value),
                             }))
                           }
-                          className="h-7 px-2 text-[11px] bg-[#FFFFFF] border border-[#CBD5E1] rounded text-[#0F172A]"
+                          className="h-7 px-2 text-[11px] bg-[#FFFFFF] dark:bg-[#111827] border border-[#CBD5E1] dark:border-[#334155] rounded text-[#0F172A] dark:text-[#F1F5F9]"
                         >
                           <option value={-1}>
                             {da ? 'Standard / Automatisk' : 'Default / Auto'}
@@ -1632,12 +1632,12 @@ export const ImportCsvModal: React.FC<ImportCsvModalProps> = ({
                         </select>
                       </div>
 
-                      <label className="inline-flex items-center gap-2 text-[11.5px] text-[#475569] cursor-pointer">
+                      <label className="inline-flex items-center gap-2 text-[11.5px] text-[#475569] dark:text-[#94A3B8] cursor-pointer">
                         <input
                           type="checkbox"
                           checked={defaultVatApplicable}
                           onChange={(e) => setDefaultVatApplicable(e.target.checked)}
-                          className="rounded border-[#CBD5E1] accent-[#0F172A]"
+                          className="rounded border-[#CBD5E1] dark:border-[#334155] accent-[#0F172A] dark:accent-[#93A8E8]"
                         />
                         <span>
                           {da
@@ -1649,8 +1649,8 @@ export const ImportCsvModal: React.FC<ImportCsvModalProps> = ({
                   )}
 
                   {/* Live Parsed Sample Preview (first 4 active budget rows) */}
-                  <div className="border-t border-[#F1F5F9] pt-3">
-                    <div className="flex items-center justify-between gap-2 text-[11px] text-[#64748B] mb-2">
+                  <div className="border-t border-[#F1F5F9] dark:border-[#1E293B] pt-3">
+                    <div className="flex items-center justify-between gap-2 text-[11px] text-[#64748B] dark:text-[#94A3B8] mb-2">
                       <span className="font-medium">
                         {da
                           ? 'Forhåndsvisning af tolkede budgetposter'
@@ -1667,7 +1667,7 @@ export const ImportCsvModal: React.FC<ImportCsvModalProps> = ({
                     <div className="overflow-x-auto">
                       <table className="w-full text-left border-collapse text-[11px]">
                         <thead>
-                          <tr className="border-b border-[#E2E8F0] text-[#64748B]">
+                          <tr className="border-b border-[#E2E8F0] dark:border-[#1E293B] text-[#64748B] dark:text-[#94A3B8]">
                             <th className="py-1.5 pr-3">
                               {da ? 'Titel / Beskrivelse' : 'Title / Description'}
                             </th>
@@ -1678,7 +1678,7 @@ export const ImportCsvModal: React.FC<ImportCsvModalProps> = ({
                             </th>
                           </tr>
                         </thead>
-                        <tbody className="divide-y divide-[#F1F5F9] text-[#0F172A]">
+                        <tbody className="divide-y divide-[#F1F5F9] dark:divide-[#1E293B] text-[#0F172A] dark:text-[#F1F5F9]">
                           {step1Preview.rows.map((row) => {
                             const signedPreview =
                               row.type === 'income' ? row.amountDkk : -row.amountDkk;
@@ -1692,27 +1692,27 @@ export const ImportCsvModal: React.FC<ImportCsvModalProps> = ({
                                 </td>
                                 <td className="py-1.5 px-3 whitespace-nowrap">
                                   {row.isSummaryRow ? (
-                                    <span className="text-[#B45309]">
+                                    <span className="text-[#B45309] dark:text-[#FBBF24]">
                                       {da ? 'Sumrække (fravælges)' : 'Summary (unchecked)'}
                                     </span>
                                   ) : row.type === 'income' ? (
-                                    <span className="text-[#059669] font-medium">
+                                    <span className="text-[#059669] dark:text-[#34D399] font-medium">
                                       {da ? 'Indtægt' : 'Income'}
                                     </span>
                                   ) : (
-                                    <span className="text-[#475569] font-medium">
+                                    <span className="text-[#475569] dark:text-[#94A3B8] font-medium">
                                       {da ? 'Udgift' : 'Expense'}
                                     </span>
                                   )}
                                 </td>
-                                <td className="py-1.5 px-3 text-[#64748B] whitespace-nowrap">
+                                <td className="py-1.5 px-3 text-[#64748B] dark:text-[#94A3B8] whitespace-nowrap">
                                   {formatRowMonthSummary(row)}
                                 </td>
                                 <td
                                   className={`py-1.5 pl-3 text-right tabular font-medium whitespace-nowrap ${
                                     row.type === 'income'
-                                      ? 'text-[#059669]'
-                                      : 'text-[#0F172A]'
+                                      ? 'text-[#059669] dark:text-[#34D399]'
+                                      : 'text-[#0F172A] dark:text-[#F1F5F9]'
                                   }`}
                                 >
                                   {formatMoney(signedPreview, currency, {
@@ -1720,7 +1720,7 @@ export const ImportCsvModal: React.FC<ImportCsvModalProps> = ({
                                     signed: true,
                                   })}
                                   {row.activeMonthCount > 1 && (
-                                    <span className="text-[10px] font-normal text-[#64748B]">
+                                    <span className="text-[10px] font-normal text-[#64748B] dark:text-[#94A3B8]">
                                       /{da ? 'md.' : 'mo'}
                                     </span>
                                   )}
@@ -1738,36 +1738,36 @@ export const ImportCsvModal: React.FC<ImportCsvModalProps> = ({
           ) : (
             <>
               {/* Step 2: Summary Strip */}
-              <div className="grid grid-cols-2 sm:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-[#E2E8F0] border border-[#E2E8F0] rounded-lg bg-[#F8FAFC] text-[12px]">
+              <div className="grid grid-cols-2 sm:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-[#E2E8F0] dark:divide-[#1E293B] border border-[#E2E8F0] dark:border-[#1E293B] rounded-lg bg-[#F8FAFC] dark:bg-[#0F172A] text-[12px]">
                 <div className="px-4 py-2.5">
-                  <div className="text-[11px] text-[#64748B]">
+                  <div className="text-[11px] text-[#64748B] dark:text-[#94A3B8]">
                     {da ? 'Valgte rækker' : 'Selected Rows'}
                   </div>
-                  <div className="mt-0.5 font-semibold text-[#0F172A] tabular">
+                  <div className="mt-0.5 font-semibold text-[#0F172A] dark:text-[#F1F5F9] tabular">
                     {selectedRows.length} / {reviewRows.length}
                   </div>
                 </div>
                 <div className="px-4 py-2.5">
-                  <div className="text-[11px] text-[#64748B]">
+                  <div className="text-[11px] text-[#64748B] dark:text-[#94A3B8]">
                     {da ? 'Auto-klassificeret' : 'Auto-Classified'}
                   </div>
-                  <div className="mt-0.5 font-semibold text-[#4338CA] tabular">
+                  <div className="mt-0.5 font-semibold text-[#4338CA] dark:text-[#93A8E8] tabular">
                     {autoMatchedCount} {da ? 'matchet' : 'matched'}
                   </div>
                 </div>
                 <div className="px-4 py-2.5">
-                  <div className="text-[11px] text-[#64748B]">
+                  <div className="text-[11px] text-[#64748B] dark:text-[#94A3B8]">
                     {da ? 'Samlede indtægter (år)' : 'Total Income (year)'}
                   </div>
-                  <div className="mt-0.5 font-semibold text-[#059669] tabular">
+                  <div className="mt-0.5 font-semibold text-[#059669] dark:text-[#34D399] tabular">
                     {formatMoney(summaryInflowDkk, currency, { eurRate, signed: true })}
                   </div>
                 </div>
                 <div className="px-4 py-2.5">
-                  <div className="text-[11px] text-[#64748B]">
+                  <div className="text-[11px] text-[#64748B] dark:text-[#94A3B8]">
                     {da ? 'Samlede udgifter (år)' : 'Total Expenses (year)'}
                   </div>
-                  <div className="mt-0.5 font-semibold text-[#0F172A] tabular">
+                  <div className="mt-0.5 font-semibold text-[#0F172A] dark:text-[#F1F5F9] tabular">
                     {formatMoney(-summaryOutflowDkk, currency, { eurRate })}
                   </div>
                 </div>
@@ -1775,7 +1775,7 @@ export const ImportCsvModal: React.FC<ImportCsvModalProps> = ({
 
               {/* Notice for auto-unchecked summary rows */}
               {summaryRowsCount > 0 && (
-                <div className="flex items-center gap-2 px-3.5 py-2 rounded-md bg-[#FFFBEB] border border-[#FDE68A] text-[12px] text-[#B45309]">
+                <div className="flex items-center gap-2 px-3.5 py-2 rounded-md bg-[#FFFBEB] dark:bg-[#38230A]/55 border border-[#FDE68A] dark:border-[#6B4214] text-[12px] text-[#B45309] dark:text-[#FBBF24]">
                   <AlertCircle className="w-3.5 h-3.5 shrink-0" />
                   <span>
                     {da
@@ -1787,12 +1787,12 @@ export const ImportCsvModal: React.FC<ImportCsvModalProps> = ({
 
               {/* Controls Bar: Sync to 12-Month Matrix + Inline Add Custom Category */}
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <label className="inline-flex items-center gap-2 text-[12px] text-[#0F172A] bg-[#F8FAFC] border border-[#E2E8F0] rounded-md px-3 py-1.5 cursor-pointer">
+                <label className="inline-flex items-center gap-2 text-[12px] text-[#0F172A] dark:text-[#F1F5F9] bg-[#F8FAFC] dark:bg-[#0F172A] border border-[#E2E8F0] dark:border-[#1E293B] rounded-md px-3 py-1.5 cursor-pointer">
                   <input
                     type="checkbox"
                     checked={syncToAnnualMatrix}
                     onChange={(e) => setSyncToAnnualMatrix(e.target.checked)}
-                    className="rounded border-[#CBD5E1] accent-[#0F172A]"
+                    className="rounded border-[#CBD5E1] dark:border-[#334155] accent-[#0F172A] dark:accent-[#93A8E8]"
                   />
                   <span>
                     {da
@@ -1809,9 +1809,9 @@ export const ImportCsvModal: React.FC<ImportCsvModalProps> = ({
                     setCustomCatType('expense');
                     setCustomCatFormOpen((v) => !v);
                   }}
-                  className="h-8 px-3 inline-flex items-center gap-1.5 rounded-md border border-[#CBD5E1] bg-[#FFFFFF] text-[12px] font-medium text-[#0F172A] hover:bg-[#F8FAFC] whitespace-nowrap"
+                  className="h-8 px-3 inline-flex items-center gap-1.5 rounded-md border border-[#CBD5E1] dark:border-[#334155] bg-[#FFFFFF] dark:bg-[#111827] text-[12px] font-medium text-[#0F172A] dark:text-[#F1F5F9] hover:bg-[#F8FAFC] dark:hover:bg-[#1E293B]/70 whitespace-nowrap"
                 >
-                  <Plus className="w-3.5 h-3.5 text-[#4338CA]" />
+                  <Plus className="w-3.5 h-3.5 text-[#4338CA] dark:text-[#93A8E8]" />
                   <span>
                     {da ? 'Tilføj egen kategori/type' : 'Add custom category/type'}
                   </span>
@@ -1822,7 +1822,7 @@ export const ImportCsvModal: React.FC<ImportCsvModalProps> = ({
               {customCatFormOpen && (
                 <form
                   onSubmit={handleSaveCustomCategory}
-                  className="p-3 rounded-md bg-[#F8FAFC] border border-[#CBD5E1] flex flex-wrap items-center gap-2"
+                  className="p-3 rounded-md bg-[#F8FAFC] dark:bg-[#0F172A] border border-[#CBD5E1] dark:border-[#334155] flex flex-wrap items-center gap-2"
                 >
                   <input
                     type="text"
@@ -1834,7 +1834,7 @@ export const ImportCsvModal: React.FC<ImportCsvModalProps> = ({
                         : 'New category name (e.g. Car Costs, Side Income)...'
                     }
                     autoFocus
-                    className="flex-1 min-w-[200px] h-8 px-2.5 text-[12px] bg-[#FFFFFF] border border-[#CBD5E1] rounded-md text-[#0F172A]"
+                    className="flex-1 min-w-[200px] h-8 px-2.5 text-[12px] bg-[#FFFFFF] dark:bg-[#111827] border border-[#CBD5E1] dark:border-[#334155] rounded-md text-[#0F172A] dark:text-[#F1F5F9]"
                     required
                   />
                   <select
@@ -1843,14 +1843,14 @@ export const ImportCsvModal: React.FC<ImportCsvModalProps> = ({
                       setCustomCatType(e.target.value as 'income' | 'expense')
                     }
                     aria-label={da ? 'Standardtype for kategori' : 'Default type'}
-                    className="h-8 px-2.5 text-[12px] bg-[#FFFFFF] border border-[#CBD5E1] rounded-md text-[#0F172A]"
+                    className="h-8 px-2.5 text-[12px] bg-[#FFFFFF] dark:bg-[#111827] border border-[#CBD5E1] dark:border-[#334155] rounded-md text-[#0F172A] dark:text-[#F1F5F9]"
                   >
                     <option value="expense">{da ? 'Udgift' : 'Expense'}</option>
                     <option value="income">{da ? 'Indtægt' : 'Income'}</option>
                   </select>
                   <button
                     type="submit"
-                    className="h-8 px-3 rounded-md bg-[#0F172A] text-[12px] font-medium text-[#FFFFFF] hover:bg-[#1E293B] whitespace-nowrap"
+                    className="h-8 px-3 rounded-md bg-[#0F172A] dark:bg-[#F1F5F9] dark:text-[#0B1120] text-[12px] font-medium text-[#FFFFFF] hover:bg-[#1E293B] dark:hover:bg-[#E2E8F0] whitespace-nowrap"
                   >
                     {da ? 'Opret kategori' : 'Add category'}
                   </button>
@@ -1860,7 +1860,7 @@ export const ImportCsvModal: React.FC<ImportCsvModalProps> = ({
                       setCustomCatFormOpen(false);
                       setCustomCatTargetRowId(null);
                     }}
-                    className="h-8 px-2.5 text-[12px] text-[#64748B] hover:text-[#0F172A]"
+                    className="h-8 px-2.5 text-[12px] text-[#64748B] dark:text-[#94A3B8] hover:text-[#0F172A] dark:hover:text-[#F1F5F9]"
                   >
                     {da ? 'Annullér' : 'Cancel'}
                   </button>
@@ -1868,13 +1868,13 @@ export const ImportCsvModal: React.FC<ImportCsvModalProps> = ({
               )}
 
               {/* Step 2 Rules Bar: Categorization Source, Payment-Day & Due-Date Rules */}
-              <div className="px-3.5 py-2.5 rounded-md bg-[#F8FAFC] border border-[#E2E8F0] flex flex-col gap-2.5">
+              <div className="px-3.5 py-2.5 rounded-md bg-[#F8FAFC] dark:bg-[#0F172A] border border-[#E2E8F0] dark:border-[#1E293B] flex flex-col gap-2.5">
                 <div className="flex flex-wrap items-center justify-between gap-2.5">
-                  <div className="text-[11.5px] text-[#475569] tabular">
-                    <span className="font-medium text-[#0F172A]">
+                  <div className="text-[11.5px] text-[#475569] dark:text-[#94A3B8] tabular">
+                    <span className="font-medium text-[#0F172A] dark:text-[#F1F5F9]">
                       {da ? 'Forfald / Frekvens' : 'Due Schedule / Frequency'}
                     </span>
-                    <span aria-hidden="true" className="mx-1.5 text-[#CBD5E1]">
+                    <span aria-hidden="true" className="mx-1.5 text-[#CBD5E1] dark:text-[#334155]">
                       ·
                     </span>
                     <span>
@@ -1898,7 +1898,7 @@ export const ImportCsvModal: React.FC<ImportCsvModalProps> = ({
                         type="button"
                         disabled={selectedExpenseRows.length === 0}
                         onClick={() => bulkSetExpenseFrequency(freq)}
-                        className="h-7 px-2.5 rounded border border-[#CBD5E1] bg-[#FFFFFF] text-[11.5px] font-medium text-[#334155] hover:bg-[#EDF1F5] hover:text-[#0F172A] hover:border-[#94A3B8] disabled:opacity-40 disabled:pointer-events-none transition-colors whitespace-nowrap"
+                        className="h-7 px-2.5 rounded border border-[#CBD5E1] dark:border-[#334155] bg-[#FFFFFF] dark:bg-[#111827] text-[11.5px] font-medium text-[#334155] dark:text-[#CBD5E1] hover:bg-[#EDF1F5] dark:hover:bg-[#1E293B] hover:text-[#0F172A] dark:hover:text-[#F1F5F9] hover:border-[#94A3B8] dark:hover:border-[#475569] disabled:opacity-40 disabled:pointer-events-none transition-colors whitespace-nowrap"
                       >
                         {getFrequencyLabel(freq)}
                       </button>
@@ -1906,12 +1906,12 @@ export const ImportCsvModal: React.FC<ImportCsvModalProps> = ({
                   </div>
                 </div>
 
-                <div className="pt-2 border-t border-[#E2E8F0] flex flex-wrap items-center justify-between gap-3">
+                <div className="pt-2 border-t border-[#E2E8F0] dark:border-[#1E293B] flex flex-wrap items-center justify-between gap-3">
                   {/* Default Payment Day Rule */}
                   <div className="flex flex-wrap items-center gap-2">
                     <label
                       htmlFor="step2-default-payment-day"
-                      className="text-[11.5px] font-medium text-[#0F172A] whitespace-nowrap"
+                      className="text-[11.5px] font-medium text-[#0F172A] dark:text-[#F1F5F9] whitespace-nowrap"
                     >
                       {da ? 'Betalingsdag (valgte):' : 'Payment day (selected):'}
                     </label>
@@ -1921,7 +1921,7 @@ export const ImportCsvModal: React.FC<ImportCsvModalProps> = ({
                       onChange={(e) =>
                         bulkSetPaymentTiming(e.target.value as PaymentTiming)
                       }
-                      className="h-7 px-2 text-[11.5px] bg-[#FFFFFF] border border-[#CBD5E1] rounded text-[#0F172A]"
+                      className="h-7 px-2 text-[11.5px] bg-[#FFFFFF] dark:bg-[#111827] border border-[#CBD5E1] dark:border-[#334155] rounded text-[#0F172A] dark:text-[#F1F5F9]"
                     >
                       <option value="first_banking_day">
                         {da ? '1. bankdag (Primo)' : '1st banking day (Primo)'}
@@ -1940,7 +1940,7 @@ export const ImportCsvModal: React.FC<ImportCsvModalProps> = ({
                     <div className="flex flex-wrap items-center gap-2">
                       <label
                         htmlFor="step2-category-col"
-                        className="text-[11.5px] font-medium text-[#0F172A] whitespace-nowrap"
+                        className="text-[11.5px] font-medium text-[#0F172A] dark:text-[#F1F5F9] whitespace-nowrap"
                       >
                         {da ? 'Kategorikilde:' : 'Category source:'}
                       </label>
@@ -1950,7 +1950,7 @@ export const ImportCsvModal: React.FC<ImportCsvModalProps> = ({
                         onChange={(e) =>
                           handleStep2CategoryColumnChange(Number(e.target.value))
                         }
-                        className="h-7 px-2 text-[11.5px] bg-[#FFFFFF] border border-[#CBD5E1] rounded text-[#0F172A] max-w-[190px]"
+                        className="h-7 px-2 text-[11.5px] bg-[#FFFFFF] dark:bg-[#111827] border border-[#CBD5E1] dark:border-[#334155] rounded text-[#0F172A] dark:text-[#F1F5F9] max-w-[190px]"
                       >
                         <option value={-1}>
                           {da ? 'Auto-kategorisér efter titel' : 'Auto-categorize by title'}
@@ -1967,11 +1967,11 @@ export const ImportCsvModal: React.FC<ImportCsvModalProps> = ({
               </div>
 
               {/* Review Table */}
-              <div className="border border-[#E2E8F0] rounded-lg overflow-hidden">
+              <div className="border border-[#E2E8F0] dark:border-[#1E293B] rounded-lg overflow-hidden">
                 <div className="max-h-[380px] overflow-y-auto overflow-x-auto">
                   <table className="w-full text-left border-collapse text-[12px]">
-                    <thead className="sticky top-0 bg-[#F8FAFC] z-10 border-b border-[#E2E8F0]">
-                      <tr className="text-[11px] font-medium text-[#64748B]">
+                    <thead className="sticky top-0 bg-[#F8FAFC] dark:bg-[#0F172A] z-10 border-b border-[#E2E8F0] dark:border-[#1E293B]">
+                      <tr className="text-[11px] font-medium text-[#64748B] dark:text-[#94A3B8]">
                         <th className="py-2.5 pl-3 pr-2 w-8">
                           <input
                             type="checkbox"
@@ -1982,7 +1982,7 @@ export const ImportCsvModal: React.FC<ImportCsvModalProps> = ({
                                 nonSummaryRowsCount
                             }
                             onChange={(e) => toggleAllSelected(e.target.checked)}
-                            className="rounded border-[#CBD5E1] accent-[#0F172A]"
+                            className="rounded border-[#CBD5E1] dark:border-[#334155] accent-[#0F172A] dark:accent-[#93A8E8]"
                           />
                         </th>
                         <th className="py-2.5 px-2 whitespace-nowrap">
@@ -2013,7 +2013,7 @@ export const ImportCsvModal: React.FC<ImportCsvModalProps> = ({
                         </th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-[#F1F5F9]">
+                    <tbody className="divide-y divide-[#F1F5F9] dark:divide-[#1E293B]">
                       {reviewRows.map((row) => {
                         const signedPayment =
                           row.type === 'income' ? row.amountDkk : -row.amountDkk;
@@ -2056,8 +2056,8 @@ export const ImportCsvModal: React.FC<ImportCsvModalProps> = ({
                         return (
                           <React.Fragment key={row.rowId}>
                             <tr
-                              className={`hover:bg-[#F8FAFC] transition-colors align-top ${
-                                row.selected ? '' : 'opacity-50 bg-[#F8FAFC]/50'
+                              className={`hover:bg-[#F8FAFC] dark:hover:bg-[#1E293B]/70 transition-colors align-top ${
+                                row.selected ? '' : 'opacity-50 bg-[#F8FAFC]/50 dark:bg-[#0F172A]/50'
                               }`}
                             >
                               <td className="py-2.5 pl-3 pr-2">
@@ -2066,19 +2066,19 @@ export const ImportCsvModal: React.FC<ImportCsvModalProps> = ({
                                   aria-label={row.description}
                                   checked={row.selected}
                                   onChange={() => toggleRowSelected(row.rowId)}
-                                  className="mt-1 rounded border-[#CBD5E1] accent-[#0F172A]"
+                                  className="mt-1 rounded border-[#CBD5E1] dark:border-[#334155] accent-[#0F172A] dark:accent-[#93A8E8]"
                                 />
                               </td>
-                              <td className="py-2.5 px-2 tabular text-[11px] text-[#64748B] whitespace-nowrap">
+                              <td className="py-2.5 px-2 tabular text-[11px] text-[#64748B] dark:text-[#94A3B8] whitespace-nowrap">
                                 <div className="pt-1">{formatRowMonthSummary(row)}</div>
                               </td>
                               <td className="py-2.5 px-2 max-w-[195px]">
-                                <div className="font-medium text-[#0F172A] truncate pt-0.5">
+                                <div className="font-medium text-[#0F172A] dark:text-[#F1F5F9] truncate pt-0.5">
                                   {row.description}
                                 </div>
-                                <div className="text-[11px] text-[#64748B] truncate">
+                                <div className="text-[11px] text-[#64748B] dark:text-[#94A3B8] truncate">
                                   {row.isSummaryRow ? (
-                                    <span className="text-[#B45309] font-medium">
+                                    <span className="text-[#B45309] dark:text-[#FBBF24] font-medium">
                                       {da
                                         ? 'Sumrække (fravalgt automatisk)'
                                         : 'Summary row (auto-unchecked)'}
@@ -2103,10 +2103,10 @@ export const ImportCsvModal: React.FC<ImportCsvModalProps> = ({
                                     )
                                   }
                                   aria-label={`${da ? 'Type for' : 'Type for'} ${row.description}`}
-                                  className={`h-7 px-2 text-[11.5px] font-medium bg-[#FFFFFF] border border-[#CBD5E1] rounded ${
+                                  className={`h-7 px-2 text-[11.5px] font-medium bg-[#FFFFFF] dark:bg-[#111827] border border-[#CBD5E1] dark:border-[#334155] rounded ${
                                     row.type === 'income'
-                                      ? 'text-[#059669]'
-                                      : 'text-[#0F172A]'
+                                      ? 'text-[#059669] dark:text-[#34D399]'
+                                      : 'text-[#0F172A] dark:text-[#F1F5F9]'
                                   }`}
                                 >
                                   <option value="income">{da ? 'Indtægt' : 'Income'}</option>
@@ -2128,7 +2128,7 @@ export const ImportCsvModal: React.FC<ImportCsvModalProps> = ({
                                       aria-label={`${
                                         da ? 'Frekvens for' : 'Frequency for'
                                       } ${row.description}`}
-                                      className="h-7 px-2 text-[11.5px] font-medium bg-[#FFFFFF] border border-[#CBD5E1] rounded text-[#0F172A]"
+                                      className="h-7 px-2 text-[11.5px] font-medium bg-[#FFFFFF] dark:bg-[#111827] border border-[#CBD5E1] dark:border-[#334155] rounded text-[#0F172A] dark:text-[#F1F5F9]"
                                     >
                                       <option value="monthly">
                                         {da ? 'Hver måned (12×)' : 'Monthly (12×)'}
@@ -2174,7 +2174,7 @@ export const ImportCsvModal: React.FC<ImportCsvModalProps> = ({
                                           aria-label={`${
                                             da ? 'Forfaldsmåneder for' : 'Billing months for'
                                           } ${row.description}`}
-                                          className="h-6 px-1.5 text-[10.5px] bg-[#F8FAFC] border border-[#E2E8F0] rounded text-[#475569] flex-1"
+                                          className="h-6 px-1.5 text-[10.5px] bg-[#F8FAFC] dark:bg-[#0F172A] border border-[#E2E8F0] dark:border-[#1E293B] rounded text-[#475569] dark:text-[#94A3B8] flex-1"
                                         >
                                           {QUARTERLY_MONTH_PRESETS.map((preset) => {
                                             const key = preset.join(',');
@@ -2205,7 +2205,7 @@ export const ImportCsvModal: React.FC<ImportCsvModalProps> = ({
                                                 isCustomPickerOpen ? null : row.rowId
                                               )
                                             }
-                                            className="h-6 px-1.5 text-[10px] font-medium text-[#3A4C86] bg-[#FFFFFF] border border-[#CBD5E1] rounded hover:bg-[#F8FAFC]"
+                                            className="h-6 px-1.5 text-[10px] font-medium text-[#3A4C86] dark:text-[#93A8E8] bg-[#FFFFFF] dark:bg-[#111827] border border-[#CBD5E1] dark:border-[#334155] rounded hover:bg-[#F8FAFC] dark:hover:bg-[#1E293B]/70"
                                           >
                                             {da ? 'Ret' : 'Edit'}
                                           </button>
@@ -2236,7 +2236,7 @@ export const ImportCsvModal: React.FC<ImportCsvModalProps> = ({
                                           aria-label={`${
                                             da ? 'Forfaldsmåneder for' : 'Billing months for'
                                           } ${row.description}`}
-                                          className="h-6 px-1.5 text-[10.5px] bg-[#F8FAFC] border border-[#E2E8F0] rounded text-[#475569] flex-1"
+                                          className="h-6 px-1.5 text-[10.5px] bg-[#F8FAFC] dark:bg-[#0F172A] border border-[#E2E8F0] dark:border-[#1E293B] rounded text-[#475569] dark:text-[#94A3B8] flex-1"
                                         >
                                           {SEMI_ANNUAL_MONTH_PRESETS.map((preset) => {
                                             const key = preset.join(',');
@@ -2267,7 +2267,7 @@ export const ImportCsvModal: React.FC<ImportCsvModalProps> = ({
                                                 isCustomPickerOpen ? null : row.rowId
                                               )
                                             }
-                                            className="h-6 px-1.5 text-[10px] font-medium text-[#3A4C86] bg-[#FFFFFF] border border-[#CBD5E1] rounded hover:bg-[#F8FAFC]"
+                                            className="h-6 px-1.5 text-[10px] font-medium text-[#3A4C86] dark:text-[#93A8E8] bg-[#FFFFFF] dark:bg-[#111827] border border-[#CBD5E1] dark:border-[#334155] rounded hover:bg-[#F8FAFC] dark:hover:bg-[#1E293B]/70"
                                           >
                                             {da ? 'Ret' : 'Edit'}
                                           </button>
@@ -2287,7 +2287,7 @@ export const ImportCsvModal: React.FC<ImportCsvModalProps> = ({
                                         aria-label={`${
                                           da ? 'Forfaldsmåned for' : 'Billing month for'
                                         } ${row.description}`}
-                                        className="h-6 px-1.5 text-[10.5px] bg-[#F8FAFC] border border-[#E2E8F0] rounded text-[#475569]"
+                                        className="h-6 px-1.5 text-[10.5px] bg-[#F8FAFC] dark:bg-[#0F172A] border border-[#E2E8F0] dark:border-[#1E293B] rounded text-[#475569] dark:text-[#94A3B8]"
                                       >
                                         {monthShort.map((mLabel, mIdx) => (
                                           <option key={mLabel} value={mIdx}>
@@ -2306,16 +2306,16 @@ export const ImportCsvModal: React.FC<ImportCsvModalProps> = ({
                                             isCustomPickerOpen ? null : row.rowId
                                           )
                                         }
-                                        className="h-6 px-1.5 text-left text-[10.5px] bg-[#F8FAFC] border border-[#E2E8F0] rounded text-[#3A4C86] hover:bg-[#EDF1F5] transition-colors"
+                                        className="h-6 px-1.5 text-left text-[10.5px] bg-[#F8FAFC] dark:bg-[#0F172A] border border-[#E2E8F0] dark:border-[#1E293B] rounded text-[#3A4C86] dark:text-[#93A8E8] hover:bg-[#EDF1F5] dark:hover:bg-[#1E293B] transition-colors"
                                       >
                                         {da ? 'Redigér måneder' : 'Edit months'}
                                       </button>
                                     )}
                                   </div>
                                 ) : (
-                                  <div className="pt-1 text-[11px] text-[#64748B]">
+                                  <div className="pt-1 text-[11px] text-[#64748B] dark:text-[#94A3B8]">
                                     <span>{getFrequencyLabel(row.frequency)}</span>
-                                    <span className="block text-[10px] text-[#94A3B8]">
+                                    <span className="block text-[10px] text-[#94A3B8] dark:text-[#64748B]">
                                       {da ? 'Skift til Udgift for forfald' : 'Switch to Expense to edit'}
                                     </span>
                                   </div>
@@ -2329,7 +2329,7 @@ export const ImportCsvModal: React.FC<ImportCsvModalProps> = ({
                                     updateRowCategory(row.rowId, e.target.value)
                                   }
                                   aria-label={`${da ? 'Kategori for' : 'Category for'} ${row.description}`}
-                                  className="h-7 px-2 text-[11.5px] bg-[#FFFFFF] border border-[#CBD5E1] rounded text-[#0F172A] max-w-[155px]"
+                                  className="h-7 px-2 text-[11.5px] bg-[#FFFFFF] dark:bg-[#111827] border border-[#CBD5E1] dark:border-[#334155] rounded text-[#0F172A] dark:text-[#F1F5F9] max-w-[155px]"
                                 >
                                   {categoryOptions.map((cat) => (
                                     <option key={cat} value={cat}>
@@ -2353,7 +2353,7 @@ export const ImportCsvModal: React.FC<ImportCsvModalProps> = ({
                                     )
                                   }
                                   aria-label={`${da ? 'Betalingsdag for' : 'Payment day for'} ${row.description}`}
-                                  className="h-7 px-2 text-[11px] bg-[#FFFFFF] border border-[#CBD5E1] rounded text-[#0F172A]"
+                                  className="h-7 px-2 text-[11px] bg-[#FFFFFF] dark:bg-[#111827] border border-[#CBD5E1] dark:border-[#334155] rounded text-[#0F172A] dark:text-[#F1F5F9]"
                                 >
                                   {ALL_PAYMENT_TIMINGS.map((timing) => (
                                     <option key={timing} value={timing}>
@@ -2373,7 +2373,7 @@ export const ImportCsvModal: React.FC<ImportCsvModalProps> = ({
                                       )
                                     }
                                     aria-label={`${da ? 'Momssats for' : 'VAT rate for'} ${row.description}`}
-                                    className="h-7 px-2 text-[11px] bg-[#FFFFFF] border border-[#CBD5E1] rounded text-[#0F172A]"
+                                    className="h-7 px-2 text-[11px] bg-[#FFFFFF] dark:bg-[#111827] border border-[#CBD5E1] dark:border-[#334155] rounded text-[#0F172A] dark:text-[#F1F5F9]"
                                   >
                                     {ALL_VAT_RATES.map((rate) => (
                                       <option key={rate} value={rate}>
@@ -2387,24 +2387,24 @@ export const ImportCsvModal: React.FC<ImportCsvModalProps> = ({
                                 <div
                                   className={`font-semibold ${
                                     row.type === 'income'
-                                      ? 'text-[#059669]'
-                                      : 'text-[#0F172A]'
+                                      ? 'text-[#059669] dark:text-[#34D399]'
+                                      : 'text-[#0F172A] dark:text-[#F1F5F9]'
                                   }`}
                                 >
                                   {formatMoney(signedPayment, currency, {
                                     eurRate,
                                     signed: true,
                                   })}
-                                  <span className="text-[10px] font-normal text-[#64748B]">
+                                  <span className="text-[10px] font-normal text-[#64748B] dark:text-[#94A3B8]">
                                     {getUnitSuffix(row.frequency)}
                                   </span>
                                 </div>
 
-                                <div className="text-[10.5px] text-[#64748B] mt-0.5">
+                                <div className="text-[10.5px] text-[#64748B] dark:text-[#94A3B8] mt-0.5">
                                   {row.activeMonthCount > 1 ? (
                                     <>
                                       <span>= </span>
-                                      <span className="font-medium text-[#475569]">
+                                      <span className="font-medium text-[#475569] dark:text-[#94A3B8]">
                                         {formatMoney(signedAnnual, currency, {
                                           eurRate,
                                           signed: true,
@@ -2428,7 +2428,7 @@ export const ImportCsvModal: React.FC<ImportCsvModalProps> = ({
                                         ? 'Fortolkning af beløb'
                                         : 'Amount interpretation'
                                     }
-                                    className="mt-1 inline-flex items-center p-0.5 rounded bg-[#EDF1F5] border border-[#DFE5EC] text-[10px]"
+                                    className="mt-1 inline-flex items-center p-0.5 rounded bg-[#EDF1F5] dark:bg-[#0F172A] border border-[#DFE5EC] dark:border-[#1E293B] text-[10px]"
                                   >
                                     <button
                                       type="button"
@@ -2443,8 +2443,8 @@ export const ImportCsvModal: React.FC<ImportCsvModalProps> = ({
                                       }
                                       className={`px-1.5 py-0.5 rounded font-medium transition-colors whitespace-nowrap ${
                                         row.amountBasis === 'per_payment'
-                                          ? 'bg-[#FFFFFF] text-[#0F172A] border border-[#CBD5E1]'
-                                          : 'text-[#64748B] hover:text-[#0F172A] border border-transparent'
+                                          ? 'bg-[#FFFFFF] dark:bg-[#111827] text-[#0F172A] dark:text-[#F1F5F9] border border-[#CBD5E1] dark:border-[#334155]'
+                                          : 'text-[#64748B] dark:text-[#94A3B8] hover:text-[#0F172A] dark:hover:text-[#F1F5F9] border border-transparent'
                                       }`}
                                     >
                                       {da ? 'Pr. gang' : 'Per due'}
@@ -2462,8 +2462,8 @@ export const ImportCsvModal: React.FC<ImportCsvModalProps> = ({
                                       }
                                       className={`px-1.5 py-0.5 rounded font-medium transition-colors whitespace-nowrap ${
                                         row.amountBasis === 'annual_split'
-                                          ? 'bg-[#FFFFFF] text-[#0F172A] border border-[#CBD5E1]'
-                                          : 'text-[#64748B] hover:text-[#0F172A] border border-transparent'
+                                          ? 'bg-[#FFFFFF] dark:bg-[#111827] text-[#0F172A] dark:text-[#F1F5F9] border border-[#CBD5E1] dark:border-[#334155]'
+                                          : 'text-[#64748B] dark:text-[#94A3B8] hover:text-[#0F172A] dark:hover:text-[#F1F5F9] border border-transparent'
                                       }`}
                                     >
                                       {da ? 'Del år' : 'Split yr'}
@@ -2475,11 +2475,11 @@ export const ImportCsvModal: React.FC<ImportCsvModalProps> = ({
 
                             {/* Optional expandable custom billing-month selector row */}
                             {isCustomPickerOpen && isExpense && (
-                              <tr className="bg-[#F8FAFC]">
-                                <td colSpan={colCount} className="px-4 py-2.5 border-t border-[#E2E8F0]">
+                              <tr className="bg-[#F8FAFC] dark:bg-[#0F172A]">
+                                <td colSpan={colCount} className="px-4 py-2.5 border-t border-[#E2E8F0] dark:border-[#1E293B]">
                                   <div className="flex flex-wrap items-center justify-between gap-2">
                                     <div className="flex flex-wrap items-center gap-1.5">
-                                      <span className="text-[11px] font-medium text-[#475569] mr-1">
+                                      <span className="text-[11px] font-medium text-[#475569] dark:text-[#94A3B8] mr-1">
                                         {da
                                           ? `Vælg forfaldsmåneder for "${row.description}":`
                                           : `Select billing months for "${row.description}":`}
@@ -2496,8 +2496,8 @@ export const ImportCsvModal: React.FC<ImportCsvModalProps> = ({
                                             }
                                             className={`h-6 px-2 rounded text-[11px] font-medium border transition-colors ${
                                               active
-                                                ? 'bg-[#0F172A] border-[#0F172A] text-[#FFFFFF]'
-                                                : 'bg-[#FFFFFF] border-[#CBD5E1] text-[#475569] hover:text-[#0F172A]'
+                                                ? 'bg-[#0F172A] dark:bg-[#F1F5F9] dark:text-[#0B1120] border-[#0F172A] dark:border-[#94A3B8] text-[#FFFFFF]'
+                                                : 'bg-[#FFFFFF] dark:bg-[#111827] border-[#CBD5E1] dark:border-[#334155] text-[#475569] dark:text-[#94A3B8] hover:text-[#0F172A] dark:hover:text-[#F1F5F9]'
                                             }`}
                                           >
                                             {mLabel}
@@ -2508,7 +2508,7 @@ export const ImportCsvModal: React.FC<ImportCsvModalProps> = ({
                                     <button
                                       type="button"
                                       onClick={() => setCustomMonthRowId(null)}
-                                      className="text-[11px] font-medium text-[#475569] hover:text-[#0F172A] underline-offset-2 hover:underline"
+                                      className="text-[11px] font-medium text-[#475569] dark:text-[#94A3B8] hover:text-[#0F172A] dark:hover:text-[#F1F5F9] underline-offset-2 hover:underline"
                                     >
                                       {da ? 'Færdig' : 'Done'}
                                     </button>
@@ -2528,7 +2528,7 @@ export const ImportCsvModal: React.FC<ImportCsvModalProps> = ({
         </div>
 
         {/* Footer */}
-        <div className="px-5 py-3.5 border-t border-[#E2E8F0] bg-[#FFFFFF] flex items-center justify-between gap-3">
+        <div className="px-5 py-3.5 border-t border-[#E2E8F0] dark:border-[#1E293B] bg-[#FFFFFF] dark:bg-[#111827] flex items-center justify-between gap-3">
           {step === 2 ? (
             <button
               type="button"
@@ -2536,15 +2536,15 @@ export const ImportCsvModal: React.FC<ImportCsvModalProps> = ({
                 setCustomMonthRowId(null);
                 setStep(1);
               }}
-              className="h-8 px-3 inline-flex items-center gap-1.5 rounded-md border border-[#E2E8F0] text-[12px] font-medium text-[#475569] hover:text-[#0F172A] hover:bg-[#F8FAFC]"
+              className="h-8 px-3 inline-flex items-center gap-1.5 rounded-md border border-[#E2E8F0] dark:border-[#1E293B] text-[12px] font-medium text-[#475569] dark:text-[#94A3B8] hover:text-[#0F172A] dark:hover:text-[#F1F5F9] hover:bg-[#F8FAFC] dark:hover:bg-[#1E293B]/70"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
               <span>{da ? 'Tilbage til mapning' : 'Back to Mapping'}</span>
             </button>
           ) : (
-            <span className="text-[11px] text-[#64748B]">
+            <span className="text-[11px] text-[#64748B] dark:text-[#94A3B8]">
               {da ? 'Aktivt budget:' : 'Target budget:'}{' '}
-              <strong className="font-medium text-[#0F172A]">
+              <strong className="font-medium text-[#0F172A] dark:text-[#F1F5F9]">
                 {workspace.workspaceName}
               </strong>
             </span>
@@ -2554,7 +2554,7 @@ export const ImportCsvModal: React.FC<ImportCsvModalProps> = ({
             <button
               type="button"
               onClick={onClose}
-              className="h-8 px-3.5 rounded-md border border-[#E2E8F0] text-[12px] font-medium text-[#475569] hover:text-[#0F172A] hover:bg-[#F8FAFC]"
+              className="h-8 px-3.5 rounded-md border border-[#E2E8F0] dark:border-[#1E293B] text-[12px] font-medium text-[#475569] dark:text-[#94A3B8] hover:text-[#0F172A] dark:hover:text-[#F1F5F9] hover:bg-[#F8FAFC] dark:hover:bg-[#1E293B]/70"
             >
               {da ? 'Annullér' : 'Cancel'}
             </button>
@@ -2564,7 +2564,7 @@ export const ImportCsvModal: React.FC<ImportCsvModalProps> = ({
                 type="button"
                 disabled={!parsedCsv}
                 onClick={handleProceedToReview}
-                className="h-8 px-4 inline-flex items-center gap-1.5 rounded-md bg-[#0F172A] text-[12px] font-medium text-[#FFFFFF] hover:bg-[#1E293B] disabled:opacity-40 disabled:pointer-events-none whitespace-nowrap"
+                className="h-8 px-4 inline-flex items-center gap-1.5 rounded-md bg-[#0F172A] dark:bg-[#F1F5F9] dark:text-[#0B1120] text-[12px] font-medium text-[#FFFFFF] hover:bg-[#1E293B] dark:hover:bg-[#E2E8F0] disabled:opacity-40 disabled:pointer-events-none whitespace-nowrap"
               >
                 <span>
                   {showVatCol

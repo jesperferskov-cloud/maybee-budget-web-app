@@ -59,7 +59,7 @@ export const InlineEditableAmount: React.FC<InlineEditableAmountProps> = ({
   onSaveDkk,
   allowNegative = false,
   signed = false,
-  className = 'font-medium text-[#0F172A]',
+  className = 'font-medium text-[#0F172A] dark:text-[#F1F5F9]',
   inputWidthClass = 'w-24',
   title,
   suffix = '',
@@ -96,7 +96,7 @@ export const InlineEditableAmount: React.FC<InlineEditableAmountProps> = ({
         className="inline-flex items-center gap-1.5"
         onClick={(e) => e.stopPropagation()}
       >
-        {label && <span className="text-[#64748B]">{label}:</span>}
+        {label && <span className="text-[#64748B] dark:text-[#94A3B8]">{label}:</span>}
         <input
           type="text"
           inputMode="decimal"
@@ -115,7 +115,7 @@ export const InlineEditableAmount: React.FC<InlineEditableAmountProps> = ({
           onFocus={(e) => e.currentTarget.select()}
           autoFocus
           aria-label={effectiveTitle}
-          className={`${inputWidthClass} h-6 px-1.5 text-right text-[12px] bg-[#FFFFFF] border border-[#4338CA] rounded text-[#0F172A] tabular focus:outline-none`}
+          className={`${inputWidthClass} h-6 px-1.5 text-right text-[12px] bg-[#FFFFFF] dark:bg-[#111827] border border-[#4338CA] dark:border-[#93A8E8] rounded text-[#0F172A] dark:text-[#F1F5F9] tabular focus:outline-none`}
         />
       </span>
     );
@@ -126,21 +126,21 @@ export const InlineEditableAmount: React.FC<InlineEditableAmountProps> = ({
       type="button"
       onClick={beginEdit}
       title={effectiveTitle}
-      className={`group inline-flex items-center gap-1.5 tabular rounded px-1.5 py-0.5 -mx-1 hover:bg-[#FFFFFF] hover:ring-1 hover:ring-[#CBD5E1] transition-colors cursor-text ${
+      className={`group inline-flex items-center gap-1.5 tabular rounded px-1.5 py-0.5 -mx-1 hover:bg-[#FFFFFF] dark:hover:bg-[#1E293B] hover:ring-1 hover:ring-[#CBD5E1] dark:hover:ring-[#475569] transition-colors cursor-text ${
         label ? '' : className
       }`}
     >
       {label && (
-        <span className="text-[#64748B] font-normal group-hover:text-[#0F172A] transition-colors">
+        <span className="text-[#64748B] dark:text-[#94A3B8] font-normal group-hover:text-[#0F172A] dark:group-hover:text-[#F1F5F9] transition-colors">
           {label}:
         </span>
       )}
-      <span className={`${label ? className : ''} group-hover:text-[#4338CA] transition-colors`}>
+      <span className={`${label ? className : ''} group-hover:text-[#4338CA] dark:group-hover:text-[#B5C6F5] transition-colors`}>
         {formatMoney(amountDkk, currency, { eurRate, signed })}
       </span>
-      {suffix && <span className="text-[11px] font-normal text-[#64748B]">{suffix}</span>}
+      {suffix && <span className="text-[11px] font-normal text-[#64748B] dark:text-[#94A3B8]">{suffix}</span>}
       {showEditIcon && (
-        <Pencil className="w-2.5 h-2.5 text-[#94A3B8] group-hover:text-[#4338CA] transition-colors shrink-0" />
+        <Pencil className="w-2.5 h-2.5 text-[#94A3B8] dark:text-[#64748B] group-hover:text-[#4338CA] dark:group-hover:text-[#B5C6F5] transition-colors shrink-0" />
       )}
     </button>
   );

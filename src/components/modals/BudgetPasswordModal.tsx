@@ -139,21 +139,21 @@ export const BudgetPasswordModal: React.FC<BudgetPasswordModalProps> = ({
 
   return (
     <div
-      className="no-print fixed inset-0 z-[70] bg-[#0F172A]/45 flex items-center justify-center p-4"
+      className="no-print fixed inset-0 z-[70] bg-[#0F172A]/45 dark:bg-black/65 flex items-center justify-center p-4"
       role="dialog"
       aria-modal="true"
       aria-labelledby="budget-password-modal-title"
     >
-      <div className="bg-[#FFFFFF] border border-[#E2E8F0] rounded-lg w-full max-w-md overflow-hidden">
+      <div className="bg-[#FFFFFF] dark:bg-[#111827] border border-[#E2E8F0] dark:border-[#1E293B] rounded-lg w-full max-w-md overflow-hidden">
         {/* Header */}
-        <div className="px-5 py-4 border-b border-[#E2E8F0] flex items-start justify-between gap-3">
+        <div className="px-5 py-4 border-b border-[#E2E8F0] dark:border-[#1E293B] flex items-start justify-between gap-3">
           <div className="flex items-start gap-3 min-w-0">
             <div
               aria-hidden="true"
               className={`w-8 h-8 rounded-md border inline-flex items-center justify-center shrink-0 mt-0.5 ${
                 isRemoveMode
-                  ? 'bg-[#FFF1F2] border-[#FECDD3] text-[#B42840]'
-                  : 'bg-[#F8FAFC] border-[#E2E8F0] text-[#172A3A]'
+                  ? 'bg-[#FFF1F2] dark:bg-[#3B111C]/55 border-[#FECDD3] dark:border-[#6B1D30] text-[#B42840] dark:text-[#FB7185]'
+                  : 'bg-[#F8FAFC] dark:bg-[#0F172A] border-[#E2E8F0] dark:border-[#1E293B] text-[#172A3A] dark:text-[#F1F5F9]'
               }`}
             >
               {isLockMode ? (
@@ -161,13 +161,13 @@ export const BudgetPasswordModal: React.FC<BudgetPasswordModalProps> = ({
               ) : isRemoveMode ? (
                 <ShieldOff className="w-4 h-4" />
               ) : (
-                <Unlock className="w-4 h-4 text-[#3A4C86]" />
+                <Unlock className="w-4 h-4 text-[#3A4C86] dark:text-[#93A8E8]" />
               )}
             </div>
             <div className="min-w-0">
               <h2
                 id="budget-password-modal-title"
-                className="text-[15px] font-semibold text-[#0F172A] leading-snug"
+                className="text-[15px] font-semibold text-[#0F172A] dark:text-[#F1F5F9] leading-snug"
               >
                 {isLockMode
                   ? da
@@ -181,7 +181,7 @@ export const BudgetPasswordModal: React.FC<BudgetPasswordModalProps> = ({
                   ? 'Lås beskyttet budget op (midlertidigt)'
                   : 'Unlock protected budget (temporary)'}
               </h2>
-              <p className="text-[12px] text-[#64748B] mt-0.5 truncate tabular">
+              <p className="text-[12px] text-[#64748B] dark:text-[#94A3B8] mt-0.5 truncate tabular">
                 {budget.workspaceName} · {getModeLabel(budget.mode, language)} ·{' '}
                 {budget.lockedYear ?? budget.annualPlan.year}
               </p>
@@ -191,7 +191,7 @@ export const BudgetPasswordModal: React.FC<BudgetPasswordModalProps> = ({
             type="button"
             onClick={onClose}
             aria-label={da ? 'Luk' : 'Close'}
-            className="w-8 h-8 inline-flex items-center justify-center rounded-md text-[#64748B] hover:text-[#0F172A] hover:bg-[#F1F5F9] shrink-0"
+            className="w-8 h-8 inline-flex items-center justify-center rounded-md text-[#64748B] dark:text-[#94A3B8] hover:text-[#0F172A] dark:hover:text-[#F1F5F9] hover:bg-[#F1F5F9] dark:hover:bg-[#1E293B] shrink-0"
           >
             <X className="w-4 h-4" />
           </button>
@@ -199,8 +199,8 @@ export const BudgetPasswordModal: React.FC<BudgetPasswordModalProps> = ({
 
         <form onSubmit={handleSubmit} className="p-5 space-y-4">
           {isRemoveMode ? (
-            <div className="p-3 rounded-md bg-[#FFF1F2] border border-[#FECDD3] text-[12px] text-[#881337] flex items-start gap-2.5 leading-relaxed">
-              <AlertTriangle className="w-4 h-4 text-[#B42840] shrink-0 mt-0.5" />
+            <div className="p-3 rounded-md bg-[#FFF1F2] dark:bg-[#3B111C]/55 border border-[#FECDD3] dark:border-[#6B1D30] text-[12px] text-[#881337] dark:text-[#FB7185] flex items-start gap-2.5 leading-relaxed">
+              <AlertTriangle className="w-4 h-4 text-[#B42840] dark:text-[#FB7185] shrink-0 mt-0.5" />
               <p>
                 {da
                   ? 'Budgettet vil ikke længere være beskyttet med AES-256-GCM adgangskode, og alle med adgang til denne browser vil kunne åbne det uden kode.'
@@ -208,7 +208,7 @@ export const BudgetPasswordModal: React.FC<BudgetPasswordModalProps> = ({
               </p>
             </div>
           ) : (
-            <p className="text-[12px] text-[#475569] leading-relaxed">
+            <p className="text-[12px] text-[#475569] dark:text-[#94A3B8] leading-relaxed">
               {purposeHint
                 ? purposeHint
                 : isLockMode
@@ -225,7 +225,7 @@ export const BudgetPasswordModal: React.FC<BudgetPasswordModalProps> = ({
             <div>
               <label
                 htmlFor="budget-pw-input"
-                className="block text-[11.5px] font-medium text-[#334155] mb-1"
+                className="block text-[11.5px] font-medium text-[#334155] dark:text-[#CBD5E1] mb-1"
               >
                 {isLockMode
                   ? da
@@ -259,7 +259,7 @@ export const BudgetPasswordModal: React.FC<BudgetPasswordModalProps> = ({
                       ? 'Indtast adgangskode'
                       : 'Enter password'
                   }
-                  className="w-full h-9 pl-3 pr-9 rounded-md border border-[#CBD5E1] bg-[#FFFFFF] text-[13px] text-[#0F172A] focus:outline-none focus:border-[#172A3A]"
+                  className="w-full h-9 pl-3 pr-9 rounded-md border border-[#CBD5E1] dark:border-[#334155] bg-[#FFFFFF] dark:bg-[#111827] text-[13px] text-[#0F172A] dark:text-[#F1F5F9] focus:outline-none focus:border-[#172A3A] dark:focus:border-[#93A8E8]"
                   required
                 />
                 <button
@@ -274,7 +274,7 @@ export const BudgetPasswordModal: React.FC<BudgetPasswordModalProps> = ({
                       ? 'Vis adgangskode'
                       : 'Show password'
                   }
-                  className="absolute right-1.5 top-1/2 -translate-y-1/2 w-7 h-7 inline-flex items-center justify-center rounded text-[#64748B] hover:text-[#0F172A]"
+                  className="absolute right-1.5 top-1/2 -translate-y-1/2 w-7 h-7 inline-flex items-center justify-center rounded text-[#64748B] dark:text-[#94A3B8] hover:text-[#0F172A] dark:hover:text-[#F1F5F9]"
                 >
                   {showPassphrase ? (
                     <EyeOff className="w-3.5 h-3.5" />
@@ -284,7 +284,7 @@ export const BudgetPasswordModal: React.FC<BudgetPasswordModalProps> = ({
                 </button>
               </div>
               {isRemoveMode && (
-                <p className="text-[11px] text-[#64748B] mt-1.5 leading-relaxed">
+                <p className="text-[11px] text-[#64748B] dark:text-[#94A3B8] mt-1.5 leading-relaxed">
                   {da
                     ? 'Bekræft med den nuværende adgangskode for at dekryptere budgettet og deaktivere beskyttelsen sikkert.'
                     : 'Confirm with the current password to decrypt the budget and safely disable protection.'}
@@ -296,7 +296,7 @@ export const BudgetPasswordModal: React.FC<BudgetPasswordModalProps> = ({
               <div>
                 <label
                   htmlFor="budget-pw-confirm"
-                  className="block text-[11.5px] font-medium text-[#334155] mb-1"
+                  className="block text-[11.5px] font-medium text-[#334155] dark:text-[#CBD5E1] mb-1"
                 >
                   {da ? 'Bekræft adgangskode' : 'Confirm password'}
                 </label>
@@ -310,7 +310,7 @@ export const BudgetPasswordModal: React.FC<BudgetPasswordModalProps> = ({
                   }}
                   autoComplete="new-password"
                   placeholder={da ? 'Gentag adgangskode' : 'Re-enter password'}
-                  className="w-full h-9 px-3 rounded-md border border-[#CBD5E1] bg-[#FFFFFF] text-[13px] text-[#0F172A] focus:outline-none focus:border-[#172A3A]"
+                  className="w-full h-9 px-3 rounded-md border border-[#CBD5E1] dark:border-[#334155] bg-[#FFFFFF] dark:bg-[#111827] text-[13px] text-[#0F172A] dark:text-[#F1F5F9] focus:outline-none focus:border-[#172A3A] dark:focus:border-[#93A8E8]"
                   required
                 />
               </div>
@@ -318,8 +318,8 @@ export const BudgetPasswordModal: React.FC<BudgetPasswordModalProps> = ({
           </div>
 
           {isLockMode ? (
-            <div className="p-2.5 rounded-md bg-[#F8FAFC] border border-[#E2E8F0] text-[11px] text-[#475569] flex items-start gap-2">
-              <ShieldCheck className="w-3.5 h-3.5 text-[#157A5B] shrink-0 mt-0.5" />
+            <div className="p-2.5 rounded-md bg-[#F8FAFC] dark:bg-[#0F172A] border border-[#E2E8F0] dark:border-[#1E293B] text-[11px] text-[#475569] dark:text-[#94A3B8] flex items-start gap-2">
+              <ShieldCheck className="w-3.5 h-3.5 text-[#157A5B] dark:text-[#34D399] shrink-0 mt-0.5" />
               <span>
                 {da
                   ? 'Husk din adgangskode — krypteringen kører 100% lokalt og budgettet låses automatisk igen, når du forlader det.'
@@ -328,8 +328,8 @@ export const BudgetPasswordModal: React.FC<BudgetPasswordModalProps> = ({
             </div>
           ) : !isRemoveMode ? (
             <div className="space-y-2.5">
-              <div className="p-2.5 rounded-md bg-[#F8FAFC] border border-[#E2E8F0] text-[11px] text-[#475569] flex items-start gap-2">
-                <ShieldCheck className="w-3.5 h-3.5 text-[#157A5B] shrink-0 mt-0.5" />
+              <div className="p-2.5 rounded-md bg-[#F8FAFC] dark:bg-[#0F172A] border border-[#E2E8F0] dark:border-[#1E293B] text-[11px] text-[#475569] dark:text-[#94A3B8] flex items-start gap-2">
+                <ShieldCheck className="w-3.5 h-3.5 text-[#157A5B] dark:text-[#34D399] shrink-0 mt-0.5" />
                 <span>
                   {da
                     ? 'Låst ved afslutning aktiv: Budgettet forbliver krypteret lokalt og låses automatisk igen, når du forlader det, skifter fane eller er inaktiv.'
@@ -339,7 +339,7 @@ export const BudgetPasswordModal: React.FC<BudgetPasswordModalProps> = ({
 
               {allowPermanentRemove && (
                 <div className="pt-0.5 flex items-center justify-between gap-2 text-[11.5px]">
-                  <span className="text-[#64748B]">
+                  <span className="text-[#64748B] dark:text-[#94A3B8]">
                     {da
                       ? 'Vil du helt deaktivere låsen?'
                       : 'Want to permanently disable the lock?'}
@@ -351,7 +351,7 @@ export const BudgetPasswordModal: React.FC<BudgetPasswordModalProps> = ({
                       setError('');
                       setActiveMode('remove-lock');
                     }}
-                    className="font-medium text-[#B42840] hover:underline whitespace-nowrap"
+                    className="font-medium text-[#B42840] dark:text-[#FB7185] hover:underline whitespace-nowrap"
                   >
                     {da ? 'Fjern lås permanent' : 'Remove lock permanently'}
                   </button>
@@ -363,7 +363,7 @@ export const BudgetPasswordModal: React.FC<BudgetPasswordModalProps> = ({
           {error && (
             <div
               role="alert"
-              className="px-3 py-2 rounded-md bg-[#FFF1F2] border border-[#FECDD3] text-[12px] text-[#B42840]"
+              className="px-3 py-2 rounded-md bg-[#FFF1F2] dark:bg-[#3B111C]/55 border border-[#FECDD3] dark:border-[#6B1D30] text-[12px] text-[#B42840] dark:text-[#FB7185]"
             >
               {error}
             </div>
@@ -373,7 +373,7 @@ export const BudgetPasswordModal: React.FC<BudgetPasswordModalProps> = ({
             <button
               type="button"
               onClick={onClose}
-              className="h-8 px-3 rounded-md border border-[#CBD5E1] bg-[#FFFFFF] text-[12px] font-medium text-[#475569] hover:text-[#0F172A] hover:bg-[#F8FAFC]"
+              className="h-8 px-3 rounded-md border border-[#CBD5E1] dark:border-[#334155] bg-[#FFFFFF] dark:bg-[#111827] text-[12px] font-medium text-[#475569] dark:text-[#94A3B8] hover:text-[#0F172A] dark:hover:text-[#F1F5F9] hover:bg-[#F8FAFC] dark:hover:bg-[#1E293B]/70"
             >
               {da ? 'Annullér' : 'Cancel'}
             </button>
@@ -383,7 +383,7 @@ export const BudgetPasswordModal: React.FC<BudgetPasswordModalProps> = ({
               className={`h-8 px-3.5 inline-flex items-center gap-1.5 rounded-md text-[12px] font-medium text-[#FFFFFF] disabled:opacity-50 whitespace-nowrap transition-colors ${
                 isRemoveMode
                   ? 'bg-[#B42840] hover:bg-[#991B32]'
-                  : 'bg-[#172A3A] hover:bg-[#223B50]'
+                  : 'bg-[#172A3A] dark:bg-[#F1F5F9] dark:text-[#0B1120] hover:bg-[#223B50] dark:hover:bg-[#E2E8F0]'
               }`}
             >
               {isLockMode ? (

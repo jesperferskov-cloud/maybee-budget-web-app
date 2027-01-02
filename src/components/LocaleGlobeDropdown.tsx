@@ -88,16 +88,16 @@ export const LocaleGlobeDropdown: React.FC<LocaleGlobeDropdownProps> = ({
         aria-label={triggerAriaLabel}
         title={triggerAriaLabel}
         onClick={() => setOpen((prev) => !prev)}
-        className={`${heightClass} inline-flex items-center justify-center gap-1 rounded-md border transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-[#3A4C86] focus-visible:outline-offset-1 ${
+        className={`${heightClass} inline-flex items-center justify-center gap-1 rounded-md border transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-[#3A4C86] dark:focus-visible:outline-[#93A8E8] focus-visible:outline-offset-1 ${
           open
-            ? 'border-[#0F172A] bg-[#F8FAFC] text-[#0F172A]'
-            : 'border-[#E2E8F0] bg-[#FFFFFF] text-[#475569] hover:border-[#CBD5E1] hover:bg-[#F8FAFC] hover:text-[#0F172A]'
+            ? 'border-[#0F172A] dark:border-[#94A3B8] bg-[#F8FAFC] dark:bg-[#0F172A] text-[#0F172A] dark:text-[#F1F5F9]'
+            : 'border-[#E2E8F0] dark:border-[#1E293B] bg-[#FFFFFF] dark:bg-[#111827] text-[#475569] dark:text-[#94A3B8] hover:border-[#CBD5E1] dark:hover:border-[#475569] hover:bg-[#F8FAFC] dark:hover:bg-[#1E293B]/70 hover:text-[#0F172A] dark:hover:text-[#F1F5F9]'
         }`}
       >
         <Globe className="w-3.5 h-3.5 shrink-0" strokeWidth={1.75} aria-hidden="true" />
         <ChevronDown
-          className={`w-3 h-3 text-[#64748B] shrink-0 transition-transform duration-150 ${
-            open ? 'rotate-180 text-[#0F172A]' : ''
+          className={`w-3 h-3 text-[#64748B] dark:text-[#94A3B8] shrink-0 transition-transform duration-150 ${
+            open ? 'rotate-180 text-[#0F172A] dark:text-[#F1F5F9]' : ''
           }`}
           aria-hidden="true"
         />
@@ -109,7 +109,7 @@ export const LocaleGlobeDropdown: React.FC<LocaleGlobeDropdownProps> = ({
           aria-label={da ? 'Vælg sprog og valuta' : 'Choose language and currency'}
           className={`absolute ${
             align === 'left' ? 'left-0' : 'right-0'
-          } top-full mt-1.5 min-w-[168px] bg-[#FFFFFF] border border-[#E2E8F0] rounded-lg shadow-lg py-1 z-50`}
+          } top-full mt-1.5 min-w-[168px] bg-[#FFFFFF] dark:bg-[#111827] border border-[#E2E8F0] dark:border-[#1E293B] rounded-lg shadow-lg py-1 z-50`}
         >
           {LOCALE_CURRENCY_OPTIONS.map((opt) => {
             const isActive = opt.language === language && opt.currency === currency;
@@ -125,20 +125,20 @@ export const LocaleGlobeDropdown: React.FC<LocaleGlobeDropdownProps> = ({
                 }}
                 className={`w-full px-3 py-2 text-left text-[12px] flex items-center justify-between gap-3 transition-colors duration-150 whitespace-nowrap ${
                   isActive
-                    ? 'bg-[#F8FAFC] font-semibold text-[#0F172A]'
-                    : 'font-medium text-[#475569] hover:bg-[#F8FAFC] hover:text-[#0F172A]'
+                    ? 'bg-[#F8FAFC] dark:bg-[#0F172A] font-semibold text-[#0F172A] dark:text-[#F1F5F9]'
+                    : 'font-medium text-[#475569] dark:text-[#94A3B8] hover:bg-[#F8FAFC] dark:hover:bg-[#1E293B]/70 hover:text-[#0F172A] dark:hover:text-[#F1F5F9]'
                 }`}
               >
                 <span className="tabular">{opt.label}</span>
                 {isActive && (
-                  <Check className="w-3.5 h-3.5 text-[#0F172A] shrink-0" aria-hidden="true" />
+                  <Check className="w-3.5 h-3.5 text-[#0F172A] dark:text-[#F1F5F9] shrink-0" aria-hidden="true" />
                 )}
               </button>
             );
           })}
 
           {!activePreset && (
-            <div className="mt-1 pt-1.5 pb-1 px-3 border-t border-[#F1F5F9] text-[10.5px] text-[#64748B] tabular whitespace-nowrap">
+            <div className="mt-1 pt-1.5 pb-1 px-3 border-t border-[#F1F5F9] dark:border-[#1E293B] text-[10.5px] text-[#64748B] dark:text-[#94A3B8] tabular whitespace-nowrap">
               {da ? 'Aktiv:' : 'Active:'} {currentSummary}
             </div>
           )}

@@ -228,20 +228,20 @@ export const StartupBudgetView: React.FC<StartupBudgetViewProps> = ({
       item.vatRateCode
     );
     return (
-      <tr key={item.id} className="group hover:bg-[#F8FAFC] transition-colors">
+      <tr key={item.id} className="group hover:bg-[#F8FAFC] dark:hover:bg-[#1E293B]/70 transition-colors">
         <td className="py-2.5 pl-5 pr-3">
-          <div className="font-medium text-[#0F172A]">{item.title}</div>
+          <div className="font-medium text-[#0F172A] dark:text-[#F1F5F9]">{item.title}</div>
           {item.notes && (
-            <div className="text-[11px] text-[#64748B]">{item.notes}</div>
+            <div className="text-[11px] text-[#64748B] dark:text-[#94A3B8]">{item.notes}</div>
           )}
         </td>
-        <td className="py-2.5 px-3 text-[#475569] whitespace-nowrap">
+        <td className="py-2.5 px-3 text-[#475569] dark:text-[#94A3B8] whitespace-nowrap">
           {getStartupCategoryLabel(item.category, language)}
         </td>
-        <td className="py-2.5 px-3 text-[#64748B] tabular whitespace-nowrap">
+        <td className="py-2.5 px-3 text-[#64748B] dark:text-[#94A3B8] tabular whitespace-nowrap">
           {getVatRateShortLabel(item.vatRateCode, language)}
         </td>
-        <td className="py-2.5 px-3 text-right tabular text-[#0F172A] whitespace-nowrap">
+        <td className="py-2.5 px-3 text-right tabular text-[#0F172A] dark:text-[#F1F5F9] whitespace-nowrap">
           {item.amountInputMode === 'net' ? (
             <InlineEditableAmount
               amountDkk={item.enteredAmountDkk}
@@ -249,16 +249,16 @@ export const StartupBudgetView: React.FC<StartupBudgetViewProps> = ({
               eurRate={eurRate}
               onSaveDkk={(val) => onUpdateStartupItemAmount(item.id, val)}
               title={item.title}
-              className="font-medium text-[#0F172A]"
+              className="font-medium text-[#0F172A] dark:text-[#F1F5F9]"
             />
           ) : (
-            <span className="text-[#334155]">{fmt(bd.netDkk)}</span>
+            <span className="text-[#334155] dark:text-[#CBD5E1]">{fmt(bd.netDkk)}</span>
           )}
         </td>
-        <td className="py-2.5 px-3 text-right tabular text-[#4338CA] whitespace-nowrap">
+        <td className="py-2.5 px-3 text-right tabular text-[#4338CA] dark:text-[#93A8E8] whitespace-nowrap">
           {bd.vatDkk > 0.005 ? fmt(bd.vatDkk) : '—'}
         </td>
-        <td className="py-2.5 px-3 text-right tabular font-semibold text-[#0F172A] whitespace-nowrap">
+        <td className="py-2.5 px-3 text-right tabular font-semibold text-[#0F172A] dark:text-[#F1F5F9] whitespace-nowrap">
           {item.amountInputMode === 'gross' ? (
             <InlineEditableAmount
               amountDkk={item.enteredAmountDkk}
@@ -266,7 +266,7 @@ export const StartupBudgetView: React.FC<StartupBudgetViewProps> = ({
               eurRate={eurRate}
               onSaveDkk={(val) => onUpdateStartupItemAmount(item.id, val)}
               title={item.title}
-              className="font-semibold text-[#0F172A]"
+              className="font-semibold text-[#0F172A] dark:text-[#F1F5F9]"
             />
           ) : (
             fmt(bd.grossDkk)
@@ -277,7 +277,7 @@ export const StartupBudgetView: React.FC<StartupBudgetViewProps> = ({
             type="button"
             onClick={() => onDeleteStartupItem(item.id)}
             aria-label={da ? 'Slet post' : 'Delete item'}
-            className="w-7 h-7 inline-flex items-center justify-center rounded text-[#64748B] hover:text-[#BE123C] hover:bg-[#FFF1F2] transition-colors"
+            className="w-7 h-7 inline-flex items-center justify-center rounded text-[#64748B] dark:text-[#94A3B8] hover:text-[#BE123C] dark:hover:text-[#FDA4AF] hover:bg-[#FFF1F2] dark:hover:bg-[#4C1423]/70 transition-colors"
           >
             <Trash2 className="w-3.5 h-3.5" />
           </button>
@@ -293,26 +293,26 @@ export const StartupBudgetView: React.FC<StartupBudgetViewProps> = ({
   return (
     <div className="flex flex-col gap-5">
       {/* Header & Executive 4-KPI Strip */}
-      <section className="print-card bg-[#FFFFFF] border border-[#E2E8F0] rounded-lg overflow-hidden">
-        <div className="px-5 py-3.5 border-b border-[#E2E8F0] bg-[#F8FAFC] flex flex-wrap items-center justify-between gap-3">
+      <section className="print-card bg-[#FFFFFF] dark:bg-[#111827] border border-[#E2E8F0] dark:border-[#1E293B] rounded-lg overflow-hidden">
+        <div className="px-5 py-3.5 border-b border-[#E2E8F0] dark:border-[#1E293B] bg-[#F8FAFC] dark:bg-[#0F172A] flex flex-wrap items-center justify-between gap-3">
           <div className="flex flex-wrap items-center gap-3 min-w-0">
             <button
               type="button"
               onClick={onSwitchToOperating}
-              className="no-print h-8 px-3 inline-flex items-center gap-1.5 rounded-md border border-[#CBD5E1] bg-[#FFFFFF] text-[12px] font-medium text-[#334155] hover:text-[#0F172A] hover:bg-[#F1F5F9] transition-colors whitespace-nowrap shrink-0"
+              className="no-print h-8 px-3 inline-flex items-center gap-1.5 rounded-md border border-[#CBD5E1] dark:border-[#334155] bg-[#FFFFFF] dark:bg-[#111827] text-[12px] font-medium text-[#334155] dark:text-[#CBD5E1] hover:text-[#0F172A] dark:hover:text-[#F1F5F9] hover:bg-[#F1F5F9] dark:hover:bg-[#1E293B] transition-colors whitespace-nowrap shrink-0"
             >
-              <ArrowLeft className="w-3.5 h-3.5 text-[#475569]" />
+              <ArrowLeft className="w-3.5 h-3.5 text-[#475569] dark:text-[#94A3B8]" />
               <span>
                 {da ? 'Skift til Driftsbudget' : 'Switch to Operating Budget'}
               </span>
             </button>
             <div>
-              <h2 className="text-[14px] font-semibold text-[#0F172A] tracking-[-0.01em]">
+              <h2 className="text-[14px] font-semibold text-[#0F172A] dark:text-[#F1F5F9] tracking-[-0.01em]">
                 {da
                   ? `Etableringsbudget (Debet & Kredit) · ${workspace.workspaceName}`
                   : `Startup Budget (Debit & Credit) · ${workspace.workspaceName}`}
               </h2>
-              <p className="text-[12px] text-[#64748B] mt-0.5">
+              <p className="text-[12px] text-[#64748B] dark:text-[#94A3B8] mt-0.5">
                 {da
                   ? 'Én samlet kilde til sandhed: Anvendelse (Debet), Finansiering (Kredit) og direkte kobling til Driftsbudgettet.'
                   : 'Single source of truth: Capital Uses (Debit), Financing (Credit), and direct Operating Budget synchronization.'}
@@ -321,13 +321,13 @@ export const StartupBudgetView: React.FC<StartupBudgetViewProps> = ({
           </div>
 
           {/* Calm sync status indicator */}
-          <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md border border-[#CBD5E1] bg-[#FFFFFF] text-[11.5px] font-medium text-[#334155] shrink-0">
-            <CheckCircle2 className="w-3.5 h-3.5 text-[#157A5B] shrink-0" />
+          <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md border border-[#CBD5E1] dark:border-[#334155] bg-[#FFFFFF] dark:bg-[#111827] text-[11.5px] font-medium text-[#334155] dark:text-[#CBD5E1] shrink-0">
+            <CheckCircle2 className="w-3.5 h-3.5 text-[#157A5B] dark:text-[#34D399] shrink-0" />
             <span>
               {da ? 'Synkroniseret med Driftsbudget' : 'Synced with Operating Budget'}
             </span>
             {syncedPartsCount > 0 && (
-              <span className="text-[#64748B] font-normal tabular">
+              <span className="text-[#64748B] dark:text-[#94A3B8] font-normal tabular">
                 ·{' '}
                 {da
                   ? `${syncedPartsCount} ${syncedPartsCount === 1 ? 'kobling' : 'koblinger'}`
@@ -338,32 +338,32 @@ export const StartupBudgetView: React.FC<StartupBudgetViewProps> = ({
         </div>
 
         {/* Top 4 KPI Cards */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-[#E2E8F0]">
+        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-[#E2E8F0] dark:divide-[#1E293B]">
           <div className="px-5 py-4">
-            <div className="text-[11px] font-medium uppercase tracking-[0.04em] text-[#64748B]">
+            <div className="text-[11px] font-medium uppercase tracking-[0.04em] text-[#64748B] dark:text-[#94A3B8]">
               {da
                 ? 'Kapitalbehov (Anvendelse / Debet)'
                 : 'Capital Required (Uses / Debit)'}
             </div>
-            <div className="mt-1 text-[20px] font-semibold tracking-tight tabular text-[#0F172A]">
+            <div className="mt-1 text-[20px] font-semibold tracking-tight tabular text-[#0F172A] dark:text-[#F1F5F9]">
               {fmt(summary.totalGrossRequiredDkk)}
             </div>
-            <div className="mt-1 text-[11px] text-[#64748B] tabular">
+            <div className="mt-1 text-[11px] text-[#64748B] dark:text-[#94A3B8] tabular">
               {da ? 'Netto (CAPEX):' : 'Net (CAPEX):'}{' '}
-              <strong className="font-medium text-[#475569]">
+              <strong className="font-medium text-[#475569] dark:text-[#94A3B8]">
                 {fmt(summary.totalNetCapexDkk)}
               </strong>
             </div>
           </div>
 
           <div className="px-5 py-4">
-            <div className="text-[11px] font-medium uppercase tracking-[0.04em] text-[#64748B]">
+            <div className="text-[11px] font-medium uppercase tracking-[0.04em] text-[#64748B] dark:text-[#94A3B8]">
               {da ? 'Købsmoms til gode (25%)' : 'Recoverable Input VAT (25%)'}
             </div>
-            <div className="mt-1 text-[20px] font-semibold tracking-tight tabular text-[#4338CA]">
+            <div className="mt-1 text-[20px] font-semibold tracking-tight tabular text-[#4338CA] dark:text-[#93A8E8]">
               {fmt(summary.totalInputVatDkk)}
             </div>
-            <div className="mt-1 text-[11px] text-[#64748B]">
+            <div className="mt-1 text-[11px] text-[#64748B] dark:text-[#94A3B8]">
               {da
                 ? 'Udlægges ved opstart · Refunderes via første momsangivelse'
                 : 'Paid up front · Reclaimed on first Danish VAT filing'}
@@ -371,22 +371,22 @@ export const StartupBudgetView: React.FC<StartupBudgetViewProps> = ({
           </div>
 
           <div className="px-5 py-4">
-            <div className="text-[11px] font-medium uppercase tracking-[0.04em] text-[#64748B]">
+            <div className="text-[11px] font-medium uppercase tracking-[0.04em] text-[#64748B] dark:text-[#94A3B8]">
               {da ? 'Finansiering (Kredit)' : 'Financing (Credit)'}
             </div>
-            <div className="mt-1 text-[20px] font-semibold tracking-tight tabular text-[#0F172A]">
+            <div className="mt-1 text-[20px] font-semibold tracking-tight tabular text-[#0F172A] dark:text-[#F1F5F9]">
               {fmt(summary.totalAvailableCapitalDkk)}
             </div>
-            <div className="mt-1 text-[11px] text-[#64748B] tabular">
+            <div className="mt-1 text-[11px] text-[#64748B] dark:text-[#94A3B8] tabular">
               {da ? 'Kontant kapital:' : 'Cash funding:'}{' '}
-              <strong className="font-medium text-[#475569]">
+              <strong className="font-medium text-[#475569] dark:text-[#94A3B8]">
                 {fmt(cashFinancingDkk)}
               </strong>
               {summary.creditLineDkk > 0 && (
                 <>
                   {' · '}
                   {da ? 'Kreditbuffer:' : 'Credit buffer:'}{' '}
-                  <strong className="font-medium text-[#475569]">
+                  <strong className="font-medium text-[#475569] dark:text-[#94A3B8]">
                     {fmt(summary.creditLineDkk)}
                   </strong>
                 </>
@@ -394,10 +394,10 @@ export const StartupBudgetView: React.FC<StartupBudgetViewProps> = ({
             </div>
           </div>
 
-          <div className="px-5 py-4 bg-[#F8FAFC]/60">
+          <div className="px-5 py-4 bg-[#F8FAFC]/60 dark:bg-[#0F172A]/60">
             <div
               className={`text-[11px] font-medium uppercase tracking-[0.04em] ${
-                hasGap ? 'text-[#BE123C]' : 'text-[#059669]'
+                hasGap ? 'text-[#BE123C] dark:text-[#FB7185]' : 'text-[#059669] dark:text-[#34D399]'
               }`}
             >
               {hasGap
@@ -414,7 +414,7 @@ export const StartupBudgetView: React.FC<StartupBudgetViewProps> = ({
             </div>
             <div
               className={`mt-1 text-[20px] font-semibold tracking-tight tabular ${
-                hasGap ? 'text-[#BE123C]' : 'text-[#059669]'
+                hasGap ? 'text-[#BE123C] dark:text-[#FB7185]' : 'text-[#059669] dark:text-[#34D399]'
               }`}
             >
               {hasGap
@@ -423,7 +423,7 @@ export const StartupBudgetView: React.FC<StartupBudgetViewProps> = ({
                 ? fmt(0)
                 : fmt(summary.surplusLiquidityDkk, true)}
             </div>
-            <div className="mt-1 text-[11px] text-[#64748B] tabular">
+            <div className="mt-1 text-[11px] text-[#64748B] dark:text-[#94A3B8] tabular">
               {impliedRunwayMonths !== null
                 ? da
                   ? `~${impliedRunwayMonths.toFixed(1)} mdr. driftsbuffer inkl. reserve`
@@ -441,22 +441,22 @@ export const StartupBudgetView: React.FC<StartupBudgetViewProps> = ({
       </section>
 
       {/* SECTION A: ANVENDELSE (DEBET / KAPITALBEHOV) */}
-      <section className="print-card bg-[#FFFFFF] border border-[#E2E8F0] rounded-lg overflow-hidden">
-        <div className="px-5 py-3.5 border-b border-[#E2E8F0] flex flex-wrap items-center justify-between gap-3">
+      <section className="print-card bg-[#FFFFFF] dark:bg-[#111827] border border-[#E2E8F0] dark:border-[#1E293B] rounded-lg overflow-hidden">
+        <div className="px-5 py-3.5 border-b border-[#E2E8F0] dark:border-[#1E293B] flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h3 className="text-[14px] font-semibold text-[#0F172A]">
+            <h3 className="text-[14px] font-semibold text-[#0F172A] dark:text-[#F1F5F9]">
               {da
                 ? 'A. Anvendelse (Debet / Kapitalbehov)'
                 : 'A. Capital Uses (Debit / Capital Required)'}
             </h3>
-            <p className="text-[12px] text-[#64748B] mt-0.5">
+            <p className="text-[12px] text-[#64748B] dark:text-[#94A3B8] mt-0.5">
               {da
                 ? 'Anlægsaktiver & indretning samt omsætningsaktiver & opstart — klik på et beløb for at redigere direkte.'
                 : 'Fixed assets & fit-out plus current assets & setup — click any amount to edit inline.'}
             </p>
           </div>
           <div className="no-print flex flex-wrap items-center gap-1.5 text-[11px]">
-            <span className="text-[#64748B] mr-1">
+            <span className="text-[#64748B] dark:text-[#94A3B8] mr-1">
               {da ? 'Hurtig udfyldning:' : 'Quick fill:'}
             </span>
             {[
@@ -493,7 +493,7 @@ export const StartupBudgetView: React.FC<StartupBudgetViewProps> = ({
                 key={preset.category}
                 type="button"
                 onClick={() => handleQuickAddPreset(preset)}
-                className="h-6 px-2 rounded border border-[#E2E8F0] bg-[#F8FAFC] text-[#334155] hover:bg-[#E2E8F0]/70 hover:text-[#0F172A] transition-colors whitespace-nowrap"
+                className="h-6 px-2 rounded border border-[#E2E8F0] dark:border-[#1E293B] bg-[#F8FAFC] dark:bg-[#0F172A] text-[#334155] dark:text-[#CBD5E1] hover:bg-[#E2E8F0]/70 dark:hover:bg-[#334155]/70 hover:text-[#0F172A] dark:hover:text-[#F1F5F9] transition-colors whitespace-nowrap"
               >
                 + {da ? preset.titleDa : preset.titleEn}
               </button>
@@ -504,12 +504,12 @@ export const StartupBudgetView: React.FC<StartupBudgetViewProps> = ({
         {/* Inline Add Form */}
         <form
           onSubmit={handleAdd}
-          className="no-print px-5 py-3.5 bg-[#F8FAFC] border-b border-[#E2E8F0] grid grid-cols-1 md:grid-cols-12 gap-2.5 items-end"
+          className="no-print px-5 py-3.5 bg-[#F8FAFC] dark:bg-[#0F172A] border-b border-[#E2E8F0] dark:border-[#1E293B] grid grid-cols-1 md:grid-cols-12 gap-2.5 items-end"
         >
           <div className="md:col-span-3">
             <label
               htmlFor="st-title"
-              className="block text-[11px] font-medium text-[#475569] mb-1"
+              className="block text-[11px] font-medium text-[#475569] dark:text-[#94A3B8] mb-1"
             >
               {da ? 'Anvendelsespost (Debet)' : 'Use / Asset Item (Debit)'}
             </label>
@@ -524,14 +524,14 @@ export const StartupBudgetView: React.FC<StartupBudgetViewProps> = ({
                   ? 'f.eks. Depositum, Indretning, Varelager'
                   : 'e.g. Deposit, Fit-out, Inventory'
               }
-              className="w-full h-8 px-2.5 text-[12px] bg-[#FFFFFF] border border-[#CBD5E1] rounded-md text-[#0F172A]"
+              className="w-full h-8 px-2.5 text-[12px] bg-[#FFFFFF] dark:bg-[#111827] border border-[#CBD5E1] dark:border-[#334155] rounded-md text-[#0F172A] dark:text-[#F1F5F9]"
             />
           </div>
 
           <div className="md:col-span-3">
             <label
               htmlFor="st-cat"
-              className="block text-[11px] font-medium text-[#475569] mb-1"
+              className="block text-[11px] font-medium text-[#475569] dark:text-[#94A3B8] mb-1"
             >
               {da ? 'Gruppe & kategori' : 'Group & category'}
             </label>
@@ -541,7 +541,7 @@ export const StartupBudgetView: React.FC<StartupBudgetViewProps> = ({
               onChange={(e) =>
                 handleCategoryChange(e.target.value as StartupCostCategory)
               }
-              className="w-full h-8 px-2 text-[12px] bg-[#FFFFFF] border border-[#CBD5E1] rounded-md text-[#0F172A]"
+              className="w-full h-8 px-2 text-[12px] bg-[#FFFFFF] dark:bg-[#111827] border border-[#CBD5E1] dark:border-[#334155] rounded-md text-[#0F172A] dark:text-[#F1F5F9]"
             >
               <optgroup
                 label={getStartupDebitGroupLabel('fixed_assets', language)}
@@ -567,7 +567,7 @@ export const StartupBudgetView: React.FC<StartupBudgetViewProps> = ({
           <div className="md:col-span-2">
             <label
               htmlFor="st-amt"
-              className="block text-[11px] font-medium text-[#475569] mb-1"
+              className="block text-[11px] font-medium text-[#475569] dark:text-[#94A3B8] mb-1"
             >
               {da ? `Beløb (${currency})` : `Amount (${currency})`}
             </label>
@@ -580,14 +580,14 @@ export const StartupBudgetView: React.FC<StartupBudgetViewProps> = ({
               value={amountInput}
               onChange={(e) => setAmountInput(e.target.value)}
               placeholder="25000"
-              className="w-full h-8 px-2.5 text-[12px] bg-[#FFFFFF] border border-[#CBD5E1] rounded-md text-[#0F172A] tabular"
+              className="w-full h-8 px-2.5 text-[12px] bg-[#FFFFFF] dark:bg-[#111827] border border-[#CBD5E1] dark:border-[#334155] rounded-md text-[#0F172A] dark:text-[#F1F5F9] tabular"
             />
           </div>
 
           <div className="md:col-span-1">
             <label
               htmlFor="st-mode"
-              className="block text-[11px] font-medium text-[#475569] mb-1"
+              className="block text-[11px] font-medium text-[#475569] dark:text-[#94A3B8] mb-1"
             >
               {da ? 'Tilstand' : 'Basis'}
             </label>
@@ -598,7 +598,7 @@ export const StartupBudgetView: React.FC<StartupBudgetViewProps> = ({
               onChange={(e) =>
                 setAmountInputMode(e.target.value as AmountInputMode)
               }
-              className="w-full h-8 px-1.5 text-[11.5px] bg-[#FFFFFF] border border-[#CBD5E1] rounded-md text-[#0F172A] disabled:bg-[#F1F5F9] disabled:text-[#64748B]"
+              className="w-full h-8 px-1.5 text-[11.5px] bg-[#FFFFFF] dark:bg-[#111827] border border-[#CBD5E1] dark:border-[#334155] rounded-md text-[#0F172A] dark:text-[#F1F5F9] disabled:bg-[#F1F5F9] dark:disabled:bg-[#0F172A] disabled:text-[#64748B] dark:disabled:text-[#475569]"
             >
               <option value="net">{getAmountModeLabel('net', language)}</option>
               <option value="gross">
@@ -610,7 +610,7 @@ export const StartupBudgetView: React.FC<StartupBudgetViewProps> = ({
           <div className="md:col-span-1">
             <label
               htmlFor="st-vat"
-              className="block text-[11px] font-medium text-[#475569] mb-1"
+              className="block text-[11px] font-medium text-[#475569] dark:text-[#94A3B8] mb-1"
             >
               {da ? 'Moms' : 'VAT'}
             </label>
@@ -619,7 +619,7 @@ export const StartupBudgetView: React.FC<StartupBudgetViewProps> = ({
               value={isReserveCategory ? '0' : vatRateCode}
               disabled={isReserveCategory}
               onChange={(e) => setVatRateCode(e.target.value as VatRateCode)}
-              className="w-full h-8 px-1.5 text-[11.5px] bg-[#FFFFFF] border border-[#CBD5E1] rounded-md text-[#0F172A] disabled:bg-[#F1F5F9] disabled:text-[#64748B]"
+              className="w-full h-8 px-1.5 text-[11.5px] bg-[#FFFFFF] dark:bg-[#111827] border border-[#CBD5E1] dark:border-[#334155] rounded-md text-[#0F172A] dark:text-[#F1F5F9] disabled:bg-[#F1F5F9] dark:disabled:bg-[#0F172A] disabled:text-[#64748B] dark:disabled:text-[#475569]"
             >
               {ALL_VAT_RATES.map((rate) => (
                 <option key={rate} value={rate}>
@@ -632,7 +632,7 @@ export const StartupBudgetView: React.FC<StartupBudgetViewProps> = ({
           <div className="md:col-span-2">
             <button
               type="submit"
-              className="w-full h-8 px-3 inline-flex items-center justify-center gap-1.5 rounded-md bg-[#0F172A] text-[12px] font-medium text-[#FFFFFF] hover:bg-[#1E293B] whitespace-nowrap"
+              className="w-full h-8 px-3 inline-flex items-center justify-center gap-1.5 rounded-md bg-[#0F172A] dark:bg-[#F1F5F9] dark:text-[#0B1120] text-[12px] font-medium text-[#FFFFFF] hover:bg-[#1E293B] dark:hover:bg-[#E2E8F0] whitespace-nowrap"
             >
               <Plus className="w-3.5 h-3.5" />
               <span>{da ? 'Tilføj post' : 'Add item'}</span>
@@ -644,7 +644,7 @@ export const StartupBudgetView: React.FC<StartupBudgetViewProps> = ({
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse text-[12px]">
             <thead>
-              <tr className="border-b border-[#E2E8F0] bg-[#F8FAFC] text-[11px] font-medium text-[#64748B]">
+              <tr className="border-b border-[#E2E8F0] dark:border-[#1E293B] bg-[#F8FAFC] dark:bg-[#0F172A] text-[11px] font-medium text-[#64748B] dark:text-[#94A3B8]">
                 <th className="py-2.5 pl-5 pr-3">
                   {da ? 'Postering' : 'Line item'}
                 </th>
@@ -663,15 +663,15 @@ export const StartupBudgetView: React.FC<StartupBudgetViewProps> = ({
               </tr>
             </thead>
 
-            <tbody className="divide-y divide-[#F1F5F9]">
+            <tbody className="divide-y divide-[#F1F5F9] dark:divide-[#1E293B]">
               {/* Group A1: Anlægsaktiver & indretning */}
-              <tr className="bg-[#F8FAFC]/90 border-b border-[#E2E8F0]">
+              <tr className="bg-[#F8FAFC]/90 dark:bg-[#0F172A]/90 border-b border-[#E2E8F0] dark:border-[#1E293B]">
                 <td
                   colSpan={7}
-                  className="py-2 px-5 text-[11px] font-semibold uppercase tracking-[0.04em] text-[#334155]"
+                  className="py-2 px-5 text-[11px] font-semibold uppercase tracking-[0.04em] text-[#334155] dark:text-[#CBD5E1]"
                 >
                   {getStartupDebitGroupLabel('fixed_assets', language)}
-                  <span className="ml-2 font-normal normal-case tracking-normal text-[#64748B]">
+                  <span className="ml-2 font-normal normal-case tracking-normal text-[#64748B] dark:text-[#94A3B8]">
                     {da
                       ? '(Depositum 0% moms, istandsættelse/indretning, IT-udstyr, inventar & møbler)'
                       : '(Deposit 0% VAT, fit-out, IT equipment, furniture & fixtures)'}
@@ -683,7 +683,7 @@ export const StartupBudgetView: React.FC<StartupBudgetViewProps> = ({
                 <tr>
                   <td
                     colSpan={7}
-                    className="py-4 px-5 text-[11.5px] text-[#64748B]"
+                    className="py-4 px-5 text-[11.5px] text-[#64748B] dark:text-[#94A3B8]"
                   >
                     {da
                       ? 'Ingen anlægsaktiver endnu — tilføj f.eks. depositum, indretning, IT-udstyr eller inventar ovenfor.'
@@ -694,34 +694,34 @@ export const StartupBudgetView: React.FC<StartupBudgetViewProps> = ({
                 fixedAssetItems.map(renderDebitItemRow)
               )}
 
-              <tr className="bg-[#F8FAFC]/50 border-t border-[#E2E8F0] font-medium">
-                <td colSpan={3} className="py-2 pl-5 pr-3 text-[#334155]">
+              <tr className="bg-[#F8FAFC]/50 dark:bg-[#0F172A]/50 border-t border-[#E2E8F0] dark:border-[#1E293B] font-medium">
+                <td colSpan={3} className="py-2 pl-5 pr-3 text-[#334155] dark:text-[#CBD5E1]">
                   {da
                     ? 'Subtotal · Anlægsaktiver & indretning'
                     : 'Subtotal · Fixed assets & fit-out'}
                 </td>
-                <td className="py-2 px-3 text-right tabular text-[#334155] whitespace-nowrap">
+                <td className="py-2 px-3 text-right tabular text-[#334155] dark:text-[#CBD5E1] whitespace-nowrap">
                   {fmt(summary.fixedAssetsNetDkk)}
                 </td>
-                <td className="py-2 px-3 text-right tabular text-[#4338CA] whitespace-nowrap">
+                <td className="py-2 px-3 text-right tabular text-[#4338CA] dark:text-[#93A8E8] whitespace-nowrap">
                   {summary.fixedAssetsVatDkk > 0.005
                     ? fmt(summary.fixedAssetsVatDkk)
                     : '—'}
                 </td>
-                <td className="py-2 px-3 text-right tabular font-semibold text-[#0F172A] whitespace-nowrap">
+                <td className="py-2 px-3 text-right tabular font-semibold text-[#0F172A] dark:text-[#F1F5F9] whitespace-nowrap">
                   {fmt(summary.fixedAssetsGrossDkk)}
                 </td>
                 <td className="no-print py-2 pr-5" />
               </tr>
 
               {/* Group A2: Omsætningsaktiver & opstart */}
-              <tr className="bg-[#F8FAFC]/90 border-t border-b border-[#E2E8F0]">
+              <tr className="bg-[#F8FAFC]/90 dark:bg-[#0F172A]/90 border-t border-b border-[#E2E8F0] dark:border-[#1E293B]">
                 <td
                   colSpan={7}
-                  className="py-2 px-5 text-[11px] font-semibold uppercase tracking-[0.04em] text-[#334155]"
+                  className="py-2 px-5 text-[11px] font-semibold uppercase tracking-[0.04em] text-[#334155] dark:text-[#CBD5E1]"
                 >
                   {getStartupDebitGroupLabel('current_assets', language)}
-                  <span className="ml-2 font-normal normal-case tracking-normal text-[#64748B]">
+                  <span className="ml-2 font-normal normal-case tracking-normal text-[#64748B] dark:text-[#94A3B8]">
                     {da
                       ? '(Varelager, markedsføring/hjemmeside, rådgivning, stiftelsesomkostninger, likviditetsreserve)'
                       : '(Inventory, marketing/website, advisory, loan setup fee, liquidity reserve)'}
@@ -735,20 +735,20 @@ export const StartupBudgetView: React.FC<StartupBudgetViewProps> = ({
               {summary.loanOriginationFeeDkk > 0 && (
                 <tr
                   data-source="establishment_loan_fee"
-                  className="bg-[#F8FAFC]/60 hover:bg-[#F1F5F9]/70 transition-colors"
+                  className="bg-[#F8FAFC]/60 dark:bg-[#0F172A]/60 hover:bg-[#F1F5F9]/70 dark:hover:bg-[#1E293B] transition-colors"
                 >
                   <td className="py-2.5 pl-5 pr-3">
                     <div className="flex flex-wrap items-center gap-2">
                       <Lock
                         aria-hidden="true"
-                        className="w-3 h-3 text-[#64748B] shrink-0"
+                        className="w-3 h-3 text-[#64748B] dark:text-[#94A3B8] shrink-0"
                       />
-                      <span className="font-medium text-[#0F172A]">
+                      <span className="font-medium text-[#0F172A] dark:text-[#F1F5F9]">
                         {da
                           ? 'Låne-/stiftelsesomkostninger (erhvervslån)'
                           : 'Loan origination / setup fee (bank loan)'}
                       </span>
-                      <span className="inline-flex items-center gap-1 text-[10.5px] font-medium text-[#3A4C86]">
+                      <span className="inline-flex items-center gap-1 text-[10.5px] font-medium text-[#3A4C86] dark:text-[#93A8E8]">
                         <Link2 className="w-3 h-3 shrink-0" />
                         <span>
                           {da
@@ -757,25 +757,25 @@ export const StartupBudgetView: React.FC<StartupBudgetViewProps> = ({
                         </span>
                       </span>
                     </div>
-                    <div className="text-[11px] text-[#64748B] mt-0.5">
+                    <div className="text-[11px] text-[#64748B] dark:text-[#94A3B8] mt-0.5">
                       {da
                         ? 'Engangsgebyr ved låneoptagelse i sektion B (0% moms · Skrivebeskyttet · Ingen dobbeltregning).'
                         : 'One-time fee from Section B bank loan (0% VAT · Read-only · Zero double-counting).'}
                     </div>
                   </td>
-                  <td className="py-2.5 px-3 text-[#475569] whitespace-nowrap">
+                  <td className="py-2.5 px-3 text-[#475569] dark:text-[#94A3B8] whitespace-nowrap">
                     {da ? 'Låneomkostning' : 'Loan fee'}
                   </td>
-                  <td className="py-2.5 px-3 text-[#64748B] tabular whitespace-nowrap">
+                  <td className="py-2.5 px-3 text-[#64748B] dark:text-[#94A3B8] tabular whitespace-nowrap">
                     {getVatRateShortLabel('0', language)}
                   </td>
-                  <td className="py-2.5 px-3 text-right tabular text-[#334155] whitespace-nowrap">
+                  <td className="py-2.5 px-3 text-right tabular text-[#334155] dark:text-[#CBD5E1] whitespace-nowrap">
                     {fmt(summary.loanOriginationFeeDkk)}
                   </td>
-                  <td className="py-2.5 px-3 text-right tabular text-[#94A3B8] whitespace-nowrap">
+                  <td className="py-2.5 px-3 text-right tabular text-[#94A3B8] dark:text-[#64748B] whitespace-nowrap">
                     —
                   </td>
-                  <td className="py-2.5 px-3 text-right tabular font-semibold text-[#0F172A] whitespace-nowrap">
+                  <td className="py-2.5 px-3 text-right tabular font-semibold text-[#0F172A] dark:text-[#F1F5F9] whitespace-nowrap">
                     {fmt(summary.loanOriginationFeeDkk)}
                   </td>
                   <td className="no-print py-2.5 pl-2 pr-5 text-right">
@@ -785,7 +785,7 @@ export const StartupBudgetView: React.FC<StartupBudgetViewProps> = ({
                           ? 'Redigér stiftelsesomkostning under Erhvervslån i sektion B'
                           : 'Edit origination fee under Bank Loan in Section B'
                       }
-                      className="inline-flex items-center justify-center w-7 h-7 text-[#94A3B8]"
+                      className="inline-flex items-center justify-center w-7 h-7 text-[#94A3B8] dark:text-[#64748B]"
                     >
                       <Lock className="w-3 h-3" />
                     </span>
@@ -796,16 +796,16 @@ export const StartupBudgetView: React.FC<StartupBudgetViewProps> = ({
               {/* Dedicated Linked Liquidity Reserve Row (source: 'establishment_reserve') */}
               <tr
                 data-source="establishment_reserve"
-                className="bg-[#F8FAFC]/40 hover:bg-[#F8FAFC] transition-colors"
+                className="bg-[#F8FAFC]/40 dark:bg-[#0F172A]/40 hover:bg-[#F8FAFC] dark:hover:bg-[#1E293B]/70 transition-colors"
               >
                 <td className="py-2.5 pl-5 pr-3">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="font-medium text-[#0F172A]">
+                    <span className="font-medium text-[#0F172A] dark:text-[#F1F5F9]">
                       {da
                         ? 'Likviditetsreserve (kassebeholdning)'
                         : 'Liquidity reserve (cash on hand)'}
                     </span>
-                    <span className="inline-flex items-center gap-1 text-[10.5px] font-medium text-[#157A5B]">
+                    <span className="inline-flex items-center gap-1 text-[10.5px] font-medium text-[#157A5B] dark:text-[#34D399]">
                       <Link2 className="w-3 h-3 shrink-0" />
                       <span>
                         {da
@@ -814,25 +814,25 @@ export const StartupBudgetView: React.FC<StartupBudgetViewProps> = ({
                       </span>
                     </span>
                   </div>
-                  <div className="text-[11px] text-[#64748B] mt-0.5">
+                  <div className="text-[11px] text-[#64748B] dark:text-[#94A3B8] mt-0.5">
                     {da
                       ? 'Overføres direkte som initial Startsaldo (Primo) i Driftsbudget (0% moms · Ikke omsætning · Ingen dobbeltregning).'
                       : 'Flows directly into Operating Budget as initial Opening Balance (0% VAT · Not revenue · Zero double-counting).'}
                   </div>
                 </td>
-                <td className="py-2.5 px-3 text-[#475569] whitespace-nowrap">
+                <td className="py-2.5 px-3 text-[#475569] dark:text-[#94A3B8] whitespace-nowrap">
                   {getStartupCategoryLabel('reserve', language)}
                 </td>
-                <td className="py-2.5 px-3 text-[#64748B] tabular whitespace-nowrap">
+                <td className="py-2.5 px-3 text-[#64748B] dark:text-[#94A3B8] tabular whitespace-nowrap">
                   {getVatRateShortLabel('0', language)}
                 </td>
-                <td className="py-2.5 px-3 text-right tabular text-[#334155] whitespace-nowrap">
+                <td className="py-2.5 px-3 text-right tabular text-[#334155] dark:text-[#CBD5E1] whitespace-nowrap">
                   {fmt(summary.liquidityReserveDkk)}
                 </td>
-                <td className="py-2.5 px-3 text-right tabular text-[#94A3B8] whitespace-nowrap">
+                <td className="py-2.5 px-3 text-right tabular text-[#94A3B8] dark:text-[#64748B] whitespace-nowrap">
                   —
                 </td>
-                <td className="py-2.5 px-3 text-right tabular font-semibold text-[#0F172A] whitespace-nowrap">
+                <td className="py-2.5 px-3 text-right tabular font-semibold text-[#0F172A] dark:text-[#F1F5F9] whitespace-nowrap">
                   <InlineEditableAmount
                     amountDkk={summary.liquidityReserveDkk}
                     currency={currency}
@@ -844,7 +844,7 @@ export const StartupBudgetView: React.FC<StartupBudgetViewProps> = ({
                         ? 'Redigér likviditetsreserve (kassebeholdning)'
                         : 'Edit liquidity reserve (cash on hand)'
                     }
-                    className="font-semibold text-[#0F172A]"
+                    className="font-semibold text-[#0F172A] dark:text-[#F1F5F9]"
                   />
                 </td>
                 <td className="no-print py-2.5 pl-2 pr-5 text-right">
@@ -858,7 +858,7 @@ export const StartupBudgetView: React.FC<StartupBudgetViewProps> = ({
                           ? 'Nulstil likviditetsreserve'
                           : 'Clear liquidity reserve'
                       }
-                      className="w-7 h-7 inline-flex items-center justify-center rounded text-[#64748B] hover:text-[#BE123C] hover:bg-[#FFF1F2] transition-colors"
+                      className="w-7 h-7 inline-flex items-center justify-center rounded text-[#64748B] dark:text-[#94A3B8] hover:text-[#BE123C] dark:hover:text-[#FDA4AF] hover:bg-[#FFF1F2] dark:hover:bg-[#4C1423]/70 transition-colors"
                     >
                       <Trash2 className="w-3.5 h-3.5" />
                     </button>
@@ -866,21 +866,21 @@ export const StartupBudgetView: React.FC<StartupBudgetViewProps> = ({
                 </td>
               </tr>
 
-              <tr className="bg-[#F8FAFC]/50 border-t border-[#E2E8F0] font-medium">
-                <td colSpan={3} className="py-2 pl-5 pr-3 text-[#334155]">
+              <tr className="bg-[#F8FAFC]/50 dark:bg-[#0F172A]/50 border-t border-[#E2E8F0] dark:border-[#1E293B] font-medium">
+                <td colSpan={3} className="py-2 pl-5 pr-3 text-[#334155] dark:text-[#CBD5E1]">
                   {da
                     ? 'Subtotal · Omsætningsaktiver & opstart'
                     : 'Subtotal · Current assets & setup'}
                 </td>
-                <td className="py-2 px-3 text-right tabular text-[#334155] whitespace-nowrap">
+                <td className="py-2 px-3 text-right tabular text-[#334155] dark:text-[#CBD5E1] whitespace-nowrap">
                   {fmt(summary.currentAssetsNetDkk)}
                 </td>
-                <td className="py-2 px-3 text-right tabular text-[#4338CA] whitespace-nowrap">
+                <td className="py-2 px-3 text-right tabular text-[#4338CA] dark:text-[#93A8E8] whitespace-nowrap">
                   {summary.currentAssetsVatDkk > 0.005
                     ? fmt(summary.currentAssetsVatDkk)
                     : '—'}
                 </td>
-                <td className="py-2 px-3 text-right tabular font-semibold text-[#0F172A] whitespace-nowrap">
+                <td className="py-2 px-3 text-right tabular font-semibold text-[#0F172A] dark:text-[#F1F5F9] whitespace-nowrap">
                   {fmt(summary.currentAssetsGrossDkk)}
                 </td>
                 <td className="no-print py-2 pr-5" />
@@ -888,19 +888,19 @@ export const StartupBudgetView: React.FC<StartupBudgetViewProps> = ({
             </tbody>
 
             <tfoot>
-              <tr className="border-t-2 border-[#CBD5E1] bg-[#F8FAFC] font-semibold">
-                <td colSpan={3} className="py-3 pl-5 pr-3 text-[#0F172A]">
+              <tr className="border-t-2 border-[#CBD5E1] dark:border-[#334155] bg-[#F8FAFC] dark:bg-[#0F172A] font-semibold">
+                <td colSpan={3} className="py-3 pl-5 pr-3 text-[#0F172A] dark:text-[#F1F5F9]">
                   {da
                     ? 'I alt anvendelse (Debet)'
                     : 'Total Capital Uses (Debit)'}
                 </td>
-                <td className="py-3 px-3 text-right tabular text-[#0F172A] whitespace-nowrap">
+                <td className="py-3 px-3 text-right tabular text-[#0F172A] dark:text-[#F1F5F9] whitespace-nowrap">
                   {fmt(summary.totalNetCapexDkk)}
                 </td>
-                <td className="py-3 px-3 text-right tabular text-[#4338CA] whitespace-nowrap">
+                <td className="py-3 px-3 text-right tabular text-[#4338CA] dark:text-[#93A8E8] whitespace-nowrap">
                   {fmt(summary.totalInputVatDkk)}
                 </td>
-                <td className="py-3 px-3 text-right tabular text-[13px] text-[#0F172A] whitespace-nowrap">
+                <td className="py-3 px-3 text-right tabular text-[13px] text-[#0F172A] dark:text-[#F1F5F9] whitespace-nowrap">
                   {fmt(summary.totalGrossRequiredDkk)}
                 </td>
                 <td className="no-print py-3 pr-5" />
@@ -911,15 +911,15 @@ export const StartupBudgetView: React.FC<StartupBudgetViewProps> = ({
       </section>
 
       {/* SECTION B: FINANSIERING (KREDIT / KAPITALFREMSKAFFELSE) */}
-      <section className="print-card bg-[#FFFFFF] border border-[#E2E8F0] rounded-lg overflow-hidden">
-        <div className="px-5 py-3.5 border-b border-[#E2E8F0] flex flex-wrap items-center justify-between gap-3">
+      <section className="print-card bg-[#FFFFFF] dark:bg-[#111827] border border-[#E2E8F0] dark:border-[#1E293B] rounded-lg overflow-hidden">
+        <div className="px-5 py-3.5 border-b border-[#E2E8F0] dark:border-[#1E293B] flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h3 className="text-[14px] font-semibold text-[#0F172A]">
+            <h3 className="text-[14px] font-semibold text-[#0F172A] dark:text-[#F1F5F9]">
               {da
                 ? 'B. Finansiering (Kredit / Kapitalfremskaffelse)'
                 : 'B. Financing Sources (Credit / Capital Raised)'}
             </h3>
-            <p className="text-[12px] text-[#64748B] mt-0.5">
+            <p className="text-[12px] text-[#64748B] dark:text-[#94A3B8] mt-0.5">
               {da
                 ? 'Eget indskud, erhvervslån (Annuitet eller Serielån), kassekredit og evt. tilskud — synkroniseres automatisk til Driftsbudget.'
                 : 'Owner equity, business bank loan (Annuity or Serial), credit facility, and optional grants — synced automatically to Operating Budget.'}
@@ -930,7 +930,7 @@ export const StartupBudgetView: React.FC<StartupBudgetViewProps> = ({
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse text-[12px]">
             <thead>
-              <tr className="border-b border-[#E2E8F0] bg-[#F8FAFC] text-[11px] font-medium text-[#64748B]">
+              <tr className="border-b border-[#E2E8F0] dark:border-[#1E293B] bg-[#F8FAFC] dark:bg-[#0F172A] text-[11px] font-medium text-[#64748B] dark:text-[#94A3B8]">
                 <th className="py-2.5 pl-5 pr-3 w-[250px]">
                   {da ? 'Finansieringskilde' : 'Financing source'}
                 </th>
@@ -944,22 +944,22 @@ export const StartupBudgetView: React.FC<StartupBudgetViewProps> = ({
                 </th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#F1F5F9]">
+            <tbody className="divide-y divide-[#F1F5F9] dark:divide-[#1E293B]">
               {/* Row 1: Eget indskud (egenkapital / opsparing) */}
-              <tr className="hover:bg-[#F8FAFC] transition-colors">
+              <tr className="hover:bg-[#F8FAFC] dark:hover:bg-[#1E293B]/70 transition-colors">
                 <td className="py-3 pl-5 pr-3 align-top">
-                  <div className="font-medium text-[#0F172A]">
+                  <div className="font-medium text-[#0F172A] dark:text-[#F1F5F9]">
                     {da
                       ? 'Eget indskud (egenkapital / opsparing)'
                       : 'Owner equity (own savings)'}
                   </div>
-                  <div className="text-[11px] text-[#64748B] mt-0.5">
+                  <div className="text-[11px] text-[#64748B] dark:text-[#94A3B8] mt-0.5">
                     {da
                       ? 'Kontant indskud eller egen opsparing til virksomhedens opstart'
                       : 'Cash equity contribution or personal savings for startup'}
                   </div>
                 </td>
-                <td className="py-3 px-3 align-top text-[#64748B]">
+                <td className="py-3 px-3 align-top text-[#64748B] dark:text-[#94A3B8]">
                   {da
                     ? 'Egenkapital · Ingen faste afdrag eller renter i Driftsbudgettet'
                     : 'Owner equity · No fixed principal or interest repayments in Operating Budget'}
@@ -978,18 +978,18 @@ export const StartupBudgetView: React.FC<StartupBudgetViewProps> = ({
                         ? 'Redigér eget indskud (egenkapital)'
                         : 'Edit owner equity'
                     }
-                    className="font-semibold text-[#0F172A]"
+                    className="font-semibold text-[#0F172A] dark:text-[#F1F5F9]"
                   />
                 </td>
               </tr>
 
               {/* Row 2: Erhvervslån i banken (Annuitet & Serielån + Afdragsfrihed + Stiftelsesomkostning) */}
-              <tr className="hover:bg-[#F8FAFC]/50 transition-colors">
+              <tr className="hover:bg-[#F8FAFC]/50 dark:hover:bg-[#1E293B]/50 transition-colors">
                 <td className="py-3.5 pl-5 pr-3 align-top">
-                  <div className="font-medium text-[#0F172A]">
+                  <div className="font-medium text-[#0F172A] dark:text-[#F1F5F9]">
                     {da ? 'Erhvervslån i banken' : 'Business bank loan'}
                   </div>
-                  <div className="text-[11px] text-[#64748B] mt-0.5">
+                  <div className="text-[11px] text-[#64748B] dark:text-[#94A3B8] mt-0.5">
                     {da
                       ? 'Hovedstol til højre · Afdrag og renter skubbes særskilt til Driftsbudget'
                       : 'Principal on right · Principal and interest sync separately to Operating Budget'}
@@ -1002,7 +1002,7 @@ export const StartupBudgetView: React.FC<StartupBudgetViewProps> = ({
                     <div
                       role="group"
                       aria-label={da ? 'Lånetype' : 'Loan type'}
-                      className="no-print inline-flex items-center p-0.5 bg-[#F8FAFC] border border-[#CBD5E1] rounded-md text-[11px]"
+                      className="no-print inline-flex items-center p-0.5 bg-[#F8FAFC] dark:bg-[#0F172A] border border-[#CBD5E1] dark:border-[#334155] rounded-md text-[11px]"
                     >
                       {(
                         [
@@ -1027,8 +1027,8 @@ export const StartupBudgetView: React.FC<StartupBudgetViewProps> = ({
                             }
                             className={`h-6 px-2.5 rounded-[4px] font-medium transition-colors whitespace-nowrap ${
                               active
-                                ? 'bg-[#0F172A] text-[#FFFFFF] shadow-sm'
-                                : 'bg-transparent text-[#475569] hover:bg-[#E2E8F0]/70 hover:text-[#0F172A]'
+                                ? 'bg-[#0F172A] dark:bg-[#F1F5F9] dark:text-[#0B1120] text-[#FFFFFF] shadow-sm'
+                                : 'bg-transparent text-[#475569] dark:text-[#94A3B8] hover:bg-[#E2E8F0]/70 dark:hover:bg-[#334155]/70 hover:text-[#0F172A] dark:hover:text-[#F1F5F9]'
                             }`}
                           >
                             {opt.label}
@@ -1037,7 +1037,7 @@ export const StartupBudgetView: React.FC<StartupBudgetViewProps> = ({
                       })}
                     </div>
 
-                    <label className="inline-flex items-center gap-1.5 text-[11px] text-[#475569]">
+                    <label className="inline-flex items-center gap-1.5 text-[11px] text-[#475569] dark:text-[#94A3B8]">
                       <span>{da ? 'Løbetid (md.):' : 'Term (mo):'}</span>
                       <input
                         type="number"
@@ -1054,11 +1054,11 @@ export const StartupBudgetView: React.FC<StartupBudgetViewProps> = ({
                         aria-label={
                           da ? 'Løbetid i måneder' : 'Loan term in months'
                         }
-                        className="no-print w-16 h-7 px-2 text-right text-[11.5px] bg-[#FFFFFF] border border-[#CBD5E1] rounded text-[#0F172A] tabular"
+                        className="no-print w-16 h-7 px-2 text-right text-[11.5px] bg-[#FFFFFF] dark:bg-[#111827] border border-[#CBD5E1] dark:border-[#334155] rounded text-[#0F172A] dark:text-[#F1F5F9] tabular"
                       />
                     </label>
 
-                    <label className="inline-flex items-center gap-1.5 text-[11px] text-[#475569]">
+                    <label className="inline-flex items-center gap-1.5 text-[11px] text-[#475569] dark:text-[#94A3B8]">
                       <span>{da ? 'Rente (% p.a.):' : 'Interest (% p.a.):'}</span>
                       <input
                         type="number"
@@ -1075,7 +1075,7 @@ export const StartupBudgetView: React.FC<StartupBudgetViewProps> = ({
                         aria-label={
                           da ? 'Årlig rente i procent' : 'Annual interest rate'
                         }
-                        className="no-print w-16 h-7 px-2 text-right text-[11.5px] bg-[#FFFFFF] border border-[#CBD5E1] rounded text-[#0F172A] tabular"
+                        className="no-print w-16 h-7 px-2 text-right text-[11.5px] bg-[#FFFFFF] dark:bg-[#111827] border border-[#CBD5E1] dark:border-[#334155] rounded text-[#0F172A] dark:text-[#F1F5F9] tabular"
                       />
                     </label>
 
@@ -1087,7 +1087,7 @@ export const StartupBudgetView: React.FC<StartupBudgetViewProps> = ({
                         })
                       }
                       aria-label={da ? 'Terminsrytme' : 'Payment cadence'}
-                      className="no-print h-7 px-2 text-[11.5px] bg-[#FFFFFF] border border-[#CBD5E1] rounded text-[#0F172A]"
+                      className="no-print h-7 px-2 text-[11.5px] bg-[#FFFFFF] dark:bg-[#111827] border border-[#CBD5E1] dark:border-[#334155] rounded text-[#0F172A] dark:text-[#F1F5F9]"
                     >
                       <option value="monthly">
                         {da ? 'Månedlig termin' : 'Monthly'}
@@ -1097,7 +1097,7 @@ export const StartupBudgetView: React.FC<StartupBudgetViewProps> = ({
                       </option>
                     </select>
 
-                    <label className="inline-flex items-center gap-1.5 text-[11px] text-[#475569]">
+                    <label className="inline-flex items-center gap-1.5 text-[11px] text-[#475569] dark:text-[#94A3B8]">
                       <span>{da ? 'Afdragsfrihed (md.):' : 'Grace (mo):'}</span>
                       <input
                         type="number"
@@ -1116,15 +1116,15 @@ export const StartupBudgetView: React.FC<StartupBudgetViewProps> = ({
                         aria-label={
                           da ? 'Afdragsfrihed i måneder' : 'Grace period in months'
                         }
-                        className="no-print w-14 h-7 px-2 text-right text-[11.5px] bg-[#FFFFFF] border border-[#CBD5E1] rounded text-[#0F172A] tabular"
+                        className="no-print w-14 h-7 px-2 text-right text-[11.5px] bg-[#FFFFFF] dark:bg-[#111827] border border-[#CBD5E1] dark:border-[#334155] rounded text-[#0F172A] dark:text-[#F1F5F9] tabular"
                       />
                     </label>
 
-                    <div className="inline-flex items-center gap-1.5 text-[11px] text-[#475569]">
+                    <div className="inline-flex items-center gap-1.5 text-[11px] text-[#475569] dark:text-[#94A3B8]">
                       <span>
                         {da ? 'Stiftelsesomkostning / gebyr:' : 'Origination fee:'}
                       </span>
-                      <span className="inline-flex items-center h-7 px-2 rounded border border-[#CBD5E1] bg-[#FFFFFF]">
+                      <span className="inline-flex items-center h-7 px-2 rounded border border-[#CBD5E1] dark:border-[#334155] bg-[#FFFFFF] dark:bg-[#111827]">
                         <InlineEditableAmount
                           amountDkk={summary.loanOriginationFeeDkk}
                           currency={currency}
@@ -1140,7 +1140,7 @@ export const StartupBudgetView: React.FC<StartupBudgetViewProps> = ({
                               ? 'Redigér stiftelsesomkostning / lånegebyr'
                               : 'Edit loan origination fee'
                           }
-                          className="text-[11.5px] font-medium text-[#0F172A]"
+                          className="text-[11.5px] font-medium text-[#0F172A] dark:text-[#F1F5F9]"
                         />
                       </span>
                     </div>
@@ -1149,7 +1149,7 @@ export const StartupBudgetView: React.FC<StartupBudgetViewProps> = ({
                   {/* Live Sync Line */}
                   <div className="mt-2 text-[11px]">
                     {summary.bankLoanDkk > 0 ? (
-                      <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[#3A4C86] font-medium">
+                      <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[#3A4C86] dark:text-[#93A8E8] font-medium">
                         <span className="inline-flex items-center gap-1">
                           <Link2 className="w-3 h-3 shrink-0" />
                           <span>
@@ -1158,19 +1158,19 @@ export const StartupBudgetView: React.FC<StartupBudgetViewProps> = ({
                               : 'Synced to Operating Budget (0% VAT):'}
                           </span>
                         </span>
-                        <span className="tabular text-[#0F172A]">
+                        <span className="tabular text-[#0F172A] dark:text-[#F1F5F9]">
                           {da ? 'Afdrag (År 1):' : 'Principal (Yr 1):'}{' '}
                           {fmt(summary.loanAnnualPrincipalDkk)}
                         </span>
-                        <span className="text-[#CBD5E1]">·</span>
-                        <span className="tabular text-[#0F172A]">
+                        <span className="text-[#CBD5E1] dark:text-[#334155]">·</span>
+                        <span className="tabular text-[#0F172A] dark:text-[#F1F5F9]">
                           {da ? 'Renter (År 1):' : 'Interest (Yr 1):'}{' '}
                           {fmt(summary.loanAnnualInterestDkk)}
                         </span>
                         {summary.loanOriginationFeeDkk > 0 && (
                           <>
-                            <span className="text-[#CBD5E1]">·</span>
-                            <span className="text-[#475569] font-normal">
+                            <span className="text-[#CBD5E1] dark:text-[#334155]">·</span>
+                            <span className="text-[#475569] dark:text-[#94A3B8] font-normal">
                               {da
                                 ? `Stiftelsesgebyr (${fmt(summary.loanOriginationFeeDkk)}) medtaget under Debet`
                                 : `Setup fee (${fmt(summary.loanOriginationFeeDkk)}) linked under Debit`}
@@ -1179,7 +1179,7 @@ export const StartupBudgetView: React.FC<StartupBudgetViewProps> = ({
                         )}
                       </div>
                     ) : (
-                      <span className="text-[#64748B]">
+                      <span className="text-[#64748B] dark:text-[#94A3B8]">
                         {da
                           ? 'Angiv hovedstol til højre for automatisk beregning af Afdrag & Renter i Driftsbudgettet'
                           : 'Enter loan principal on the right to sync Principal & Interest rows to Operating Budget'}
@@ -1189,14 +1189,14 @@ export const StartupBudgetView: React.FC<StartupBudgetViewProps> = ({
 
                   {/* Compact "Sammenlign begge" Liquidity Trade-off Panel */}
                   {summary.bankLoanDkk > 0 && (
-                    <div className="mt-2.5 rounded-md border border-[#E2E8F0] bg-[#F8FAFC] p-3">
+                    <div className="mt-2.5 rounded-md border border-[#E2E8F0] dark:border-[#1E293B] bg-[#F8FAFC] dark:bg-[#0F172A] p-3">
                       <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
-                        <span className="text-[11px] font-semibold uppercase tracking-[0.04em] text-[#334155]">
+                        <span className="text-[11px] font-semibold uppercase tracking-[0.04em] text-[#334155] dark:text-[#CBD5E1]">
                           {da
                             ? 'Sammenlign begge · Annuitet vs. Serielån'
                             : 'Compare both · Annuity vs. Serial loan'}
                         </span>
-                        <span className="text-[10.5px] text-[#64748B] tabular">
+                        <span className="text-[10.5px] text-[#64748B] dark:text-[#94A3B8] tabular">
                           {summary.loanTermMonths} {da ? 'md.' : 'mo'} ·{' '}
                           {summary.loanInterestRatePct}% p.a.
                           {summary.loanGraceMonths > 0
@@ -1210,18 +1210,18 @@ export const StartupBudgetView: React.FC<StartupBudgetViewProps> = ({
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5">
                         {/* Annuitet card */}
                         <div
-                          className={`rounded border px-2.5 py-2 bg-[#FFFFFF] ${
+                          className={`rounded border px-2.5 py-2 bg-[#FFFFFF] dark:bg-[#111827] ${
                             summary.loanType === 'annuity'
-                              ? 'border-[#0F172A]'
-                              : 'border-[#E2E8F0]'
+                              ? 'border-[#0F172A] dark:border-[#94A3B8]'
+                              : 'border-[#E2E8F0] dark:border-[#1E293B]'
                           }`}
                         >
                           <div className="flex items-center justify-between gap-2">
-                            <span className="text-[11.5px] font-semibold text-[#0F172A]">
+                            <span className="text-[11.5px] font-semibold text-[#0F172A] dark:text-[#F1F5F9]">
                               {da ? 'Annuitet' : 'Annuity'}
                             </span>
                             {summary.loanType === 'annuity' ? (
-                              <span className="text-[10px] font-semibold uppercase tracking-[0.04em] text-[#0F172A]">
+                              <span className="text-[10px] font-semibold uppercase tracking-[0.04em] text-[#0F172A] dark:text-[#F1F5F9]">
                                 {da ? 'Valgt' : 'Active'}
                               </span>
                             ) : (
@@ -1230,27 +1230,27 @@ export const StartupBudgetView: React.FC<StartupBudgetViewProps> = ({
                                 onClick={() =>
                                   onUpdateFunding({ bankLoanType: 'annuity' })
                                 }
-                                className="no-print text-[10.5px] font-medium text-[#3A4C86] hover:underline"
+                                className="no-print text-[10.5px] font-medium text-[#3A4C86] dark:text-[#93A8E8] hover:underline"
                               >
                                 {da ? 'Vælg annuitet' : 'Use annuity'}
                               </button>
                             )}
                           </div>
-                          <div className="mt-1 text-[11px] text-[#475569] tabular">
+                          <div className="mt-1 text-[11px] text-[#475569] dark:text-[#94A3B8] tabular">
                             {da ? '1. termin:' : '1st period:'}{' '}
-                            <strong className="text-[#0F172A]">
+                            <strong className="text-[#0F172A] dark:text-[#F1F5F9]">
                               {fmt(annuitySchedule.firstPeriodPaymentDkk)}/
                               {periodUnitLabel}
                             </strong>{' '}
                             → {da ? 'Sidste:' : 'Final:'}{' '}
-                            <strong className="text-[#0F172A]">
+                            <strong className="text-[#0F172A] dark:text-[#F1F5F9]">
                               {fmt(annuitySchedule.lastPeriodPaymentDkk)}/
                               {periodUnitLabel}
                             </strong>
                           </div>
-                          <div className="mt-0.5 text-[11px] text-[#64748B] tabular">
+                          <div className="mt-0.5 text-[11px] text-[#64748B] dark:text-[#94A3B8] tabular">
                             {da ? 'Samlede renter:' : 'Total interest:'}{' '}
-                            <strong className="font-medium text-[#334155]">
+                            <strong className="font-medium text-[#334155] dark:text-[#CBD5E1]">
                               {fmt(annuitySchedule.totalLifetimeInterestDkk)}
                             </strong>
                             {' · '}
@@ -1262,18 +1262,18 @@ export const StartupBudgetView: React.FC<StartupBudgetViewProps> = ({
 
                         {/* Serielån card */}
                         <div
-                          className={`rounded border px-2.5 py-2 bg-[#FFFFFF] ${
+                          className={`rounded border px-2.5 py-2 bg-[#FFFFFF] dark:bg-[#111827] ${
                             summary.loanType === 'serial'
-                              ? 'border-[#0F172A]'
-                              : 'border-[#E2E8F0]'
+                              ? 'border-[#0F172A] dark:border-[#94A3B8]'
+                              : 'border-[#E2E8F0] dark:border-[#1E293B]'
                           }`}
                         >
                           <div className="flex items-center justify-between gap-2">
-                            <span className="text-[11.5px] font-semibold text-[#0F172A]">
+                            <span className="text-[11.5px] font-semibold text-[#0F172A] dark:text-[#F1F5F9]">
                               {da ? 'Serielån' : 'Serial loan'}
                             </span>
                             {summary.loanType === 'serial' ? (
-                              <span className="text-[10px] font-semibold uppercase tracking-[0.04em] text-[#0F172A]">
+                              <span className="text-[10px] font-semibold uppercase tracking-[0.04em] text-[#0F172A] dark:text-[#F1F5F9]">
                                 {da ? 'Valgt' : 'Active'}
                               </span>
                             ) : (
@@ -1282,27 +1282,27 @@ export const StartupBudgetView: React.FC<StartupBudgetViewProps> = ({
                                 onClick={() =>
                                   onUpdateFunding({ bankLoanType: 'serial' })
                                 }
-                                className="no-print text-[10.5px] font-medium text-[#3A4C86] hover:underline"
+                                className="no-print text-[10.5px] font-medium text-[#3A4C86] dark:text-[#93A8E8] hover:underline"
                               >
                                 {da ? 'Vælg serielån' : 'Use serial'}
                               </button>
                             )}
                           </div>
-                          <div className="mt-1 text-[11px] text-[#475569] tabular">
+                          <div className="mt-1 text-[11px] text-[#475569] dark:text-[#94A3B8] tabular">
                             {da ? '1. termin:' : '1st period:'}{' '}
-                            <strong className="text-[#0F172A]">
+                            <strong className="text-[#0F172A] dark:text-[#F1F5F9]">
                               {fmt(serialSchedule.firstPeriodPaymentDkk)}/
                               {periodUnitLabel}
                             </strong>{' '}
                             → {da ? 'Sidste:' : 'Final:'}{' '}
-                            <strong className="text-[#0F172A]">
+                            <strong className="text-[#0F172A] dark:text-[#F1F5F9]">
                               {fmt(serialSchedule.lastPeriodPaymentDkk)}/
                               {periodUnitLabel}
                             </strong>
                           </div>
-                          <div className="mt-0.5 text-[11px] text-[#64748B] tabular">
+                          <div className="mt-0.5 text-[11px] text-[#64748B] dark:text-[#94A3B8] tabular">
                             {da ? 'Samlede renter:' : 'Total interest:'}{' '}
-                            <strong className="font-medium text-[#334155]">
+                            <strong className="font-medium text-[#334155] dark:text-[#CBD5E1]">
                               {fmt(serialSchedule.totalLifetimeInterestDkk)}
                             </strong>
                             {' · '}
@@ -1314,16 +1314,16 @@ export const StartupBudgetView: React.FC<StartupBudgetViewProps> = ({
                       </div>
 
                       {/* Liquidity trade-off insight */}
-                      <div className="mt-2 text-[11px] text-[#475569] tabular">
+                      <div className="mt-2 text-[11px] text-[#475569] dark:text-[#94A3B8] tabular">
                         {summary.loanInterestRatePct > 0 &&
                         summary.loanComparison.interestSavingsSerialDkk > 0.5 ? (
                           da ? (
                             <>
-                              <strong className="font-medium text-[#0F172A]">
+                              <strong className="font-medium text-[#0F172A] dark:text-[#F1F5F9]">
                                 Likviditetsafvejning:
                               </strong>{' '}
                               Serielån sparer{' '}
-                              <strong className="font-semibold text-[#157A5B]">
+                              <strong className="font-semibold text-[#157A5B] dark:text-[#34D399]">
                                 {fmt(summary.loanComparison.interestSavingsSerialDkk)}
                               </strong>{' '}
                               i samlede renter over løbetiden
@@ -1331,7 +1331,7 @@ export const StartupBudgetView: React.FC<StartupBudgetViewProps> = ({
                                 .firstPeriodDiffSerialVsAnnuityDkk > 0.5 ? (
                                 <>
                                   , men kræver{' '}
-                                  <strong className="font-medium text-[#0F172A]">
+                                  <strong className="font-medium text-[#0F172A] dark:text-[#F1F5F9]">
                                     {fmt(
                                       summary.loanComparison
                                         .firstPeriodDiffSerialVsAnnuityDkk
@@ -1345,7 +1345,7 @@ export const StartupBudgetView: React.FC<StartupBudgetViewProps> = ({
                                 <>
                                   {' '}
                                   og falder efter den afdragsfrie periode til{' '}
-                                  <strong className="font-medium text-[#0F172A]">
+                                  <strong className="font-medium text-[#0F172A] dark:text-[#F1F5F9]">
                                     {fmt(serialSchedule.lastPeriodPaymentDkk)}/
                                     {periodUnitLabel}
                                   </strong>
@@ -1355,11 +1355,11 @@ export const StartupBudgetView: React.FC<StartupBudgetViewProps> = ({
                             </>
                           ) : (
                             <>
-                              <strong className="font-medium text-[#0F172A]">
+                              <strong className="font-medium text-[#0F172A] dark:text-[#F1F5F9]">
                                 Liquidity trade-off:
                               </strong>{' '}
                               Serial saves{' '}
-                              <strong className="font-semibold text-[#157A5B]">
+                              <strong className="font-semibold text-[#157A5B] dark:text-[#34D399]">
                                 {fmt(summary.loanComparison.interestSavingsSerialDkk)}
                               </strong>{' '}
                               in lifetime interest
@@ -1367,7 +1367,7 @@ export const StartupBudgetView: React.FC<StartupBudgetViewProps> = ({
                                 .firstPeriodDiffSerialVsAnnuityDkk > 0.5 ? (
                                 <>
                                   , but requires{' '}
-                                  <strong className="font-medium text-[#0F172A]">
+                                  <strong className="font-medium text-[#0F172A] dark:text-[#F1F5F9]">
                                     {fmt(
                                       summary.loanComparison
                                         .firstPeriodDiffSerialVsAnnuityDkk
@@ -1381,7 +1381,7 @@ export const StartupBudgetView: React.FC<StartupBudgetViewProps> = ({
                                 <>
                                   {' '}
                                   and steps down to{' '}
-                                  <strong className="font-medium text-[#0F172A]">
+                                  <strong className="font-medium text-[#0F172A] dark:text-[#F1F5F9]">
                                     {fmt(serialSchedule.lastPeriodPaymentDkk)}/
                                     {periodUnitLabel}
                                   </strong>{' '}
@@ -1400,7 +1400,7 @@ export const StartupBudgetView: React.FC<StartupBudgetViewProps> = ({
                   )}
                 </td>
                 <td className="py-3.5 pl-3 pr-5 text-right align-top tabular whitespace-nowrap">
-                  <div className="text-[10px] uppercase tracking-[0.04em] text-[#64748B] mb-0.5">
+                  <div className="text-[10px] uppercase tracking-[0.04em] text-[#64748B] dark:text-[#94A3B8] mb-0.5">
                     {da ? 'Hovedstol' : 'Principal'}
                   </div>
                   <InlineEditableAmount
@@ -1414,20 +1414,20 @@ export const StartupBudgetView: React.FC<StartupBudgetViewProps> = ({
                         ? 'Redigér hovedstol på erhvervslån'
                         : 'Edit business bank loan principal'
                     }
-                    className="font-semibold text-[#0F172A]"
+                    className="font-semibold text-[#0F172A] dark:text-[#F1F5F9]"
                   />
                 </td>
               </tr>
 
               {/* Row 3A: Kassekredit / aftalt kreditramme */}
-              <tr className="hover:bg-[#F8FAFC] transition-colors">
+              <tr className="hover:bg-[#F8FAFC] dark:hover:bg-[#1E293B]/70 transition-colors">
                 <td className="py-3 pl-5 pr-3 align-top">
-                  <div className="font-medium text-[#0F172A]">
+                  <div className="font-medium text-[#0F172A] dark:text-[#F1F5F9]">
                     {da
                       ? 'Kassekredit / aftalt kreditramme'
                       : 'Overdraft / agreed credit facility'}
                   </div>
-                  <div className="text-[11px] text-[#64748B] mt-0.5">
+                  <div className="text-[11px] text-[#64748B] dark:text-[#94A3B8] mt-0.5">
                     {da
                       ? 'Disponibel kreditbuffer til moms- og sæsonudsving — ikke egenkapital'
                       : 'Available credit buffer for VAT & seasonal swings — not equity'}
@@ -1435,7 +1435,7 @@ export const StartupBudgetView: React.FC<StartupBudgetViewProps> = ({
                 </td>
                 <td className="py-3 px-3 align-top">
                   {summary.creditLineDkk > 0 ? (
-                    <span className="inline-flex items-center gap-1.5 text-[11px] font-medium text-[#3A4C86]">
+                    <span className="inline-flex items-center gap-1.5 text-[11px] font-medium text-[#3A4C86] dark:text-[#93A8E8]">
                       <Link2 className="w-3 h-3 shrink-0" />
                       <span>
                         {da
@@ -1444,7 +1444,7 @@ export const StartupBudgetView: React.FC<StartupBudgetViewProps> = ({
                       </span>
                     </span>
                   ) : (
-                    <span className="text-[11px] text-[#64748B]">
+                    <span className="text-[11px] text-[#64748B] dark:text-[#94A3B8]">
                       {da
                         ? 'Disponibel buffer (ikke egenkapital) — klik til højre for at angive aftalt kreditramme'
                         : 'Available buffer (not equity) — click on the right to enter agreed credit limit'}
@@ -1463,26 +1463,26 @@ export const StartupBudgetView: React.FC<StartupBudgetViewProps> = ({
                         ? 'Redigér kassekredit / aftalt kreditramme'
                         : 'Edit credit facility'
                     }
-                    className="font-semibold text-[#0F172A]"
+                    className="font-semibold text-[#0F172A] dark:text-[#F1F5F9]"
                   />
                 </td>
               </tr>
 
               {/* Row 3B: Tilskud / investorindskud (valgfrit) */}
-              <tr className="hover:bg-[#F8FAFC] transition-colors">
+              <tr className="hover:bg-[#F8FAFC] dark:hover:bg-[#1E293B]/70 transition-colors">
                 <td className="py-3 pl-5 pr-3 align-top">
-                  <div className="font-medium text-[#0F172A]">
+                  <div className="font-medium text-[#0F172A] dark:text-[#F1F5F9]">
                     {da
                       ? 'Tilskud / investorindskud (øvrig finansiering)'
                       : 'Grants / investor equity (other financing)'}
                   </div>
-                  <div className="text-[11px] text-[#64748B] mt-0.5">
+                  <div className="text-[11px] text-[#64748B] dark:text-[#94A3B8] mt-0.5">
                     {da
                       ? 'Valgfri — f.eks. Innovationsfonden, erhvervshus-tilskud eller business angel'
                       : 'Optional — e.g. public startup grant or angel investment'}
                   </div>
                 </td>
-                <td className="py-3 px-3 align-top text-[#64748B]">
+                <td className="py-3 px-3 align-top text-[#64748B] dark:text-[#94A3B8]">
                   {da
                     ? 'Ingen løbende afdrag eller renter i Driftsbudgettet'
                     : 'No ongoing debt service in Operating Budget'}
@@ -1501,20 +1501,20 @@ export const StartupBudgetView: React.FC<StartupBudgetViewProps> = ({
                         ? 'Redigér tilskud / investorindskud'
                         : 'Edit grants / investor equity'
                     }
-                    className="font-semibold text-[#0F172A]"
+                    className="font-semibold text-[#0F172A] dark:text-[#F1F5F9]"
                   />
                 </td>
               </tr>
             </tbody>
 
             <tfoot>
-              <tr className="border-t-2 border-[#CBD5E1] bg-[#F8FAFC] font-semibold">
-                <td colSpan={2} className="py-3 pl-5 pr-3 text-[#0F172A]">
+              <tr className="border-t-2 border-[#CBD5E1] dark:border-[#334155] bg-[#F8FAFC] dark:bg-[#0F172A] font-semibold">
+                <td colSpan={2} className="py-3 pl-5 pr-3 text-[#0F172A] dark:text-[#F1F5F9]">
                   {da
                     ? 'I alt finansiering (Kredit)'
                     : 'Total Financing (Credit)'}
                 </td>
-                <td className="py-3 pl-3 pr-5 text-right tabular text-[13px] text-[#0F172A] whitespace-nowrap">
+                <td className="py-3 pl-3 pr-5 text-right tabular text-[13px] text-[#0F172A] dark:text-[#F1F5F9] whitespace-nowrap">
                   {fmt(summary.totalAvailableCapitalDkk)}
                 </td>
               </tr>
@@ -1524,50 +1524,50 @@ export const StartupBudgetView: React.FC<StartupBudgetViewProps> = ({
       </section>
 
       {/* FOOTER BALANCEKONTROL (DEBET VS. KREDIT) */}
-      <section className="print-card bg-[#FFFFFF] border border-[#CBD5E1] rounded-lg px-5 py-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+      <section className="print-card bg-[#FFFFFF] dark:bg-[#111827] border border-[#CBD5E1] dark:border-[#334155] rounded-lg px-5 py-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
           <div>
-            <div className="text-[10.5px] font-semibold uppercase tracking-[0.05em] text-[#475569]">
+            <div className="text-[10.5px] font-semibold uppercase tracking-[0.05em] text-[#475569] dark:text-[#94A3B8]">
               {da ? 'Balancekontrol' : 'Balance Check'}
             </div>
-            <div className="text-[11px] text-[#64748B] mt-0.5">
+            <div className="text-[11px] text-[#64748B] dark:text-[#94A3B8] mt-0.5">
               {da ? 'Debet mod Kredit' : 'Debit vs. Credit'}
             </div>
           </div>
 
-          <div className="h-8 w-px bg-[#E2E8F0] hidden sm:block" />
+          <div className="h-8 w-px bg-[#E2E8F0] dark:bg-[#1E293B] hidden sm:block" />
 
           <div>
-            <div className="text-[11px] font-medium uppercase tracking-[0.04em] text-[#64748B]">
+            <div className="text-[11px] font-medium uppercase tracking-[0.04em] text-[#64748B] dark:text-[#94A3B8]">
               {da ? 'I alt anvendelse (Debet)' : 'Total Uses (Debit)'}
             </div>
-            <div className="text-[17px] font-semibold text-[#0F172A] tabular">
+            <div className="text-[17px] font-semibold text-[#0F172A] dark:text-[#F1F5F9] tabular">
               {fmt(summary.totalGrossRequiredDkk)}
             </div>
           </div>
 
           <div
             aria-hidden="true"
-            className="text-[12px] font-medium text-[#94A3B8] select-none"
+            className="text-[12px] font-medium text-[#94A3B8] dark:text-[#64748B] select-none"
           >
             {da ? 'mod' : 'vs.'}
           </div>
 
           <div>
-            <div className="text-[11px] font-medium uppercase tracking-[0.04em] text-[#64748B]">
+            <div className="text-[11px] font-medium uppercase tracking-[0.04em] text-[#64748B] dark:text-[#94A3B8]">
               {da ? 'I alt finansiering (Kredit)' : 'Total Financing (Credit)'}
             </div>
-            <div className="text-[17px] font-semibold text-[#0F172A] tabular">
+            <div className="text-[17px] font-semibold text-[#0F172A] dark:text-[#F1F5F9] tabular">
               {fmt(summary.totalAvailableCapitalDkk)}
             </div>
           </div>
 
-          <div className="h-8 w-px bg-[#E2E8F0] hidden sm:block" />
+          <div className="h-8 w-px bg-[#E2E8F0] dark:bg-[#1E293B] hidden sm:block" />
 
           <div>
             <div
               className={`flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.04em] ${
-                hasGap ? 'text-[#BE123C]' : 'text-[#059669]'
+                hasGap ? 'text-[#BE123C] dark:text-[#FB7185]' : 'text-[#059669] dark:text-[#34D399]'
               }`}
             >
               {hasGap ? (
@@ -1591,7 +1591,7 @@ export const StartupBudgetView: React.FC<StartupBudgetViewProps> = ({
             </div>
             <div
               className={`text-[18px] font-semibold tabular ${
-                hasGap ? 'text-[#BE123C]' : 'text-[#059669]'
+                hasGap ? 'text-[#BE123C] dark:text-[#FB7185]' : 'text-[#059669] dark:text-[#34D399]'
               }`}
             >
               {hasGap
@@ -1610,7 +1610,7 @@ export const StartupBudgetView: React.FC<StartupBudgetViewProps> = ({
               onClick={() =>
                 onAllocateSurplusToReserve(summary.surplusLiquidityDkk, false)
               }
-              className="h-8 px-3 inline-flex items-center gap-1.5 rounded-md border border-[#CBD5E1] bg-[#F8FAFC] text-[12px] font-medium text-[#0F172A] hover:bg-[#E2E8F0]/70 transition-colors whitespace-nowrap"
+              className="h-8 px-3 inline-flex items-center gap-1.5 rounded-md border border-[#CBD5E1] dark:border-[#334155] bg-[#F8FAFC] dark:bg-[#0F172A] text-[12px] font-medium text-[#0F172A] dark:text-[#F1F5F9] hover:bg-[#E2E8F0]/70 dark:hover:bg-[#334155]/70 transition-colors whitespace-nowrap"
             >
               <span>
                 {da
@@ -1622,7 +1622,7 @@ export const StartupBudgetView: React.FC<StartupBudgetViewProps> = ({
           <button
             type="button"
             onClick={onSwitchToOperating}
-            className="h-8 px-3.5 inline-flex items-center gap-1.5 rounded-md bg-[#0F172A] text-[12px] font-medium text-[#FFFFFF] hover:bg-[#1E293B] transition-colors whitespace-nowrap"
+            className="h-8 px-3.5 inline-flex items-center gap-1.5 rounded-md bg-[#0F172A] dark:bg-[#F1F5F9] dark:text-[#0B1120] text-[12px] font-medium text-[#FFFFFF] hover:bg-[#1E293B] dark:hover:bg-[#E2E8F0] transition-colors whitespace-nowrap"
           >
             <span>{da ? 'Skift til Driftsbudget' : 'Switch to Operating Budget'}</span>
             <ArrowRight className="w-3.5 h-3.5" />

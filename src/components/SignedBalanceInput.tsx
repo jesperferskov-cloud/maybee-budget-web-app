@@ -208,7 +208,7 @@ export const SignedBalanceInput: React.FC<SignedBalanceInputProps> = ({
         <div
           role="group"
           aria-label={da ? 'Vælg overskud eller underskud' : 'Choose surplus or deficit'}
-          className="inline-flex items-center rounded-md border border-[#CBD5E1] bg-[#F8FAFC] p-0.5 shrink-0"
+          className="inline-flex items-center rounded-md border border-[#CBD5E1] dark:border-[#334155] bg-[#F8FAFC] dark:bg-[#0F172A] p-0.5 shrink-0"
         >
           <button
             type="button"
@@ -217,8 +217,8 @@ export const SignedBalanceInput: React.FC<SignedBalanceInputProps> = ({
               compact ? 'h-7 px-2.5 text-[11.5px]' : 'h-8 px-3 text-[12px]'
             } rounded-[4px] font-medium transition-colors whitespace-nowrap shrink-0 ${
               !isNegativeMode
-                ? 'bg-[#FFFFFF] text-[#157A5B] shadow-[0_1px_1px_rgba(15,23,42,0.06)]'
-                : 'text-[#64748B] hover:text-[#0F172A]'
+                ? 'bg-[#FFFFFF] dark:bg-[#111827] text-[#157A5B] dark:text-[#34D399] shadow-[0_1px_1px_rgba(15,23,42,0.06)]'
+                : 'text-[#64748B] dark:text-[#94A3B8] hover:text-[#0F172A] dark:hover:text-[#F1F5F9]'
             }`}
           >
             {da ? '+ Overskud' : '+ Surplus'}
@@ -230,8 +230,8 @@ export const SignedBalanceInput: React.FC<SignedBalanceInputProps> = ({
               compact ? 'h-7 px-2.5 text-[11.5px]' : 'h-8 px-3 text-[12px]'
             } rounded-[4px] font-medium transition-colors whitespace-nowrap shrink-0 ${
               isNegativeMode
-                ? 'bg-[#FFF1F2] text-[#B42840] shadow-[0_1px_1px_rgba(15,23,42,0.06)]'
-                : 'text-[#64748B] hover:text-[#0F172A]'
+                ? 'bg-[#FFF1F2] dark:bg-[#3B111C]/55 text-[#B42840] dark:text-[#FB7185] shadow-[0_1px_1px_rgba(15,23,42,0.06)]'
+                : 'text-[#64748B] dark:text-[#94A3B8] hover:text-[#0F172A] dark:hover:text-[#F1F5F9]'
             }`}
           >
             {da ? '− Underskud' : '− Deficit'}
@@ -244,10 +244,10 @@ export const SignedBalanceInput: React.FC<SignedBalanceInputProps> = ({
             aria-hidden="true"
             className={`pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[13.5px] font-semibold tabular ${
               isNegativeMode
-                ? 'text-[#B42840]'
+                ? 'text-[#B42840] dark:text-[#FB7185]'
                 : isPositive
-                ? 'text-[#157A5B]'
-                : 'text-[#94A3B8]'
+                ? 'text-[#157A5B] dark:text-[#34D399]'
+                : 'text-[#94A3B8] dark:text-[#64748B]'
             }`}
           >
             {isNegativeMode ? '−' : '+'}
@@ -274,15 +274,15 @@ export const SignedBalanceInput: React.FC<SignedBalanceInputProps> = ({
             placeholder={isNegativeMode ? (da ? 'f.eks. 2.500' : 'e.g. 2500') : '0'}
             className={`w-full ${
               compact ? 'h-8 text-[12.5px]' : 'h-9 text-[13.5px]'
-            } pl-7 pr-11 text-right bg-[#FFFFFF] border rounded-md tabular font-medium transition-colors placeholder:text-[#94A3B8] ${
+            } pl-7 pr-11 text-right bg-[#FFFFFF] dark:bg-[#111827] border rounded-md tabular font-medium transition-colors placeholder:text-[#94A3B8] dark:placeholder:text-[#64748B] ${
               isNegativeMode
-                ? 'border-[#FDA4AF] text-[#B42840] focus:border-[#B42840]'
+                ? 'border-[#FDA4AF] dark:border-[#6B1D30] text-[#B42840] dark:text-[#FB7185] focus:border-[#B42840] dark:focus:border-[#FB7185]'
                 : isPositive
-                ? 'border-[#CBD5E1] text-[#157A5B] focus:border-[#157A5B]'
-                : 'border-[#CBD5E1] text-[#0F172A] focus:border-[#172A3A]'
+                ? 'border-[#CBD5E1] dark:border-[#334155] text-[#157A5B] dark:text-[#34D399] focus:border-[#157A5B] dark:focus:border-[#34D399]'
+                : 'border-[#CBD5E1] dark:border-[#334155] text-[#0F172A] dark:text-[#F1F5F9] focus:border-[#172A3A] dark:focus:border-[#93A8E8]'
             }`}
           />
-          <span className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-[11.5px] text-[#64748B]">
+          <span className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-[11.5px] text-[#64748B] dark:text-[#94A3B8]">
             {currency === 'DKK' ? 'kr.' : 'EUR'}
           </span>
         </div>
@@ -290,11 +290,11 @@ export const SignedBalanceInput: React.FC<SignedBalanceInputProps> = ({
 
       {/* Optional Credit Limit ("Kreditramme / budgetkredit (valgfri)") */}
       {showCreditLimit && (
-        <div className="pt-2.5 border-t border-[#E2E8F0] flex flex-col gap-2">
+        <div className="pt-2.5 border-t border-[#E2E8F0] dark:border-[#1E293B] flex flex-col gap-2">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <label
               htmlFor={creditInputId}
-              className="text-[12px] font-medium text-[#334155]"
+              className="text-[12px] font-medium text-[#334155] dark:text-[#CBD5E1]"
             >
               {da
                 ? 'Kreditramme / budgetkredit (valgfri)'
@@ -325,26 +325,26 @@ export const SignedBalanceInput: React.FC<SignedBalanceInputProps> = ({
                 placeholder="0"
                 className={`w-full ${
                   compact ? 'h-8 text-[12.5px]' : 'h-8.5 text-[13px]'
-                } pl-3 pr-11 text-right bg-[#FFFFFF] border border-[#CBD5E1] rounded-md tabular font-medium text-[#0F172A] transition-colors placeholder:text-[#94A3B8] focus:border-[#172A3A]`}
+                } pl-3 pr-11 text-right bg-[#FFFFFF] dark:bg-[#111827] border border-[#CBD5E1] dark:border-[#334155] rounded-md tabular font-medium text-[#0F172A] dark:text-[#F1F5F9] transition-colors placeholder:text-[#94A3B8] dark:placeholder:text-[#64748B] focus:border-[#172A3A] dark:focus:border-[#93A8E8]`}
               />
-              <span className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-[11.5px] text-[#64748B]">
+              <span className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-[11.5px] text-[#64748B] dark:text-[#94A3B8]">
                 {currency === 'DKK' ? 'kr.' : 'EUR'}
               </span>
             </div>
           </div>
 
           {/* Calculated Available Buffer & Accurate Startsaldo Summary */}
-          <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 text-[11.5px] text-[#64748B] bg-[#FFFFFF] border border-[#E2E8F0] rounded-md px-3 py-2">
+          <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 text-[11.5px] text-[#64748B] dark:text-[#94A3B8] bg-[#FFFFFF] dark:bg-[#111827] border border-[#E2E8F0] dark:border-[#1E293B] rounded-md px-3 py-2">
             <div className="flex flex-wrap items-center gap-x-3 gap-y-0.5 tabular">
               <span>
                 {da ? 'Startsaldo (Primo):' : 'Opening balance:'}{' '}
                 <strong
                   className={`font-semibold ${
                     isNegative
-                      ? 'text-[#B42840]'
+                      ? 'text-[#B42840] dark:text-[#FB7185]'
                       : isPositive
-                      ? 'text-[#157A5B]'
-                      : 'text-[#0F172A]'
+                      ? 'text-[#157A5B] dark:text-[#34D399]'
+                      : 'text-[#0F172A] dark:text-[#F1F5F9]'
                   }`}
                 >
                   {formatMoney(currentPreviewDkk, currency, {
@@ -353,7 +353,7 @@ export const SignedBalanceInput: React.FC<SignedBalanceInputProps> = ({
                   })}
                 </strong>
               </span>
-              <span aria-hidden="true" className="text-[#CBD5E1]">
+              <span aria-hidden="true" className="text-[#CBD5E1] dark:text-[#334155]">
                 ·
               </span>
               <span>
@@ -361,10 +361,10 @@ export const SignedBalanceInput: React.FC<SignedBalanceInputProps> = ({
                 <strong
                   className={`font-semibold ${
                     availableBufferDkk < -0.005
-                      ? 'text-[#B42840]'
+                      ? 'text-[#B42840] dark:text-[#FB7185]'
                       : availableBufferDkk > 0.005
-                      ? 'text-[#157A5B]'
-                      : 'text-[#0F172A]'
+                      ? 'text-[#157A5B] dark:text-[#34D399]'
+                      : 'text-[#0F172A] dark:text-[#F1F5F9]'
                   }`}
                 >
                   {formatMoney(availableBufferDkk, currency, {
@@ -376,9 +376,9 @@ export const SignedBalanceInput: React.FC<SignedBalanceInputProps> = ({
             </div>
 
             {currentCreditPreviewDkk > 0.005 && (
-              <span className="text-[11px] text-[#475569] tabular">
+              <span className="text-[11px] text-[#475569] dark:text-[#94A3B8] tabular">
                 {da ? 'Underskudsadvarsel under' : 'Deficit alert below'}{' '}
-                <strong className="font-medium text-[#0F172A]">
+                <strong className="font-medium text-[#0F172A] dark:text-[#F1F5F9]">
                   {formatMoney(-currentCreditPreviewDkk, currency, {
                     eurRate,
                     decimals: 0,
@@ -391,16 +391,16 @@ export const SignedBalanceInput: React.FC<SignedBalanceInputProps> = ({
       )}
 
       {showResultSummary && !showCreditLimit && (
-        <div className="flex flex-wrap items-center justify-between gap-2 text-[11.5px] text-[#64748B]">
+        <div className="flex flex-wrap items-center justify-between gap-2 text-[11.5px] text-[#64748B] dark:text-[#94A3B8]">
           <span>
             {da ? 'Synkroniseres til Startsaldo (Primo):' : 'Synced to Starting balance:'}{' '}
             <strong
               className={`font-semibold tabular ${
                 isNegative
-                  ? 'text-[#B42840]'
+                  ? 'text-[#B42840] dark:text-[#FB7185]'
                   : isPositive
-                  ? 'text-[#157A5B]'
-                  : 'text-[#334155]'
+                  ? 'text-[#157A5B] dark:text-[#34D399]'
+                  : 'text-[#334155] dark:text-[#CBD5E1]'
               }`}
             >
               {formatMoney(currentPreviewDkk, currency, {
@@ -412,10 +412,10 @@ export const SignedBalanceInput: React.FC<SignedBalanceInputProps> = ({
           <span
             className={`text-[11px] font-medium ${
               isNegative
-                ? 'text-[#B42840]'
+                ? 'text-[#B42840] dark:text-[#FB7185]'
                 : isPositive
-                ? 'text-[#157A5B]'
-                : 'text-[#64748B]'
+                ? 'text-[#157A5B] dark:text-[#34D399]'
+                : 'text-[#64748B] dark:text-[#94A3B8]'
             }`}
           >
             {isNegative

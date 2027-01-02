@@ -120,7 +120,7 @@ export const TransferAdvisorWidget: React.FC<TransferAdvisorWidgetProps> = ({
     if (useBudgetAccountMetrics) {
       if (summary.budgetAccountDeficitMonthsCount > 0) {
         return {
-          textColor: 'text-[#BE123C]',
+          textColor: 'text-[#BE123C] dark:text-[#FB7185]',
           label: da
             ? `Budgetkonto i underskud · ${summary.budgetAccountDeficitMonthsCount} ${t(
                 language,
@@ -137,7 +137,7 @@ export const TransferAdvisorWidget: React.FC<TransferAdvisorWidgetProps> = ({
         summary.budgetAccountBelowTargetMonthsCount > 0
       ) {
         return {
-          textColor: 'text-[#B45309]',
+          textColor: 'text-[#B45309] dark:text-[#FBBF24]',
           label: da
             ? `Budgetkonto under målbuffer · ${summary.budgetAccountBelowTargetMonthsCount} ${t(
                 language,
@@ -150,7 +150,7 @@ export const TransferAdvisorWidget: React.FC<TransferAdvisorWidgetProps> = ({
         };
       }
       return {
-        textColor: 'text-[#059669]',
+        textColor: 'text-[#059669] dark:text-[#34D399]',
         label:
           creditLimitDkk > 0
             ? da
@@ -170,7 +170,7 @@ export const TransferAdvisorWidget: React.FC<TransferAdvisorWidgetProps> = ({
 
     if (summary.annualStatus === 'deficit') {
       return {
-        textColor: 'text-[#BE123C]',
+        textColor: 'text-[#BE123C] dark:text-[#FB7185]',
         label: `${t(language, 'statusDeficit')} · ${summary.deficitMonthsCount} ${t(
           language,
           'deficitMonthsSuffix'
@@ -179,7 +179,7 @@ export const TransferAdvisorWidget: React.FC<TransferAdvisorWidgetProps> = ({
     }
     if (summary.annualStatus === 'below_target') {
       return {
-        textColor: 'text-[#B45309]',
+        textColor: 'text-[#B45309] dark:text-[#FBBF24]',
         label: `${t(language, 'statusBelowTarget')} · ${summary.belowTargetMonthsCount} ${t(
           language,
           'belowTargetMonthsSuffix'
@@ -188,12 +188,12 @@ export const TransferAdvisorWidget: React.FC<TransferAdvisorWidgetProps> = ({
     }
     if (summary.annualStatus === 'surplus') {
       return {
-        textColor: 'text-[#059669]',
+        textColor: 'text-[#059669] dark:text-[#34D399]',
         label: `${t(language, 'statusBalanced')} · ${t(language, 'statusSurplus')}`,
       };
     }
     return {
-      textColor: 'text-[#059669]',
+      textColor: 'text-[#059669] dark:text-[#34D399]',
       label: t(language, 'statusBalanced'),
     };
   }, [
@@ -313,7 +313,7 @@ export const TransferAdvisorWidget: React.FC<TransferAdvisorWidgetProps> = ({
   return (
     <div>
       {/* Status & Inline Balance Controls Strip */}
-      <div className="px-5 py-2.5 bg-[#F8FAFC] border-b border-[#E2E8F0] flex flex-wrap items-center justify-between gap-3 text-[12px]">
+      <div className="px-5 py-2.5 bg-[#F8FAFC] dark:bg-[#0F172A] border-b border-[#E2E8F0] dark:border-[#1E293B] flex flex-wrap items-center justify-between gap-3 text-[12px]">
         <div className="flex flex-wrap items-center gap-2.5">
           <span className={`font-semibold ${statusMeta.textColor}`}>
             {statusMeta.label}
@@ -336,10 +336,10 @@ export const TransferAdvisorWidget: React.FC<TransferAdvisorWidgetProps> = ({
             }
             className={`font-semibold ${
               currentOpeningDkk < -0.005
-                ? 'text-[#B42840]'
+                ? 'text-[#B42840] dark:text-[#FB7185]'
                 : currentOpeningDkk > 0.005
-                ? 'text-[#157A5B]'
-                : 'text-[#0F172A]'
+                ? 'text-[#157A5B] dark:text-[#34D399]'
+                : 'text-[#0F172A] dark:text-[#F1F5F9]'
             }`}
             inputWidthClass="w-28"
           />
@@ -357,7 +357,7 @@ export const TransferAdvisorWidget: React.FC<TransferAdvisorWidgetProps> = ({
                   ? `Klik for at redigere ${reserveLabel}`
                   : `Click to edit ${reserveLabel}`
               }
-              className="font-semibold text-[#0F172A]"
+              className="font-semibold text-[#0F172A] dark:text-[#F1F5F9]"
               inputWidthClass="w-28"
             />
             {summary.suggestedBufferDkk > 0 &&
@@ -380,7 +380,7 @@ export const TransferAdvisorWidget: React.FC<TransferAdvisorWidgetProps> = ({
                           { eurRate }
                         )})`
                   }
-                  className="no-print h-6 px-2 rounded border border-[#CBD5E1] bg-[#FFFFFF] text-[11px] font-medium text-[#475569] hover:text-[#0F172A] hover:bg-[#F1F5F9] transition-colors whitespace-nowrap"
+                  className="no-print h-6 px-2 rounded border border-[#CBD5E1] dark:border-[#334155] bg-[#FFFFFF] dark:bg-[#111827] text-[11px] font-medium text-[#475569] dark:text-[#94A3B8] hover:text-[#0F172A] dark:hover:text-[#F1F5F9] hover:bg-[#F1F5F9] dark:hover:bg-[#1E293B] transition-colors whitespace-nowrap"
                 >
                   {da ? 'Foreslå buffer' : 'Suggest buffer'}
                 </button>
@@ -392,11 +392,11 @@ export const TransferAdvisorWidget: React.FC<TransferAdvisorWidgetProps> = ({
               type="button"
               onClick={onOpenAssistant}
               title={t(language, 'assistantLocalHint')}
-              className="no-print h-7 px-2.5 inline-flex items-center gap-1.5 rounded border border-[#CBD5E1] bg-[#FFFFFF] text-[11px] font-medium text-[#0F172A] hover:bg-[#F1F5F9] transition-colors whitespace-nowrap"
+              className="no-print h-7 px-2.5 inline-flex items-center gap-1.5 rounded border border-[#CBD5E1] dark:border-[#334155] bg-[#FFFFFF] dark:bg-[#111827] text-[11px] font-medium text-[#0F172A] dark:text-[#F1F5F9] hover:bg-[#F1F5F9] dark:hover:bg-[#1E293B] transition-colors whitespace-nowrap"
             >
-              <Compass className="w-3 h-3 text-[#4338CA]" />
+              <Compass className="w-3 h-3 text-[#4338CA] dark:text-[#93A8E8]" />
               <span>{t(language, 'assistantButton')}</span>
-              <span className="text-[10px] font-normal text-[#64748B]">
+              <span className="text-[10px] font-normal text-[#64748B] dark:text-[#94A3B8]">
                 · {da ? 'Lokal' : 'Local'}
               </span>
             </button>
@@ -405,34 +405,34 @@ export const TransferAdvisorWidget: React.FC<TransferAdvisorWidgetProps> = ({
       </div>
 
       {/* Primary "Lønkonto → Fast overførsel → Budgetkonto" Summary Card */}
-      <div className="bg-[#FFFFFF] border-b border-[#E2E8F0]">
-        <div className="px-5 py-2.5 bg-[#F8FAFC] border-b border-[#E2E8F0] flex flex-wrap items-center justify-between gap-2 text-[11.5px]">
-          <div className="flex flex-wrap items-center gap-1.5 font-medium text-[#334155]">
+      <div className="bg-[#FFFFFF] dark:bg-[#111827] border-b border-[#E2E8F0] dark:border-[#1E293B]">
+        <div className="px-5 py-2.5 bg-[#F8FAFC] dark:bg-[#0F172A] border-b border-[#E2E8F0] dark:border-[#1E293B] flex flex-wrap items-center justify-between gap-2 text-[11.5px]">
+          <div className="flex flex-wrap items-center gap-1.5 font-medium text-[#334155] dark:text-[#CBD5E1]">
             <span>{da ? 'Lønkonto (Disponibel konto)' : 'Salary account (Disposable)'}</span>
-            <ArrowRight className="w-3 h-3 text-[#94A3B8] shrink-0" />
-            <span className="text-[#4338CA] font-semibold">
+            <ArrowRight className="w-3 h-3 text-[#94A3B8] dark:text-[#64748B] shrink-0" />
+            <span className="text-[#4338CA] dark:text-[#93A8E8] font-semibold">
               {da ? 'Fast overførsel' : 'Fixed transfer'}
             </span>
-            <ArrowRight className="w-3 h-3 text-[#94A3B8] shrink-0" />
+            <ArrowRight className="w-3 h-3 text-[#94A3B8] dark:text-[#64748B] shrink-0" />
             <span>{da ? 'Budgetkonto' : 'Budget account'}</span>
           </div>
 
           <div className="text-[11.5px]">
             {summary.totalBudgetExpenseDkk <= 0 ? (
-              <span className="text-[#64748B]">
+              <span className="text-[#64748B] dark:text-[#94A3B8]">
                 {da
                   ? 'Tilføj udgifter for at beregne fast månedlig overførsel'
                   : 'Add expenses to calculate your fixed monthly transfer'}
               </span>
             ) : summary.hasActiveBudgetTransfer ? (
               summary.budgetAccountIsCovered ? (
-                <span className="font-medium text-[#059669]">
+                <span className="font-medium text-[#059669] dark:text-[#34D399]">
                   {da
                     ? '✓ Budgetkonto dækker alle 12 mdr. uden minus'
                     : '✓ Budget account covers all 12 mo without dipping below zero'}
                 </span>
               ) : (
-                <span className="font-medium text-[#BE123C]">
+                <span className="font-medium text-[#BE123C] dark:text-[#FB7185]">
                   {da
                     ? `Budgetkonto går i minus i ${monthFulls[summary.budgetAccountLowestMonthIndex]} (${formatMoney(
                         summary.budgetAccountMinBalanceDkk,
@@ -447,7 +447,7 @@ export const TransferAdvisorWidget: React.FC<TransferAdvisorWidgetProps> = ({
                 </span>
               )
             ) : (
-              <span className="text-[#475569]">
+              <span className="text-[#475569] dark:text-[#94A3B8]">
                 {da
                   ? `Beregnet inkl. startsaldo (${formatMoney(currentOpeningDkk, currency, {
                       eurRate,
@@ -460,19 +460,19 @@ export const TransferAdvisorWidget: React.FC<TransferAdvisorWidgetProps> = ({
           </div>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-[#E2E8F0]">
+        <div className="grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-[#E2E8F0] dark:divide-[#1E293B]">
           {/* Step 1: Lønkonto (Indtægter i alt / md.) */}
           <div className="lg:col-span-3 px-5 py-4 flex flex-col justify-between">
             <div>
-              <div className="text-[11px] font-medium text-[#64748B] tracking-[0.02em]">
+              <div className="text-[11px] font-medium text-[#64748B] dark:text-[#94A3B8] tracking-[0.02em]">
                 {da ? 'Lønkonto · Indtægter / md.' : 'Salary account · Income / mo'}
               </div>
-              <div className="mt-1.5 text-[21px] font-semibold tracking-tight tabular text-[#0F172A]">
+              <div className="mt-1.5 text-[21px] font-semibold tracking-tight tabular text-[#0F172A] dark:text-[#F1F5F9]">
                 {summary.totalIncomeDkk > 0
                   ? formatMoney(summary.avgMonthlyIncomeDkk, currency, { eurRate })
                   : '—'}
               </div>
-              <div className="mt-1 text-[11px] text-[#64748B] tabular">
+              <div className="mt-1 text-[11px] text-[#64748B] dark:text-[#94A3B8] tabular">
                 {summary.totalIncomeDkk > 0
                   ? `${t(language, 'rowIncomeSubtotal')}: ${formatMoney(
                       summary.totalIncomeDkk,
@@ -487,16 +487,16 @@ export const TransferAdvisorWidget: React.FC<TransferAdvisorWidgetProps> = ({
           </div>
 
           {/* Step 2: Fast månedlig overførsel til budgetkonto (Primary Actionable Anchor) */}
-          <div className="lg:col-span-5 px-5 py-4 bg-[#F8FAFC]/70 flex flex-col justify-between gap-3">
+          <div className="lg:col-span-5 px-5 py-4 bg-[#F8FAFC]/70 dark:bg-[#0F172A]/70 flex flex-col justify-between gap-3">
             <div>
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="text-[11.5px] font-semibold text-[#4338CA] tracking-[0.01em]">
+                <span className="text-[11.5px] font-semibold text-[#4338CA] dark:text-[#93A8E8] tracking-[0.01em]">
                   {da
                     ? 'Fast månedlig overførsel til budgetkonto'
                     : 'Fixed monthly transfer to budget account'}
                 </span>
                 {summary.hasActiveBudgetTransfer && summary.fixedBudgetTransferApplied && summary.fixedBudgetTransferDkk > 0 && (
-                  <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#059669] whitespace-nowrap">
+                  <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#059669] dark:text-[#34D399] whitespace-nowrap">
                     <Check className="w-3.5 h-3.5 shrink-0" />
                     {da ? 'Anvendt på Jan–Dec' : 'Applied Jan–Dec'}
                   </span>
@@ -504,15 +504,15 @@ export const TransferAdvisorWidget: React.FC<TransferAdvisorWidgetProps> = ({
               </div>
 
               <div className="mt-1.5 flex flex-wrap items-baseline gap-2">
-                <span className="text-[24px] font-semibold tracking-[-0.025em] tabular text-[#0F172A] leading-tight">
+                <span className="text-[24px] font-semibold tracking-[-0.025em] tabular text-[#0F172A] dark:text-[#F1F5F9] leading-tight">
                   {formatMoney(summary.fixedBudgetTransferDkk, currency, { eurRate })}
                 </span>
-                <span className="text-[12.5px] font-medium text-[#64748B]">
+                <span className="text-[12.5px] font-medium text-[#64748B] dark:text-[#94A3B8]">
                   / {da ? 'md.' : 'mo'}
                 </span>
               </div>
 
-              <p className="mt-1.5 text-[11.5px] text-[#475569] leading-relaxed">
+              <p className="mt-1.5 text-[11.5px] text-[#475569] dark:text-[#94A3B8] leading-relaxed">
                 {summary.totalBudgetExpenseDkk <= 0 ? (
                   da ? (
                     'Når du tilføjer udgifter i 12-måneders matricen, beregnes det præcise faste beløb automatisk.'
@@ -547,11 +547,11 @@ export const TransferAdvisorWidget: React.FC<TransferAdvisorWidgetProps> = ({
               </p>
 
               {summary.hasActiveBudgetTransfer && !summary.fixedBudgetTransferApplied && (
-                <div className="mt-1 text-[11px] tabular text-[#64748B]">
+                <div className="mt-1 text-[11px] tabular text-[#64748B] dark:text-[#94A3B8]">
                   {da ? 'Aktuel overførsel i matricen:' : 'Current transfer in matrix:'}{' '}
                   <strong
                     className={`font-semibold ${
-                      summary.budgetAccountIsCovered ? 'text-[#0F172A]' : 'text-[#BE123C]'
+                      summary.budgetAccountIsCovered ? 'text-[#0F172A] dark:text-[#F1F5F9]' : 'text-[#BE123C] dark:text-[#FB7185]'
                     }`}
                   >
                     {formatMoney(summary.currentAvgMonthlyTransferDkk, currency, { eurRate })}/
@@ -569,8 +569,8 @@ export const TransferAdvisorWidget: React.FC<TransferAdvisorWidgetProps> = ({
                   onClick={() => onApplySuggestedTransfer(summary.fixedBudgetTransferDkk)}
                   className={`h-8 px-3.5 inline-flex items-center justify-center gap-1.5 rounded-md text-[12px] font-medium transition-colors whitespace-nowrap ${
                     canApplyFixedTransfer
-                      ? 'bg-[#0F172A] text-[#FFFFFF] hover:bg-[#1E293B]'
-                      : 'bg-[#ECFDF5] text-[#059669] border border-[#A7F3D0] cursor-default'
+                      ? 'bg-[#0F172A] dark:bg-[#F1F5F9] dark:text-[#0B1120] text-[#FFFFFF] hover:bg-[#1E293B] dark:hover:bg-[#E2E8F0]'
+                      : 'bg-[#ECFDF5] dark:bg-[#052E23]/60 text-[#059669] dark:text-[#34D399] border border-[#A7F3D0] dark:border-[#14533E] cursor-default'
                   }`}
                 >
                   {!canApplyFixedTransfer && <Check className="w-3.5 h-3.5 shrink-0" />}
@@ -589,7 +589,7 @@ export const TransferAdvisorWidget: React.FC<TransferAdvisorWidgetProps> = ({
                   <button
                     type="button"
                     onClick={onResetTransfers}
-                    className="inline-flex items-center gap-1 text-[11.5px] font-medium text-[#64748B] hover:text-[#BE123C] transition-colors whitespace-nowrap"
+                    className="inline-flex items-center gap-1 text-[11.5px] font-medium text-[#64748B] dark:text-[#94A3B8] hover:text-[#BE123C] dark:hover:text-[#FDA4AF] transition-colors whitespace-nowrap"
                   >
                     <RotateCcw className="w-3 h-3 shrink-0" />
                     <span>{t(language, 'resetTransfersBtn')}</span>
@@ -602,7 +602,7 @@ export const TransferAdvisorWidget: React.FC<TransferAdvisorWidgetProps> = ({
           {/* Step 3: Tilbage på lønkonto (Disponibel konto) */}
           <div className="lg:col-span-4 px-5 py-4 flex flex-col justify-between">
             <div>
-              <div className="text-[11px] font-medium text-[#64748B] tracking-[0.02em]">
+              <div className="text-[11px] font-medium text-[#64748B] dark:text-[#94A3B8] tracking-[0.02em]">
                 {da
                   ? 'Tilbage på lønkonto (Disponibel konto)'
                   : 'Remaining on salary account (Disposable)'}
@@ -612,8 +612,8 @@ export const TransferAdvisorWidget: React.FC<TransferAdvisorWidgetProps> = ({
                   <div
                     className={`mt-1.5 flex flex-wrap items-baseline gap-1.5 ${
                       summary.disposableSalaryMonthlyAvgDkk < 0
-                        ? 'text-[#BE123C]'
-                        : 'text-[#059669]'
+                        ? 'text-[#BE123C] dark:text-[#FB7185]'
+                        : 'text-[#059669] dark:text-[#34D399]'
                     }`}
                   >
                     <span className="text-[22px] font-semibold tracking-tight tabular leading-tight">
@@ -625,7 +625,7 @@ export const TransferAdvisorWidget: React.FC<TransferAdvisorWidgetProps> = ({
                       / {da ? 'md.' : 'mo'}
                     </span>
                   </div>
-                  <div className="mt-1 text-[11.5px] text-[#475569] leading-relaxed">
+                  <div className="mt-1 text-[11.5px] text-[#475569] dark:text-[#94A3B8] leading-relaxed">
                     {summary.disposableSalaryMonthlyAvgDkk < 0
                       ? da
                         ? 'Overførslen overstiger din månedlige indtægt — gennemgå udgifter eller indtægter.'
@@ -638,9 +638,9 @@ export const TransferAdvisorWidget: React.FC<TransferAdvisorWidgetProps> = ({
                       ? 'Til rådighed på lønkontoen efter fast overførsel til budgetkontoen.'
                       : 'Available on your salary account after the fixed transfer to your budget account.'}
                   </div>
-                  <div className="mt-1.5 text-[11px] text-[#64748B] tabular">
+                  <div className="mt-1.5 text-[11px] text-[#64748B] dark:text-[#94A3B8] tabular">
                     {t(language, 'fullYearCol')}:{' '}
-                    <strong className="font-medium text-[#334155]">
+                    <strong className="font-medium text-[#334155] dark:text-[#CBD5E1]">
                       {formatMoney(
                         summary.hasActiveBudgetTransfer
                           ? summary.actualDisposableSalaryAnnualDkk
@@ -654,7 +654,7 @@ export const TransferAdvisorWidget: React.FC<TransferAdvisorWidgetProps> = ({
                         <>
                           {' · '}
                           {da ? 'Ved anbefalet:' : 'At recommended:'}{' '}
-                          <span className="font-medium text-[#334155]">
+                          <span className="font-medium text-[#334155] dark:text-[#CBD5E1]">
                             {formatMoney(
                               summary.projectedDisposableSalaryMonthlyAvgDkk,
                               currency,
@@ -668,10 +668,10 @@ export const TransferAdvisorWidget: React.FC<TransferAdvisorWidgetProps> = ({
                 </>
               ) : (
                 <>
-                  <div className="mt-1.5 text-[21px] font-semibold tabular text-[#94A3B8]">
+                  <div className="mt-1.5 text-[21px] font-semibold tabular text-[#94A3B8] dark:text-[#64748B]">
                     —
                   </div>
-                  <p className="mt-1 text-[11.5px] text-[#64748B] leading-relaxed">
+                  <p className="mt-1 text-[11.5px] text-[#64748B] dark:text-[#94A3B8] leading-relaxed">
                     {da
                       ? 'Tilføj din månedlige nettoløn (Indtægter i alt), så trækker vi automatisk den faste overførsel fra.'
                       : 'Add your monthly net salary (Total Income) and we will automatically subtract the fixed transfer.'}
@@ -684,29 +684,29 @@ export const TransferAdvisorWidget: React.FC<TransferAdvisorWidgetProps> = ({
       </div>
 
       {/* Direct Current Budget Account Balance (- Deficit / + Surplus) + Optional Credit Limit */}
-      <div className="no-print px-5 py-3.5 bg-[#FFFFFF] border-b border-[#E2E8F0] flex flex-col lg:flex-row lg:items-start justify-between gap-4">
+      <div className="no-print px-5 py-3.5 bg-[#FFFFFF] dark:bg-[#111827] border-b border-[#E2E8F0] dark:border-[#1E293B] flex flex-col lg:flex-row lg:items-start justify-between gap-4">
         <div className="max-w-[500px]">
           <div className="flex flex-wrap items-center gap-2">
             <label
               htmlFor={`advisor-opening-balance-${workspace.id}`}
-              className="text-[12.5px] font-semibold text-[#0F172A]"
+              className="text-[12.5px] font-semibold text-[#0F172A] dark:text-[#F1F5F9]"
             >
               {da
                 ? 'Nuværende saldo på budgetkonto (valgfri)'
                 : 'Current budget account balance (optional)'}
             </label>
-            <span className="text-[11px] text-[#64748B]">
+            <span className="text-[11px] text-[#64748B] dark:text-[#94A3B8]">
               ({da ? 'Startsaldo / Primo' : 'Opening balance'})
             </span>
           </div>
-          <p className="mt-0.5 text-[11.5px] text-[#64748B] leading-relaxed">
+          <p className="mt-0.5 text-[11.5px] text-[#64748B] dark:text-[#94A3B8] leading-relaxed">
             {da
               ? 'Angiv faktisk saldo som overskud (+) eller underskud (−). Tilføj evt. kreditramme/budgetkredit for at se disponibel buffer; advarsler udløses først under kreditrammen.'
               : 'Enter actual account balance as surplus (+) or deficit (−). Optionally add a credit limit to see your available buffer; deficit alerts only trigger below the credit limit.'}
           </p>
         </div>
 
-        <div className="w-full lg:w-auto lg:min-w-[420px] shrink-0 bg-[#F8FAFC] border border-[#E2E8F0] rounded-md p-3">
+        <div className="w-full lg:w-auto lg:min-w-[420px] shrink-0 bg-[#F8FAFC] dark:bg-[#0F172A] border border-[#E2E8F0] dark:border-[#1E293B] rounded-md p-3">
           <SignedBalanceInput
             id={`advisor-opening-balance-${workspace.id}`}
             valueDkk={currentOpeningDkk}
@@ -728,8 +728,8 @@ export const TransferAdvisorWidget: React.FC<TransferAdvisorWidgetProps> = ({
         <div
           className={`px-5 py-2.5 border-b flex flex-wrap items-center justify-between gap-2 text-[12px] ${
             displayIntraMinDkk < creditFloorDkk - 0.005
-              ? 'bg-[#FFF1F2] border-[#FECDD3] text-[#BE123C]'
-              : 'bg-[#FFFBEB] border-[#FDE68A] text-[#B45309]'
+              ? 'bg-[#FFF1F2] dark:bg-[#3B111C]/55 border-[#FECDD3] dark:border-[#6B1D30] text-[#BE123C] dark:text-[#FB7185]'
+              : 'bg-[#FFFBEB] dark:bg-[#38230A]/55 border-[#FDE68A] dark:border-[#6B4214] text-[#B45309] dark:text-[#FBBF24]'
           }`}
         >
           <div className="flex items-start sm:items-center gap-2">
@@ -793,7 +793,7 @@ export const TransferAdvisorWidget: React.FC<TransferAdvisorWidgetProps> = ({
             <button
               type="button"
               onClick={() => onApplySuggestedTransfer(summary.fixedBudgetTransferDkk)}
-              className="no-print h-6 px-2.5 rounded border border-current/25 bg-[#FFFFFF]/80 text-[11px] font-medium hover:bg-[#FFFFFF] transition-colors whitespace-nowrap"
+              className="no-print h-6 px-2.5 rounded border border-current/25 bg-[#FFFFFF]/80 dark:bg-[#111827]/80 text-[11px] font-medium hover:bg-[#FFFFFF] dark:hover:bg-[#1E293B] transition-colors whitespace-nowrap"
             >
               {da
                 ? `Anvend fast overførsel (${formattedFixedTransfer}/md.)`
@@ -804,9 +804,9 @@ export const TransferAdvisorWidget: React.FC<TransferAdvisorWidgetProps> = ({
       )}
 
       {/* 4-Column Financial KPI Strip (Clear EOM vs Intra-Month Distinction) */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-[#E2E8F0]">
+      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-[#E2E8F0] dark:divide-[#1E293B]">
         <div className="px-5 py-4">
-          <div className="text-[11px] font-medium text-[#64748B] tracking-[0.02em]">
+          <div className="text-[11px] font-medium text-[#64748B] dark:text-[#94A3B8] tracking-[0.02em]">
             {useBudgetAccountMetrics
               ? da
                 ? 'Budgetkonto slutsaldo (Dec)'
@@ -818,23 +818,23 @@ export const TransferAdvisorWidget: React.FC<TransferAdvisorWidgetProps> = ({
           <div
             className={`mt-1 text-[20px] font-semibold tracking-tight tabular ${
               displayYearEndDkk < creditFloorDkk - 0.005
-                ? 'text-[#BE123C]'
+                ? 'text-[#BE123C] dark:text-[#FB7185]'
                 : workspace.annualPlan.targetReserveDkk > 0 &&
                   displayYearEndDkk < workspace.annualPlan.targetReserveDkk
-                ? 'text-[#B45309]'
-                : 'text-[#0F172A]'
+                ? 'text-[#B45309] dark:text-[#FBBF24]'
+                : 'text-[#0F172A] dark:text-[#F1F5F9]'
             }`}
           >
             {formatMoney(displayYearEndDkk, currency, { eurRate })}
           </div>
-          <div className="mt-1 text-[11px] text-[#64748B]">
+          <div className="mt-1 text-[11px] text-[#64748B] dark:text-[#94A3B8]">
             {useBudgetAccountMetrics
               ? da
                 ? 'Startsaldo + Fast overførsel − Budgetudgifter'
                 : 'Opening + Fixed transfer − Budgeted expenses'
               : monthEndLabel}
           </div>
-          <div className="mt-0.5 text-[11px] text-[#64748B] tabular">
+          <div className="mt-0.5 text-[11px] text-[#64748B] dark:text-[#94A3B8] tabular">
             {useBudgetAccountMetrics
               ? da
                 ? 'Årets udgifter i alt:'
@@ -843,10 +843,10 @@ export const TransferAdvisorWidget: React.FC<TransferAdvisorWidgetProps> = ({
             <span
               className={
                 useBudgetAccountMetrics
-                  ? 'text-[#334155] font-medium'
+                  ? 'text-[#334155] dark:text-[#CBD5E1] font-medium'
                   : summary.totalSaldoMaanedDkk >= 0
-                  ? 'text-[#059669] font-medium'
-                  : 'text-[#BE123C] font-medium'
+                  ? 'text-[#059669] dark:text-[#34D399] font-medium'
+                  : 'text-[#BE123C] dark:text-[#FB7185] font-medium'
               }
             >
               {useBudgetAccountMetrics
@@ -860,7 +860,7 @@ export const TransferAdvisorWidget: React.FC<TransferAdvisorWidgetProps> = ({
         </div>
 
         <div className="px-5 py-4">
-          <div className="text-[11px] font-medium text-[#64748B] tracking-[0.02em]">
+          <div className="text-[11px] font-medium text-[#64748B] dark:text-[#94A3B8] tracking-[0.02em]">
             {useBudgetAccountMetrics
               ? da
                 ? 'Laveste saldo på budgetkonto'
@@ -870,24 +870,24 @@ export const TransferAdvisorWidget: React.FC<TransferAdvisorWidgetProps> = ({
           <div
             className={`mt-1 text-[20px] font-semibold tracking-tight tabular ${
               displayIntraMinDkk < creditFloorDkk - 0.005
-                ? 'text-[#BE123C]'
+                ? 'text-[#BE123C] dark:text-[#FB7185]'
                 : workspace.annualPlan.targetReserveDkk > 0 &&
                   displayIntraMinDkk < workspace.annualPlan.targetReserveDkk
-                ? 'text-[#B45309]'
+                ? 'text-[#B45309] dark:text-[#FBBF24]'
                 : displayIntraMinDkk < 0
-                ? 'text-[#0F172A]'
-                : 'text-[#059669]'
+                ? 'text-[#0F172A] dark:text-[#F1F5F9]'
+                : 'text-[#059669] dark:text-[#34D399]'
             }`}
           >
             {formatMoney(displayIntraMinDkk, currency, { eurRate })}
           </div>
-          <div className="mt-1 text-[11px] text-[#64748B]">
-            <strong className="font-medium text-[#0F172A]">
+          <div className="mt-1 text-[11px] text-[#64748B] dark:text-[#94A3B8]">
+            <strong className="font-medium text-[#0F172A] dark:text-[#F1F5F9]">
               {intraLowestMonthName}
             </strong>{' '}
             · {intraLowestStageLabel} · {t(language, 'intraMonthSubLabel')}
           </div>
-          <div className="mt-0.5 text-[10.5px] text-[#64748B] tabular">
+          <div className="mt-0.5 text-[10.5px] text-[#64748B] dark:text-[#94A3B8] tabular">
             {usePlainLabels
               ? da
                 ? 'Laveste beløb ved månedens slut'
@@ -896,23 +896,23 @@ export const TransferAdvisorWidget: React.FC<TransferAdvisorWidgetProps> = ({
               ? 'Laveste Saldo i alt (Ultimo)'
               : 'Lowest Month-End Balance'}{' '}
             ({lowestMonthName}):{' '}
-            <span className={intraDiffersFromEom ? 'font-medium text-[#475569]' : ''}>
+            <span className={intraDiffersFromEom ? 'font-medium text-[#475569] dark:text-[#94A3B8]' : ''}>
               {formatMoney(displayEomMinDkk, currency, { eurRate })}
             </span>
           </div>
         </div>
 
         <div className="px-5 py-4">
-          <div className="text-[11px] font-medium text-[#64748B] tracking-[0.02em]">
+          <div className="text-[11px] font-medium text-[#64748B] dark:text-[#94A3B8] tracking-[0.02em]">
             {t(language, 'currentTransferLabel')}
           </div>
-          <div className="mt-1 text-[20px] font-semibold tracking-tight tabular text-[#0F172A]">
+          <div className="mt-1 text-[20px] font-semibold tracking-tight tabular text-[#0F172A] dark:text-[#F1F5F9]">
             {formatMoney(summary.currentAvgMonthlyTransferDkk, currency, { eurRate })}
           </div>
-          <div className="mt-1 flex items-center justify-between gap-2 text-[11px] text-[#64748B]">
+          <div className="mt-1 flex items-center justify-between gap-2 text-[11px] text-[#64748B] dark:text-[#94A3B8]">
             <span className="tabular">
               {t(language, 'fullYearCol')}:{' '}
-              <strong className="font-medium text-[#475569]">
+              <strong className="font-medium text-[#475569] dark:text-[#94A3B8]">
                 {formatMoney(summary.totalTransferDkk, currency, { eurRate })}
               </strong>
             </span>
@@ -920,7 +920,7 @@ export const TransferAdvisorWidget: React.FC<TransferAdvisorWidgetProps> = ({
               <button
                 type="button"
                 onClick={onResetTransfers}
-                className="no-print inline-flex items-center gap-1 text-[#64748B] hover:text-[#BE123C] transition-colors whitespace-nowrap"
+                className="no-print inline-flex items-center gap-1 text-[#64748B] dark:text-[#94A3B8] hover:text-[#BE123C] dark:hover:text-[#FDA4AF] transition-colors whitespace-nowrap"
               >
                 <RotateCcw className="w-3 h-3" />
                 <span>{t(language, 'resetTransfersBtn')}</span>
@@ -929,16 +929,16 @@ export const TransferAdvisorWidget: React.FC<TransferAdvisorWidgetProps> = ({
           </div>
         </div>
 
-        <div className="px-5 py-4 bg-[#F8FAFC]/60">
-          <div className="text-[11px] font-medium text-[#4338CA] tracking-[0.02em]">
+        <div className="px-5 py-4 bg-[#F8FAFC]/60 dark:bg-[#0F172A]/60">
+          <div className="text-[11px] font-medium text-[#4338CA] dark:text-[#93A8E8] tracking-[0.02em]">
             {da ? 'Gns. budgetudgift / md.' : 'Avg. budget expense / mo'}
           </div>
-          <div className="mt-1 text-[20px] font-semibold tracking-tight tabular text-[#0F172A]">
+          <div className="mt-1 text-[20px] font-semibold tracking-tight tabular text-[#0F172A] dark:text-[#F1F5F9]">
             {formatMoney(summary.avgMonthlyExpenseDkk, currency, { eurRate })}
           </div>
-          <div className="mt-1 text-[11px] text-[#64748B] tabular">
+          <div className="mt-1 text-[11px] text-[#64748B] dark:text-[#94A3B8] tabular">
             {da ? 'Spidsmåned:' : 'Peak month:'}{' '}
-            <strong className="font-medium text-[#0F172A]">
+            <strong className="font-medium text-[#0F172A] dark:text-[#F1F5F9]">
               {monthFulls[summary.peakExpenseMonthIndex] ?? monthFulls[0]}
             </strong>{' '}
             ({formatMoney(summary.peakMonthlyExpenseDkk, currency, {
@@ -946,9 +946,9 @@ export const TransferAdvisorWidget: React.FC<TransferAdvisorWidgetProps> = ({
               decimals: 0,
             })})
           </div>
-          <div className="mt-0.5 text-[10.5px] text-[#64748B] tabular">
+          <div className="mt-0.5 text-[10.5px] text-[#64748B] dark:text-[#94A3B8] tabular">
             {suggestedTransferLabel}:{' '}
-            <strong className="font-medium text-[#4338CA]">
+            <strong className="font-medium text-[#4338CA] dark:text-[#93A8E8]">
               {formatMoney(summary.fixedBudgetTransferDkk, currency, {
                 eurRate,
                 decimals: 0,
@@ -994,11 +994,11 @@ export const TransferAdvisorWidget: React.FC<TransferAdvisorWidgetProps> = ({
         const optionANeedsTopUp = additionalOpeningNeededDkk > 0;
 
         return (
-          <div className="border-t border-[#E2E8F0] bg-[#FFFFFF]">
+          <div className="border-t border-[#E2E8F0] dark:border-[#1E293B] bg-[#FFFFFF] dark:bg-[#111827]">
             {/* Section Header */}
-            <div className="px-5 py-3.5 bg-[#F8FAFC] border-b border-[#E2E8F0] flex flex-wrap items-start justify-between gap-3">
+            <div className="px-5 py-3.5 bg-[#F8FAFC] dark:bg-[#0F172A] border-b border-[#E2E8F0] dark:border-[#1E293B] flex flex-wrap items-start justify-between gap-3">
               <div className="max-w-[680px]">
-                <h3 className="text-[13.5px] font-semibold text-[#0F172A] tracking-[-0.01em]">
+                <h3 className="text-[13.5px] font-semibold text-[#0F172A] dark:text-[#F1F5F9] tracking-[-0.01em]">
                   {isNegativeStartBalance
                     ? da
                       ? `Sådan kommer kontoen ud af underskuddet (${formattedCurrentOpening})`
@@ -1013,21 +1013,21 @@ export const TransferAdvisorWidget: React.FC<TransferAdvisorWidgetProps> = ({
                       : 'Two simple ways to keep your account positive all year'
                     : t(language, 'startBalanceSimTitle')}
                 </h3>
-                <p className="mt-1 text-[12px] text-[#475569] leading-relaxed">
+                <p className="mt-1 text-[12px] text-[#475569] dark:text-[#94A3B8] leading-relaxed">
                   {isNegativeStartBalance ? (
                     da ? (
                       <>
                         Din budgetkonto starter i underskud på{' '}
-                        <span className="font-semibold text-[#B42840] tabular">
+                        <span className="font-semibold text-[#B42840] dark:text-[#FB7185] tabular">
                           {formattedCurrentOpening}
                         </span>
                         {summary.intraMonthMinBalanceDkk < currentOpeningDkk - 1 ? (
                           <>
                             , og sammen med årets regninger når saldoen ned på{' '}
-                            <span className="font-semibold text-[#B42840] tabular">
+                            <span className="font-semibold text-[#B42840] dark:text-[#FB7185] tabular">
                               {formattedActualLowest}
                             </span>{' '}
-                            i <strong className="font-medium text-[#0F172A]">{intraLowestMonthName}</strong>
+                            i <strong className="font-medium text-[#0F172A] dark:text-[#F1F5F9]">{intraLowestMonthName}</strong>
                           </>
                         ) : null}
                         . Forslagene herunder tager direkte højde for dit nuværende minus:
@@ -1035,16 +1035,16 @@ export const TransferAdvisorWidget: React.FC<TransferAdvisorWidgetProps> = ({
                     ) : (
                       <>
                         Your budget account starts in deficit at{' '}
-                        <span className="font-semibold text-[#B42840] tabular">
+                        <span className="font-semibold text-[#B42840] dark:text-[#FB7185] tabular">
                           {formattedCurrentOpening}
                         </span>
                         {summary.intraMonthMinBalanceDkk < currentOpeningDkk - 1 ? (
                           <>
                             , and with upcoming bills the balance dips to{' '}
-                            <span className="font-semibold text-[#B42840] tabular">
+                            <span className="font-semibold text-[#B42840] dark:text-[#FB7185] tabular">
                               {formattedActualLowest}
                             </span>{' '}
-                            in <strong className="font-medium text-[#0F172A]">{intraLowestMonthName}</strong>
+                            in <strong className="font-medium text-[#0F172A] dark:text-[#F1F5F9]">{intraLowestMonthName}</strong>
                           </>
                         ) : null}
                         . Both options below account for your existing deficit:
@@ -1054,15 +1054,15 @@ export const TransferAdvisorWidget: React.FC<TransferAdvisorWidgetProps> = ({
                     da ? (
                       <>
                         Når kontoen starter på{' '}
-                        <span className="font-medium text-[#0F172A] tabular">
+                        <span className="font-medium text-[#0F172A] dark:text-[#F1F5F9] tabular">
                           {formatMoney(0, currency, { eurRate })}
                         </span>
                         , kan større regninger eller kvartalsbetalinger (f.eks. i{' '}
-                        <strong className="font-medium text-[#0F172A]">
+                        <strong className="font-medium text-[#0F172A] dark:text-[#F1F5F9]">
                           {zeroDipMonthName}
                         </strong>
                         , hvor saldoen dykker til{' '}
-                        <span className="font-medium text-[#B42840] tabular">
+                        <span className="font-medium text-[#B42840] dark:text-[#FB7185] tabular">
                           {formattedZeroWorst}
                         </span>
                         ) give et midlertidigt minus. Det er helt normalt — vælg én af de to løsninger herunder:
@@ -1070,15 +1070,15 @@ export const TransferAdvisorWidget: React.FC<TransferAdvisorWidgetProps> = ({
                     ) : (
                       <>
                         When your account starts at{' '}
-                        <span className="font-medium text-[#0F172A] tabular">
+                        <span className="font-medium text-[#0F172A] dark:text-[#F1F5F9] tabular">
                           {formatMoney(0, currency, { eurRate })}
                         </span>
                         , larger bills or quarterly payments (like in{' '}
-                        <strong className="font-medium text-[#0F172A]">
+                        <strong className="font-medium text-[#0F172A] dark:text-[#F1F5F9]">
                           {zeroDipMonthName}
                         </strong>
                         , dipping to{' '}
-                        <span className="font-medium text-[#B42840] tabular">
+                        <span className="font-medium text-[#B42840] dark:text-[#FB7185] tabular">
                           {formattedZeroWorst}
                         </span>
                         ) can create a temporary dip. That is completely normal — pick one of these two simple options:
@@ -1088,21 +1088,21 @@ export const TransferAdvisorWidget: React.FC<TransferAdvisorWidgetProps> = ({
                     da ? (
                       <>
                         Din konto starter med en buffer på{' '}
-                        <span className="font-semibold text-[#157A5B] tabular">
+                        <span className="font-semibold text-[#157A5B] dark:text-[#34D399] tabular">
                           {formattedCurrentOpening}
                         </span>
                         , men årets regninger giver et dyk i{' '}
-                        <strong className="font-medium text-[#0F172A]">{intraLowestMonthName}</strong>.
+                        <strong className="font-medium text-[#0F172A] dark:text-[#F1F5F9]">{intraLowestMonthName}</strong>.
                         Her ser du, hvad der mangler oven i din nuværende saldo:
                       </>
                     ) : (
                       <>
                         Your account starts with a{' '}
-                        <span className="font-semibold text-[#157A5B] tabular">
+                        <span className="font-semibold text-[#157A5B] dark:text-[#34D399] tabular">
                           {formattedCurrentOpening}
                         </span>{' '}
                         cushion, but upcoming bills dip in{' '}
-                        <strong className="font-medium text-[#0F172A]">{intraLowestMonthName}</strong>.
+                        <strong className="font-medium text-[#0F172A] dark:text-[#F1F5F9]">{intraLowestMonthName}</strong>.
                         Here is what is needed on top of your current balance:
                       </>
                     )
@@ -1116,7 +1116,7 @@ export const TransferAdvisorWidget: React.FC<TransferAdvisorWidgetProps> = ({
 
               {hasTargetReserve && (
                 <div
-                  className="no-print inline-flex items-center p-0.5 bg-[#EDF1F5] border border-[#DFE5EC] rounded-md text-[11px] shrink-0"
+                  className="no-print inline-flex items-center p-0.5 bg-[#EDF1F5] dark:bg-[#0F172A] border border-[#DFE5EC] dark:border-[#1E293B] rounded-md text-[11px] shrink-0"
                   role="group"
                   aria-label={da ? 'Vælg bundgrænse for beregning' : 'Select calculation floor'}
                 >
@@ -1125,8 +1125,8 @@ export const TransferAdvisorWidget: React.FC<TransferAdvisorWidgetProps> = ({
                     onClick={() => setIncludeReserveInSim(false)}
                     className={`px-2.5 py-1 rounded font-medium transition-colors whitespace-nowrap ${
                       !includeReserveInSim
-                        ? 'bg-[#FFFFFF] text-[#0F172A] border border-[#CBD5E1]'
-                        : 'text-[#64748B] hover:text-[#0F172A] border border-transparent'
+                        ? 'bg-[#FFFFFF] dark:bg-[#111827] text-[#0F172A] dark:text-[#F1F5F9] border border-[#CBD5E1] dark:border-[#334155]'
+                        : 'text-[#64748B] dark:text-[#94A3B8] hover:text-[#0F172A] dark:hover:text-[#F1F5F9] border border-transparent'
                     }`}
                   >
                     {t(language, 'floorZeroLabel')}
@@ -1136,8 +1136,8 @@ export const TransferAdvisorWidget: React.FC<TransferAdvisorWidgetProps> = ({
                     onClick={() => setIncludeReserveInSim(true)}
                     className={`px-2.5 py-1 rounded font-medium transition-colors whitespace-nowrap tabular ${
                       includeReserveInSim
-                        ? 'bg-[#FFFFFF] text-[#0F172A] border border-[#CBD5E1]'
-                        : 'text-[#64748B] hover:text-[#0F172A] border border-transparent'
+                        ? 'bg-[#FFFFFF] dark:bg-[#111827] text-[#0F172A] dark:text-[#F1F5F9] border border-[#CBD5E1] dark:border-[#334155]'
+                        : 'text-[#64748B] dark:text-[#94A3B8] hover:text-[#0F172A] dark:hover:text-[#F1F5F9] border border-transparent'
                     }`}
                   >
                     {t(language, 'floorReserveLabel')} (
@@ -1152,27 +1152,27 @@ export const TransferAdvisorWidget: React.FC<TransferAdvisorWidgetProps> = ({
             </div>
 
             {/* Two Clear Side-by-Side Option Cards */}
-            <div className="p-5 bg-[#F8FAFC]/60 grid grid-cols-1 lg:grid-cols-2 gap-4 items-stretch">
+            <div className="p-5 bg-[#F8FAFC]/60 dark:bg-[#0F172A]/60 grid grid-cols-1 lg:grid-cols-2 gap-4 items-stretch">
               {/* Option A: Startsaldo */}
               <div
-                className={`rounded-lg border bg-[#FFFFFF] p-5 flex flex-col justify-between gap-4 transition-colors ${
-                  scenarioAApplied ? 'border-[#157A5B]' : 'border-[#E2E8F0]'
+                className={`rounded-lg border bg-[#FFFFFF] dark:bg-[#111827] p-5 flex flex-col justify-between gap-4 transition-colors ${
+                  scenarioAApplied ? 'border-[#157A5B] dark:border-[#34D399]' : 'border-[#E2E8F0] dark:border-[#1E293B]'
                 }`}
               >
                 <div>
                   <div className="flex items-center justify-between gap-2 text-[11.5px]">
-                    <span className="font-medium text-[#475569]">
+                    <span className="font-medium text-[#475569] dark:text-[#94A3B8]">
                       {da ? 'Mulighed A · Engangsbeløb ved start' : 'Option A · One-time starting amount'}
                     </span>
                     {scenarioAApplied && (
-                      <span className="inline-flex items-center gap-1 font-semibold text-[#157A5B] whitespace-nowrap">
+                      <span className="inline-flex items-center gap-1 font-semibold text-[#157A5B] dark:text-[#34D399] whitespace-nowrap">
                         <Check className="w-3.5 h-3.5" />
                         {da ? 'Dækket' : 'Covered'}
                       </span>
                     )}
                   </div>
 
-                  <h4 className="mt-1.5 text-[15px] font-semibold text-[#0F172A] tracking-[-0.015em] leading-snug">
+                  <h4 className="mt-1.5 text-[15px] font-semibold text-[#0F172A] dark:text-[#F1F5F9] tracking-[-0.015em] leading-snug">
                     {isNegativeStartBalance
                       ? da
                         ? 'Indbetal et engangsbeløb for at dække underskuddet (Startsaldo)'
@@ -1186,20 +1186,20 @@ export const TransferAdvisorWidget: React.FC<TransferAdvisorWidgetProps> = ({
                       : 'Put a starting amount in the account (Starting balance)'}
                   </h4>
 
-                  <p className="mt-1.5 text-[12.5px] text-[#475569] leading-relaxed">
+                  <p className="mt-1.5 text-[12.5px] text-[#475569] dark:text-[#94A3B8] leading-relaxed">
                     {isNegativeStartBalance ? (
                       da ? (
                         <>
                           Fordi kontoen i dag står i{' '}
-                          <strong className="font-medium text-[#B42840] tabular">
+                          <strong className="font-medium text-[#B42840] dark:text-[#FB7185] tabular">
                             {formattedCurrentOpening}
                           </strong>
                           , kræver det en engangsindbetaling på{' '}
-                          <strong className="font-medium text-[#0F172A] tabular">
+                          <strong className="font-medium text-[#0F172A] dark:text-[#F1F5F9] tabular">
                             {formattedAdditionalOpening}
                           </strong>{' '}
                           for at nulstille minusset og nå en samlet Startsaldo (Primo) på{' '}
-                          <strong className="font-medium text-[#0F172A] tabular">
+                          <strong className="font-medium text-[#0F172A] dark:text-[#F1F5F9] tabular">
                             {formattedRecommendedOpening}
                           </strong>
                           .
@@ -1207,15 +1207,15 @@ export const TransferAdvisorWidget: React.FC<TransferAdvisorWidgetProps> = ({
                       ) : (
                         <>
                           Because your account currently sits at{' '}
-                          <strong className="font-medium text-[#B42840] tabular">
+                          <strong className="font-medium text-[#B42840] dark:text-[#FB7185] tabular">
                             {formattedCurrentOpening}
                           </strong>
                           , a one-time deposit of{' '}
-                          <strong className="font-medium text-[#0F172A] tabular">
+                          <strong className="font-medium text-[#0F172A] dark:text-[#F1F5F9] tabular">
                             {formattedAdditionalOpening}
                           </strong>{' '}
                           clears the deficit and brings your Starting balance to{' '}
-                          <strong className="font-medium text-[#0F172A] tabular">
+                          <strong className="font-medium text-[#0F172A] dark:text-[#F1F5F9] tabular">
                             {formattedRecommendedOpening}
                           </strong>
                           .
@@ -1225,15 +1225,15 @@ export const TransferAdvisorWidget: React.FC<TransferAdvisorWidgetProps> = ({
                       da ? (
                         <>
                           Du har allerede{' '}
-                          <strong className="font-medium text-[#157A5B] tabular">
+                          <strong className="font-medium text-[#157A5B] dark:text-[#34D399] tabular">
                             {formattedCurrentOpening}
                           </strong>{' '}
                           på kontoen. Lægger du yderligere{' '}
-                          <strong className="font-medium text-[#0F172A] tabular">
+                          <strong className="font-medium text-[#0F172A] dark:text-[#F1F5F9] tabular">
                             {formattedAdditionalOpening}
                           </strong>{' '}
                           ind (i alt{' '}
-                          <strong className="font-medium text-[#0F172A] tabular">
+                          <strong className="font-medium text-[#0F172A] dark:text-[#F1F5F9] tabular">
                             {formattedRecommendedOpening}
                           </strong>{' '}
                           i startsaldo), undgår kontoen minus hele året.
@@ -1241,15 +1241,15 @@ export const TransferAdvisorWidget: React.FC<TransferAdvisorWidgetProps> = ({
                       ) : (
                         <>
                           You already have{' '}
-                          <strong className="font-medium text-[#157A5B] tabular">
+                          <strong className="font-medium text-[#157A5B] dark:text-[#34D399] tabular">
                             {formattedCurrentOpening}
                           </strong>{' '}
                           in the account. Adding{' '}
-                          <strong className="font-medium text-[#0F172A] tabular">
+                          <strong className="font-medium text-[#0F172A] dark:text-[#F1F5F9] tabular">
                             {formattedAdditionalOpening}
                           </strong>{' '}
                           more (total{' '}
-                          <strong className="font-medium text-[#0F172A] tabular">
+                          <strong className="font-medium text-[#0F172A] dark:text-[#F1F5F9] tabular">
                             {formattedRecommendedOpening}
                           </strong>{' '}
                           starting balance) prevents any dip all year.
@@ -1259,11 +1259,11 @@ export const TransferAdvisorWidget: React.FC<TransferAdvisorWidgetProps> = ({
                       da ? (
                         <>
                           Din nuværende startsaldo på{' '}
-                          <strong className="font-medium text-[#157A5B] tabular">
+                          <strong className="font-medium text-[#157A5B] dark:text-[#34D399] tabular">
                             {formattedCurrentOpening}
                           </strong>{' '}
                           dækker allerede hele året (minimumsbehov:{' '}
-                          <span className="tabular font-medium text-[#0F172A]">
+                          <span className="tabular font-medium text-[#0F172A] dark:text-[#F1F5F9]">
                             {formattedRecommendedOpening}
                           </span>
                           ). Du behøver ikke lægge ekstra ind.
@@ -1271,11 +1271,11 @@ export const TransferAdvisorWidget: React.FC<TransferAdvisorWidgetProps> = ({
                       ) : (
                         <>
                           Your current starting balance of{' '}
-                          <strong className="font-medium text-[#157A5B] tabular">
+                          <strong className="font-medium text-[#157A5B] dark:text-[#34D399] tabular">
                             {formattedCurrentOpening}
                           </strong>{' '}
                           already covers the full year (minimum needed:{' '}
-                          <span className="tabular font-medium text-[#0F172A]">
+                          <span className="tabular font-medium text-[#0F172A] dark:text-[#F1F5F9]">
                             {formattedRecommendedOpening}
                           </span>
                           ). No extra deposit is required.
@@ -1285,13 +1285,13 @@ export const TransferAdvisorWidget: React.FC<TransferAdvisorWidgetProps> = ({
                       da ? (
                         <>
                           Når kontoen starter på {formatMoney(0, currency, { eurRate })}, kan store regninger eller kvartalsbetalinger
-                          (f.eks. i <strong className="font-medium text-[#0F172A]">{zeroDipMonthName}</strong>) give et dyk.
+                          (f.eks. i <strong className="font-medium text-[#0F172A] dark:text-[#F1F5F9]">{zeroDipMonthName}</strong>) give et dyk.
                           Et engangsbeløb på kontoen fra start forhindrer minus, før regningerne rammer.
                         </>
                       ) : (
                         <>
                           Starting from {formatMoney(0, currency, { eurRate })} can cause a dip when large bills or quarterly payments hit
-                          (like in <strong className="font-medium text-[#0F172A]">{zeroDipMonthName}</strong>).
+                          (like in <strong className="font-medium text-[#0F172A] dark:text-[#F1F5F9]">{zeroDipMonthName}</strong>).
                           Adding a one-time starting amount prevents the dip before it happens.
                         </>
                       )
@@ -1303,9 +1303,9 @@ export const TransferAdvisorWidget: React.FC<TransferAdvisorWidgetProps> = ({
                   </p>
                 </div>
 
-                <div className="pt-3.5 border-t border-[#EDF1F5] flex flex-col gap-3">
+                <div className="pt-3.5 border-t border-[#EDF1F5] dark:border-[#1E293B] flex flex-col gap-3">
                   <div className="flex flex-wrap items-baseline justify-between gap-2">
-                    <span className="text-[12px] text-[#64748B]">
+                    <span className="text-[12px] text-[#64748B] dark:text-[#94A3B8]">
                       {isNegativeStartBalance || (isPositiveStartBalance && optionANeedsTopUp)
                         ? da
                           ? 'Ekstra indbetaling ved start'
@@ -1314,23 +1314,23 @@ export const TransferAdvisorWidget: React.FC<TransferAdvisorWidgetProps> = ({
                         ? 'Foreslået startbeløb (én gang)'
                         : 'Suggested starting amount (once)'}
                     </span>
-                    <span className="text-[19px] font-semibold tracking-tight tabular text-[#0F172A]">
+                    <span className="text-[19px] font-semibold tracking-tight tabular text-[#0F172A] dark:text-[#F1F5F9]">
                       {isNegativeStartBalance || (isPositiveStartBalance && optionANeedsTopUp)
                         ? `+${formattedAdditionalOpening}`
                         : formattedRecommendedOpening}
                     </span>
                   </div>
 
-                  <div className="flex flex-wrap items-center justify-between gap-2 text-[11.5px] text-[#64748B] tabular">
+                  <div className="flex flex-wrap items-center justify-between gap-2 text-[11.5px] text-[#64748B] dark:text-[#94A3B8] tabular">
                     <span>
                       {da ? 'Ny Startsaldo (Primo):' : 'New Starting balance:'}{' '}
-                      <strong className="font-medium text-[#334155]">
+                      <strong className="font-medium text-[#334155] dark:text-[#CBD5E1]">
                         {formatMoney(scenarioATargetOpeningDkk, currency, { eurRate })}
                       </strong>
                     </span>
                     <span>
                       {da ? 'Tilbage i dec:' : 'Left in Dec:'}{' '}
-                      <strong className="font-medium text-[#334155]">
+                      <strong className="font-medium text-[#334155] dark:text-[#CBD5E1]">
                         {formatMoney(scenarioAYearEndDkk, currency, { eurRate })}
                       </strong>
                     </span>
@@ -1342,8 +1342,8 @@ export const TransferAdvisorWidget: React.FC<TransferAdvisorWidgetProps> = ({
                     onClick={handleApplyOpeningScenario}
                     className={`no-print w-full h-9 px-3.5 inline-flex items-center justify-center gap-1.5 rounded-md text-[12.5px] font-medium transition-colors whitespace-nowrap ${
                       scenarioAApplied
-                        ? 'bg-[#ECFDF5] text-[#157A5B] border border-[#A7F3D0] cursor-default'
-                        : 'bg-[#172A3A] text-[#FFFFFF] hover:bg-[#223B50]'
+                        ? 'bg-[#ECFDF5] dark:bg-[#052E23]/60 text-[#157A5B] dark:text-[#34D399] border border-[#A7F3D0] dark:border-[#14533E] cursor-default'
+                        : 'bg-[#172A3A] dark:bg-[#F1F5F9] dark:text-[#0B1120] text-[#FFFFFF] hover:bg-[#223B50] dark:hover:bg-[#E2E8F0]'
                     }`}
                   >
                     {scenarioAApplied && <Check className="w-3.5 h-3.5 shrink-0" />}
@@ -1370,15 +1370,15 @@ export const TransferAdvisorWidget: React.FC<TransferAdvisorWidgetProps> = ({
 
               {/* Option B: Fast månedlig overførsel */}
               <div
-                className={`rounded-lg border bg-[#FFFFFF] p-5 flex flex-col justify-between gap-4 transition-colors ${
+                className={`rounded-lg border bg-[#FFFFFF] dark:bg-[#111827] p-5 flex flex-col justify-between gap-4 transition-colors ${
                   scenarioBApplied && !scenarioAApplied
-                    ? 'border-[#157A5B]'
-                    : 'border-[#E2E8F0]'
+                    ? 'border-[#157A5B] dark:border-[#34D399]'
+                    : 'border-[#E2E8F0] dark:border-[#1E293B]'
                 }`}
               >
                 <div>
                   <div className="flex items-center justify-between gap-2 text-[11.5px]">
-                    <span className="font-medium text-[#475569]">
+                    <span className="font-medium text-[#475569] dark:text-[#94A3B8]">
                       {isNegativeStartBalance
                         ? da
                           ? 'Mulighed B · Behold nuværende saldo & indhent månedligt'
@@ -1388,25 +1388,25 @@ export const TransferAdvisorWidget: React.FC<TransferAdvisorWidgetProps> = ({
                         : 'Option B · No upfront cash needed today'}
                     </span>
                     {scenarioBApplied && !scenarioAApplied && (
-                      <span className="inline-flex items-center gap-1 font-semibold text-[#157A5B] whitespace-nowrap">
+                      <span className="inline-flex items-center gap-1 font-semibold text-[#157A5B] dark:text-[#34D399] whitespace-nowrap">
                         <Check className="w-3.5 h-3.5" />
                         {da ? 'Valgt' : 'Active'}
                       </span>
                     )}
                   </div>
 
-                  <h4 className="mt-1.5 text-[15px] font-semibold text-[#0F172A] tracking-[-0.015em] leading-snug">
+                  <h4 className="mt-1.5 text-[15px] font-semibold text-[#0F172A] dark:text-[#F1F5F9] tracking-[-0.015em] leading-snug">
                     {da
                       ? 'Overfør et fast beløb hver måned (Månedlig overførsel)'
                       : 'Transfer a fixed amount every month (Monthly transfer)'}
                   </h4>
 
-                  <p className="mt-1.5 text-[12.5px] text-[#475569] leading-relaxed">
+                  <p className="mt-1.5 text-[12.5px] text-[#475569] dark:text-[#94A3B8] leading-relaxed">
                     {isNegativeStartBalance && scenarioBDisplayTransferDkk > 0 ? (
                       da ? (
                         <>
                           Har du ikke et engangsbeløb i dag, dækker en fast månedlig overførsel på{' '}
-                          <strong className="font-medium text-[#0F172A] tabular">
+                          <strong className="font-medium text-[#0F172A] dark:text-[#F1F5F9] tabular">
                             {formattedScenarioBTransfer}/md.
                           </strong>{' '}
                           både dit nuværende underskud ({formattedCurrentOpening}) og årets regninger fra første måned.
@@ -1414,7 +1414,7 @@ export const TransferAdvisorWidget: React.FC<TransferAdvisorWidgetProps> = ({
                       ) : (
                         <>
                           If you cannot deposit a lump sum today, transferring{' '}
-                          <strong className="font-medium text-[#0F172A] tabular">
+                          <strong className="font-medium text-[#0F172A] dark:text-[#F1F5F9] tabular">
                             {formattedScenarioBTransfer}/mo
                           </strong>{' '}
                           covers both your current deficit ({formattedCurrentOpening}) and upcoming bills starting month one.
@@ -1434,29 +1434,29 @@ export const TransferAdvisorWidget: React.FC<TransferAdvisorWidgetProps> = ({
                   </p>
                 </div>
 
-                <div className="pt-3.5 border-t border-[#EDF1F5] flex flex-col gap-3">
+                <div className="pt-3.5 border-t border-[#EDF1F5] dark:border-[#1E293B] flex flex-col gap-3">
                   <div className="flex flex-wrap items-baseline justify-between gap-2">
-                    <span className="text-[12px] text-[#64748B]">
+                    <span className="text-[12px] text-[#64748B] dark:text-[#94A3B8]">
                       {da ? 'Foreslået beløb hver måned' : 'Suggested amount each month'}
                     </span>
-                    <span className="text-[19px] font-semibold tracking-tight tabular text-[#0F172A]">
+                    <span className="text-[19px] font-semibold tracking-tight tabular text-[#0F172A] dark:text-[#F1F5F9]">
                       {formattedScenarioBTransfer}
-                      <span className="text-[12.5px] font-normal text-[#64748B]">
+                      <span className="text-[12.5px] font-normal text-[#64748B] dark:text-[#94A3B8]">
                         /{da ? 'md.' : 'mo'}
                       </span>
                     </span>
                   </div>
 
-                  <div className="flex flex-wrap items-center justify-between gap-2 text-[11.5px] text-[#64748B] tabular">
+                  <div className="flex flex-wrap items-center justify-between gap-2 text-[11.5px] text-[#64748B] dark:text-[#94A3B8] tabular">
                     <span>
                       {da ? 'Startsaldo:' : 'Starting balance:'}{' '}
                       <strong
                         className={`font-medium ${
                           scenarioBBaseOpeningDkk < -0.5
-                            ? 'text-[#B42840]'
+                            ? 'text-[#B42840] dark:text-[#FB7185]'
                             : scenarioBBaseOpeningDkk > 0.5
-                            ? 'text-[#157A5B]'
-                            : 'text-[#334155]'
+                            ? 'text-[#157A5B] dark:text-[#34D399]'
+                            : 'text-[#334155] dark:text-[#CBD5E1]'
                         }`}
                       >
                         {formatMoney(scenarioBBaseOpeningDkk, currency, { eurRate })}
@@ -1464,7 +1464,7 @@ export const TransferAdvisorWidget: React.FC<TransferAdvisorWidgetProps> = ({
                     </span>
                     <span>
                       {da ? 'Tilbage i dec:' : 'Left in Dec:'}{' '}
-                      <strong className="font-medium text-[#334155]">
+                      <strong className="font-medium text-[#334155] dark:text-[#CBD5E1]">
                         {formatMoney(scenarioBYearEndDkk, currency, { eurRate })}
                       </strong>
                     </span>
@@ -1476,8 +1476,8 @@ export const TransferAdvisorWidget: React.FC<TransferAdvisorWidgetProps> = ({
                     onClick={handleApplyMonthlyScenario}
                     className={`no-print w-full h-9 px-3.5 inline-flex items-center justify-center gap-1.5 rounded-md text-[12.5px] font-medium transition-colors whitespace-nowrap ${
                       scenarioBApplied
-                        ? 'bg-[#ECFDF5] text-[#157A5B] border border-[#A7F3D0] cursor-default'
-                        : 'border border-[#172A3A] bg-[#FFFFFF] text-[#172A3A] hover:bg-[#F1F5F9]'
+                        ? 'bg-[#ECFDF5] dark:bg-[#052E23]/60 text-[#157A5B] dark:text-[#34D399] border border-[#A7F3D0] dark:border-[#14533E] cursor-default'
+                        : 'border border-[#172A3A] dark:border-[#94A3B8] bg-[#FFFFFF] dark:bg-[#111827] text-[#172A3A] dark:text-[#F1F5F9] hover:bg-[#F1F5F9] dark:hover:bg-[#1E293B]'
                     }`}
                   >
                     {scenarioBApplied && <Check className="w-3.5 h-3.5 shrink-0" />}
@@ -1499,10 +1499,10 @@ export const TransferAdvisorWidget: React.FC<TransferAdvisorWidgetProps> = ({
       })()}
 
       {/* 12-Month Cumulative Balance & Intra-Month Trough Strip */}
-      <div className="border-t border-[#E2E8F0] bg-[#F8FAFC] px-5 py-3 overflow-x-auto">
-        <div className="flex flex-wrap items-center justify-between gap-2 mb-2 text-[10.5px] text-[#64748B]">
+      <div className="border-t border-[#E2E8F0] dark:border-[#1E293B] bg-[#F8FAFC] dark:bg-[#0F172A] px-5 py-3 overflow-x-auto">
+        <div className="flex flex-wrap items-center justify-between gap-2 mb-2 text-[10.5px] text-[#64748B] dark:text-[#94A3B8]">
           <span>
-            <strong className="font-medium text-[#475569]">
+            <strong className="font-medium text-[#475569] dark:text-[#94A3B8]">
               {useBudgetAccountMetrics
                 ? da
                   ? 'Budgetkonto (Ultimo)'
@@ -1570,10 +1570,10 @@ export const TransferAdvisorWidget: React.FC<TransferAdvisorWidgetProps> = ({
                 : 'bg-[#059669]';
             const valueColor =
               monthEndVal < 0
-                ? 'text-[#BE123C]'
+                ? 'text-[#BE123C] dark:text-[#FB7185]'
                 : monthEndVal < workspace.annualPlan.targetReserveDkk
-                ? 'text-[#B45309]'
-                : 'text-[#0F172A]';
+                ? 'text-[#B45309] dark:text-[#FBBF24]'
+                : 'text-[#0F172A] dark:text-[#F1F5F9]';
 
             const tooltipText = [
               monthFulls[mRow.monthIndex],
@@ -1613,13 +1613,13 @@ export const TransferAdvisorWidget: React.FC<TransferAdvisorWidgetProps> = ({
               <div
                 key={mRow.monthIndex}
                 title={tooltipText}
-                className={`bg-[#FFFFFF] border rounded overflow-hidden ${
-                  isLowest ? 'border-[#94A3B8]' : 'border-[#E2E8F0]'
+                className={`bg-[#FFFFFF] dark:bg-[#111827] border rounded overflow-hidden ${
+                  isLowest ? 'border-[#94A3B8] dark:border-[#475569]' : 'border-[#E2E8F0] dark:border-[#1E293B]'
                 }`}
               >
                 <div className={`h-[3px] w-full ${barColor}`} />
                 <div className="px-1 py-1.5 text-center">
-                  <div className="text-[10px] font-medium text-[#64748B] tracking-[0.02em]">
+                  <div className="text-[10px] font-medium text-[#64748B] dark:text-[#94A3B8] tracking-[0.02em]">
                     {monthShorts[mRow.monthIndex]}
                   </div>
                   <div className={`text-[11px] font-semibold tabular mt-0.5 ${valueColor}`}>
@@ -1629,10 +1629,10 @@ export const TransferAdvisorWidget: React.FC<TransferAdvisorWidgetProps> = ({
                     <div
                       className={`text-[9.5px] tabular mt-0.5 ${
                         monthMinVal < 0
-                          ? 'text-[#BE123C] font-medium'
+                          ? 'text-[#BE123C] dark:text-[#FB7185] font-medium'
                           : !useBudgetAccountMetrics && mRow.intraMonthWarning !== 'none'
-                          ? 'text-[#B45309]'
-                          : 'text-[#64748B]'
+                          ? 'text-[#B45309] dark:text-[#FBBF24]'
+                          : 'text-[#64748B] dark:text-[#94A3B8]'
                       }`}
                     >
                       {da ? 'Min' : 'Low'} {formatStripNum(monthMinVal, currency, eurRate)}

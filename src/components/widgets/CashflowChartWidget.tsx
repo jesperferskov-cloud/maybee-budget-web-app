@@ -108,28 +108,28 @@ export const CashflowChartWidget: React.FC<CashflowChartWidgetProps> = ({
 
   return (
     <div className="flex flex-col gap-4">
-      <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-[#F1F5F9]">
+      <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-[#F1F5F9] dark:border-[#1E293B]">
         <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[12px] tabular">
-          <span className="font-semibold text-[#0F172A]">
+          <span className="font-semibold text-[#0F172A] dark:text-[#F1F5F9]">
             {activePoint.fullMonth} {resolveWorkspaceYear(workspace)}
           </span>
-          <span className="text-[#475569]">
+          <span className="text-[#475569] dark:text-[#94A3B8]">
             {da ? 'Indgang' : 'Inflow'}{' '}
-            <strong className="font-semibold text-[#059669]">
+            <strong className="font-semibold text-[#059669] dark:text-[#34D399]">
               {formatMoney(activePoint.inflowDkk, currency, { eurRate, decimals: 0 })}
             </strong>
           </span>
-          <span className="text-[#475569]">
+          <span className="text-[#475569] dark:text-[#94A3B8]">
             {da ? 'Udgift' : 'Expense'}{' '}
-            <strong className="font-semibold text-[#0F172A]">
+            <strong className="font-semibold text-[#0F172A] dark:text-[#F1F5F9]">
               {formatMoney(activePoint.expenseDkk, currency, { eurRate, decimals: 0 })}
             </strong>
           </span>
-          <span className="text-[#475569]">
+          <span className="text-[#475569] dark:text-[#94A3B8]">
             {da ? 'Saldo md.' : 'Monthly net'}{' '}
             <strong
               className={`font-semibold ${
-                activePoint.netDkk >= 0 ? 'text-[#4338CA]' : 'text-[#BE123C]'
+                activePoint.netDkk >= 0 ? 'text-[#4338CA] dark:text-[#93A8E8]' : 'text-[#BE123C] dark:text-[#FB7185]'
               }`}
             >
               {formatMoney(activePoint.netDkk, currency, {
@@ -139,11 +139,11 @@ export const CashflowChartWidget: React.FC<CashflowChartWidgetProps> = ({
               })}
             </strong>
           </span>
-          <span className="text-[#475569]">
+          <span className="text-[#475569] dark:text-[#94A3B8]">
             {da ? 'Saldo i alt (Ultimo)' : 'Cumulative (Ultimo)'}{' '}
             <strong
               className={`font-semibold ${
-                activePoint.rawCumulativeDkk < 0 ? 'text-[#BE123C]' : 'text-[#0F172A]'
+                activePoint.rawCumulativeDkk < 0 ? 'text-[#BE123C] dark:text-[#FB7185]' : 'text-[#0F172A] dark:text-[#F1F5F9]'
               }`}
             >
               {formatMoney(activePoint.rawCumulativeDkk, currency, {
@@ -153,14 +153,14 @@ export const CashflowChartWidget: React.FC<CashflowChartWidgetProps> = ({
             </strong>
           </span>
           {showIntraInHeader && (
-            <span className="text-[#475569]">
+            <span className="text-[#475569] dark:text-[#94A3B8]">
               {da ? 'Laveste i md.' : 'Intra-month low'} (
               {getPaymentTimingShortLabel(activePoint.intraMonthMinStage, language)}){' '}
               <strong
                 className={`font-semibold ${
                   activePoint.intraMonthMinDkk < 0
-                    ? 'text-[#BE123C]'
-                    : 'text-[#B45309]'
+                    ? 'text-[#BE123C] dark:text-[#FB7185]'
+                    : 'text-[#B45309] dark:text-[#FBBF24]'
                 }`}
               >
                 {formatMoney(activePoint.intraMonthMinDkk, currency, {
@@ -175,7 +175,7 @@ export const CashflowChartWidget: React.FC<CashflowChartWidgetProps> = ({
         <button
           type="button"
           onClick={() => setShowBalanceLine((prev) => !prev)}
-          className="no-print text-[11px] font-medium text-[#475569] hover:text-[#0F172A] transition-colors whitespace-nowrap"
+          className="no-print text-[11px] font-medium text-[#475569] dark:text-[#94A3B8] hover:text-[#0F172A] dark:hover:text-[#F1F5F9] transition-colors whitespace-nowrap"
         >
           {showBalanceLine
             ? da
@@ -208,7 +208,11 @@ export const CashflowChartWidget: React.FC<CashflowChartWidgetProps> = ({
                   x2={630}
                   y1={y}
                   y2={y}
-                  stroke={isZero && minValue < 0 ? '#94A3B8' : '#E2E8F0'}
+                  className={
+                    isZero && minValue < 0
+                      ? 'stroke-[#94A3B8] dark:stroke-[#475569]'
+                      : 'stroke-[#E2E8F0] dark:stroke-[#1E293B]'
+                  }
                   strokeWidth={isZero && minValue < 0 ? 1.25 : 1}
                 />
                 <text
@@ -216,7 +220,9 @@ export const CashflowChartWidget: React.FC<CashflowChartWidgetProps> = ({
                   y={y + 4}
                   textAnchor="end"
                   className={`text-[10px] tabular ${
-                    tick < 0 ? 'fill-[#BE123C]' : 'fill-[#64748B]'
+                    tick < 0
+                      ? 'fill-[#BE123C] dark:fill-[#FB7185]'
+                      : 'fill-[#64748B] dark:fill-[#94A3B8]'
                   }`}
                 >
                   {formatMoney(tick, currency, { eurRate, compact: true, decimals: 0 })}
@@ -252,7 +258,11 @@ export const CashflowChartWidget: React.FC<CashflowChartWidgetProps> = ({
                   width={slotWidth - 4}
                   height={plotHeight + 8}
                   rx={3}
-                  fill={isHovered ? '#F1F5F9' : 'transparent'}
+                  className={
+                    isHovered
+                      ? 'fill-[#F1F5F9] dark:fill-[#1E293B]/60'
+                      : 'fill-transparent'
+                  }
                 />
 
                 <rect
@@ -261,7 +271,7 @@ export const CashflowChartWidget: React.FC<CashflowChartWidgetProps> = ({
                   width={barWidth}
                   height={inflowH}
                   rx={1.5}
-                  fill="#059669"
+                  className="fill-[#059669] dark:fill-[#34D399]"
                   opacity={isHovered ? 1 : 0.85}
                 />
 
@@ -271,7 +281,11 @@ export const CashflowChartWidget: React.FC<CashflowChartWidgetProps> = ({
                   width={barWidth}
                   height={expenseH}
                   rx={1.5}
-                  fill={isDeficit ? '#BE123C' : '#0F172A'}
+                  className={
+                    isDeficit
+                      ? 'fill-[#BE123C] dark:fill-[#FB7185]'
+                      : 'fill-[#0F172A] dark:fill-[#CBD5E1]'
+                  }
                   opacity={isHovered ? 1 : 0.85}
                 />
 
@@ -281,10 +295,10 @@ export const CashflowChartWidget: React.FC<CashflowChartWidgetProps> = ({
                   textAnchor="middle"
                   className={`text-[10.5px] ${
                     isHovered
-                      ? 'fill-[#0F172A] font-semibold'
+                      ? 'fill-[#0F172A] dark:fill-[#F1F5F9] font-semibold'
                       : isDeficit
-                      ? 'fill-[#BE123C] font-medium'
-                      : 'fill-[#64748B] font-normal'
+                      ? 'fill-[#BE123C] dark:fill-[#FB7185] font-medium'
+                      : 'fill-[#64748B] dark:fill-[#94A3B8] font-normal'
                   }`}
                 >
                   {point.month}
@@ -296,7 +310,7 @@ export const CashflowChartWidget: React.FC<CashflowChartWidgetProps> = ({
           {showBalanceLine && (
             <polyline
               fill="none"
-              stroke="#4338CA"
+              className="stroke-[#4338CA] dark:stroke-[#93A8E8]"
               strokeWidth={1.75}
               strokeDasharray="4 3"
               points={series
@@ -311,18 +325,18 @@ export const CashflowChartWidget: React.FC<CashflowChartWidgetProps> = ({
         </svg>
       </div>
 
-      <div className="flex flex-wrap items-center gap-x-5 gap-y-1 text-[11px] text-[#64748B]">
+      <div className="flex flex-wrap items-center gap-x-5 gap-y-1 text-[11px] text-[#64748B] dark:text-[#94A3B8]">
         <span className="inline-flex items-center gap-1.5">
-          <span className="w-2.5 h-2.5 rounded-[2px] bg-[#059669] inline-block" />
+          <span className="w-2.5 h-2.5 rounded-[2px] bg-[#059669] dark:bg-[#34D399] inline-block" />
           {da ? 'Indtægt + Overførsel' : 'Income + Transfer'}
         </span>
         <span className="inline-flex items-center gap-1.5">
-          <span className="w-2.5 h-2.5 rounded-[2px] bg-[#0F172A] inline-block" />
+          <span className="w-2.5 h-2.5 rounded-[2px] bg-[#0F172A] dark:bg-[#CBD5E1] inline-block" />
           {da ? 'Budgetudgift' : 'Budgeted Expense'}
         </span>
         {showBalanceLine && (
           <span className="inline-flex items-center gap-1.5">
-            <span className="w-3.5 border-t border-dashed border-[#4338CA] inline-block" />
+            <span className="w-3.5 border-t border-dashed border-[#4338CA] dark:border-[#93A8E8] inline-block" />
             {da ? 'Saldo i alt (Ultimo)' : 'Cumulative Balance (Ultimo)'}
           </span>
         )}

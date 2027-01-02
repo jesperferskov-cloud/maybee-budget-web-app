@@ -224,7 +224,7 @@ const GridEditableCell: React.FC<GridEditableCellProps> = ({
   eurRate,
   allowNegative = false,
   showZeroAsDash = true,
-  className = 'text-[#0F172A]',
+  className = 'text-[#0F172A] dark:text-[#F1F5F9]',
   title,
   onCommitDkk,
 }) => {
@@ -270,7 +270,7 @@ const GridEditableCell: React.FC<GridEditableCellProps> = ({
         }}
         autoFocus
         aria-label={title}
-        className="w-[74px] h-6 px-1.5 text-right text-[12px] bg-[#FFFFFF] border border-[#4338CA] rounded text-[#0F172A] tabular focus:outline-none"
+        className="w-[74px] h-6 px-1.5 text-right text-[12px] bg-[#FFFFFF] dark:bg-[#111827] border border-[#4338CA] dark:border-[#93A8E8] rounded text-[#0F172A] dark:text-[#F1F5F9] tabular focus:outline-none"
       />
     );
   }
@@ -283,8 +283,8 @@ const GridEditableCell: React.FC<GridEditableCellProps> = ({
       type="button"
       onClick={startEditing}
       title={title ? `${title} · ${fullFormatted}` : fullFormatted}
-      className={`w-full text-right px-1.5 py-1 rounded tabular text-[12px] whitespace-nowrap hover:bg-[#F1F5F9] hover:text-[#4338CA] transition-colors cursor-text ${
-        isZero && showZeroAsDash ? 'text-[#CBD5E1]' : className
+      className={`w-full text-right px-1.5 py-1 rounded tabular text-[12px] whitespace-nowrap hover:bg-[#F1F5F9] dark:hover:bg-[#1E293B] hover:text-[#4338CA] dark:hover:text-[#B5C6F5] transition-colors cursor-text ${
+        isZero && showZeroAsDash ? 'text-[#CBD5E1] dark:text-[#334155]' : className
       }`}
     >
       {formatGridCellNumber(amountDkk, currency, eurRate, { showZeroAsDash })}
@@ -796,45 +796,45 @@ export const AnnualMatrixWidget: React.FC<AnnualMatrixWidgetProps> = ({
 
   const transferFlowStrip =
     summary.totalBudgetExpenseDkk > 0 || summary.totalIncomeDkk > 0 ? (
-      <div className="px-5 py-3 bg-[#F8FAFC] border-b border-[#E2E8F0] flex flex-col xl:flex-row xl:items-center justify-between gap-3">
+      <div className="px-5 py-3 bg-[#F8FAFC] dark:bg-[#0F172A] border-b border-[#E2E8F0] dark:border-[#1E293B] flex flex-col xl:flex-row xl:items-center justify-between gap-3">
         <div className="flex flex-wrap items-center gap-x-4 gap-y-2 min-w-0">
           {/* Lønkonto (Indtægt / md.) */}
           <div className="min-w-0">
-            <div className="text-[10.5px] font-medium text-[#64748B]">
+            <div className="text-[10.5px] font-medium text-[#64748B] dark:text-[#94A3B8]">
               {da ? 'Lønkonto (Indtægt / md.)' : 'Salary acct (Income / mo)'}
             </div>
-            <div className="text-[14px] font-semibold tabular text-[#0F172A] leading-tight mt-0.5">
+            <div className="text-[14px] font-semibold tabular text-[#0F172A] dark:text-[#F1F5F9] leading-tight mt-0.5">
               {summary.totalIncomeDkk > 0
                 ? formatMoney(summary.avgMonthlyIncomeDkk, currency, { eurRate })
                 : '—'}
             </div>
           </div>
 
-          <ArrowRight className="w-3.5 h-3.5 text-[#94A3B8] shrink-0 hidden sm:block" />
+          <ArrowRight className="w-3.5 h-3.5 text-[#94A3B8] dark:text-[#64748B] shrink-0 hidden sm:block" />
 
           {/* Fast månedlig overførsel til budgetkonto */}
           <div className="min-w-0">
-            <div className="text-[10.5px] font-semibold text-[#4338CA]">
+            <div className="text-[10.5px] font-semibold text-[#4338CA] dark:text-[#93A8E8]">
               {da
                 ? 'Fast månedlig overførsel til budgetkonto'
                 : 'Fixed monthly transfer to budget account'}
             </div>
             <div className="flex flex-wrap items-baseline gap-1.5 mt-0.5">
-              <span className="text-[14px] font-semibold tabular text-[#0F172A] leading-tight">
+              <span className="text-[14px] font-semibold tabular text-[#0F172A] dark:text-[#F1F5F9] leading-tight">
                 {formatMoney(summary.fixedBudgetTransferDkk, currency, { eurRate })}
-                <span className="text-[11px] font-normal text-[#64748B]">
+                <span className="text-[11px] font-normal text-[#64748B] dark:text-[#94A3B8]">
                   /{da ? 'md.' : 'mo'}
                 </span>
               </span>
-              <span className="text-[11px] text-[#64748B]">
+              <span className="text-[11px] text-[#64748B] dark:text-[#94A3B8]">
                 ·{' '}
                 {summary.hasActiveBudgetTransfer ? (
                   summary.budgetAccountIsCovered ? (
-                    <span className="text-[#059669] font-medium">
+                    <span className="text-[#059669] dark:text-[#34D399] font-medium">
                       {da ? 'Budgetkonto dækket (≥ 0 kr.)' : 'Budget acct covered (≥ 0)'}
                     </span>
                   ) : (
-                    <span className="text-[#BE123C] font-medium">
+                    <span className="text-[#BE123C] dark:text-[#FB7185] font-medium">
                       {da
                         ? `Minus i ${monthShorts[summary.budgetAccountLowestMonthIndex]}`
                         : `Deficit in ${monthShorts[summary.budgetAccountLowestMonthIndex]}`}
@@ -855,11 +855,11 @@ export const AnnualMatrixWidget: React.FC<AnnualMatrixWidgetProps> = ({
             </div>
           </div>
 
-          <ArrowRight className="w-3.5 h-3.5 text-[#94A3B8] shrink-0 hidden sm:block" />
+          <ArrowRight className="w-3.5 h-3.5 text-[#94A3B8] dark:text-[#64748B] shrink-0 hidden sm:block" />
 
           {/* Tilbage på lønkonto (Disponibel konto) */}
           <div className="min-w-0">
-            <div className="text-[10.5px] font-medium text-[#64748B]">
+            <div className="text-[10.5px] font-medium text-[#64748B] dark:text-[#94A3B8]">
               {da
                 ? 'Tilbage på lønkonto (Disponibel konto)'
                 : 'Remaining on salary account (Disposable)'}
@@ -867,10 +867,10 @@ export const AnnualMatrixWidget: React.FC<AnnualMatrixWidgetProps> = ({
             <div
               className={`text-[14px] font-semibold tabular leading-tight mt-0.5 ${
                 summary.totalIncomeDkk <= 0
-                  ? 'text-[#94A3B8]'
+                  ? 'text-[#94A3B8] dark:text-[#64748B]'
                   : summary.disposableSalaryMonthlyAvgDkk < 0
-                  ? 'text-[#BE123C]'
-                  : 'text-[#059669]'
+                  ? 'text-[#BE123C] dark:text-[#FB7185]'
+                  : 'text-[#059669] dark:text-[#34D399]'
               }`}
             >
               {summary.totalIncomeDkk > 0 ? (
@@ -897,8 +897,8 @@ export const AnnualMatrixWidget: React.FC<AnnualMatrixWidgetProps> = ({
               onClick={() => onApplyFixedTransfer(summary.fixedBudgetTransferDkk)}
               className={`h-8 px-3 inline-flex items-center gap-1.5 rounded-md text-[11.5px] font-medium transition-colors whitespace-nowrap ${
                 canApplyFixedTransfer
-                  ? 'bg-[#0F172A] text-[#FFFFFF] hover:bg-[#1E293B]'
-                  : 'bg-[#ECFDF5] text-[#059669] border border-[#A7F3D0] cursor-default'
+                  ? 'bg-[#0F172A] dark:bg-[#F1F5F9] dark:text-[#0B1120] text-[#FFFFFF] hover:bg-[#1E293B] dark:hover:bg-[#E2E8F0]'
+                  : 'bg-[#ECFDF5] dark:bg-[#052E23]/60 text-[#059669] dark:text-[#34D399] border border-[#A7F3D0] dark:border-[#14533E] cursor-default'
               }`}
             >
               {!canApplyFixedTransfer && <Check className="w-3.5 h-3.5 shrink-0" />}
@@ -923,9 +923,9 @@ export const AnnualMatrixWidget: React.FC<AnnualMatrixWidgetProps> = ({
       <div>
         {transferFlowStrip}
         {/* Calm Simplified Toolbar */}
-        <div className="no-print px-5 py-3 border-b border-[#E2E8F0] flex flex-wrap items-center justify-between gap-3">
-          <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[12px] text-[#526273] min-w-0">
-            <span className="tabular font-medium text-[#111C28]">
+        <div className="no-print px-5 py-3 border-b border-[#E2E8F0] dark:border-[#1E293B] flex flex-wrap items-center justify-between gap-3">
+          <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[12px] text-[#526273] dark:text-[#94A3B8] min-w-0">
+            <span className="tabular font-medium text-[#111C28] dark:text-[#F1F5F9]">
               {incomeItemCount}{' '}
               {da
                 ? incomeItemCount === 1
@@ -935,10 +935,10 @@ export const AnnualMatrixWidget: React.FC<AnnualMatrixWidgetProps> = ({
                 ? 'income'
                 : 'incomes'}
             </span>
-            <span aria-hidden="true" className="text-[#CBD5E1]">
+            <span aria-hidden="true" className="text-[#CBD5E1] dark:text-[#334155]">
               ·
             </span>
-            <span className="tabular font-medium text-[#111C28]">
+            <span className="tabular font-medium text-[#111C28] dark:text-[#F1F5F9]">
               {expenseItemCount}{' '}
               {da
                 ? expenseItemCount === 1
@@ -948,7 +948,7 @@ export const AnnualMatrixWidget: React.FC<AnnualMatrixWidgetProps> = ({
                 ? 'expense'
                 : 'expenses'}
             </span>
-            <span aria-hidden="true" className="text-[#CBD5E1]">
+            <span aria-hidden="true" className="text-[#CBD5E1] dark:text-[#334155]">
               ·
             </span>
             <span className="tabular">
@@ -956,10 +956,10 @@ export const AnnualMatrixWidget: React.FC<AnnualMatrixWidgetProps> = ({
               <strong
                 className={`font-medium ${
                   summary.openingBalanceDkk < 0
-                    ? 'text-[#B42840]'
+                    ? 'text-[#B42840] dark:text-[#FB7185]'
                     : summary.openingBalanceDkk > 0
-                    ? 'text-[#157A5B]'
-                    : 'text-[#111C28]'
+                    ? 'text-[#157A5B] dark:text-[#34D399]'
+                    : 'text-[#111C28] dark:text-[#F1F5F9]'
                 }`}
               >
                 {formatMoney(summary.openingBalanceDkk, currency, { eurRate })}
@@ -967,10 +967,10 @@ export const AnnualMatrixWidget: React.FC<AnnualMatrixWidgetProps> = ({
             </span>
             {syncedSubCount > 0 && (
               <>
-                <span aria-hidden="true" className="text-[#CBD5E1]">
+                <span aria-hidden="true" className="text-[#CBD5E1] dark:text-[#334155]">
                   ·
                 </span>
-                <span className="tabular text-[#64748B]">
+                <span className="tabular text-[#64748B] dark:text-[#94A3B8]">
                   {da
                     ? `inkl. ${syncedSubCount} ${
                         syncedSubCount === 1 ? 'aktivt abonnement' : 'aktive abonnementer'
@@ -983,10 +983,10 @@ export const AnnualMatrixWidget: React.FC<AnnualMatrixWidgetProps> = ({
             )}
             {syncedLedgerCount > 0 && (
               <>
-                <span aria-hidden="true" className="text-[#CBD5E1]">
+                <span aria-hidden="true" className="text-[#CBD5E1] dark:text-[#334155]">
                   ·
                 </span>
-                <span className="tabular text-[#64748B]">
+                <span className="tabular text-[#64748B] dark:text-[#94A3B8]">
                   {da
                     ? `${syncedLedgerCount} ${
                         syncedLedgerCount === 1 ? 'postering' : 'posteringer'
@@ -999,16 +999,16 @@ export const AnnualMatrixWidget: React.FC<AnnualMatrixWidgetProps> = ({
             )}
             {hasEstablishmentSync && (
               <>
-                <span aria-hidden="true" className="text-[#CBD5E1]">
+                <span aria-hidden="true" className="text-[#CBD5E1] dark:text-[#334155]">
                   ·
                 </span>
                 {onOpenStartupBudget ? (
                   <button
                     type="button"
                     onClick={onOpenStartupBudget}
-                    className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md border border-[#CBD5E1] bg-[#F8FAFC] text-[11px] font-medium text-[#334155] hover:bg-[#E2E8F0]/60 hover:text-[#0F172A] transition-colors whitespace-nowrap"
+                    className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md border border-[#CBD5E1] dark:border-[#334155] bg-[#F8FAFC] dark:bg-[#0F172A] text-[11px] font-medium text-[#334155] dark:text-[#CBD5E1] hover:bg-[#E2E8F0]/60 dark:hover:bg-[#334155]/60 hover:text-[#0F172A] dark:hover:text-[#F1F5F9] transition-colors whitespace-nowrap"
                   >
-                    <CheckCircle2 className="w-3 h-3 text-[#157A5B] shrink-0" />
+                    <CheckCircle2 className="w-3 h-3 text-[#157A5B] dark:text-[#34D399] shrink-0" />
                     <span>
                       {da
                         ? 'Synkroniseret med Etableringsbudget'
@@ -1016,7 +1016,7 @@ export const AnnualMatrixWidget: React.FC<AnnualMatrixWidgetProps> = ({
                     </span>
                   </button>
                 ) : (
-                  <span className="inline-flex items-center gap-1 text-[11px] font-medium text-[#157A5B]">
+                  <span className="inline-flex items-center gap-1 text-[11px] font-medium text-[#157A5B] dark:text-[#34D399]">
                     <CheckCircle2 className="w-3 h-3 shrink-0" />
                     <span>
                       {da
@@ -1028,7 +1028,7 @@ export const AnnualMatrixWidget: React.FC<AnnualMatrixWidgetProps> = ({
               </>
             )}
             {showVatTax && (
-              <div className="ml-1 inline-flex items-center p-0.5 bg-[#F1F5F9] border border-[#E2E8F0] rounded-md text-[11px]">
+              <div className="ml-1 inline-flex items-center p-0.5 bg-[#F1F5F9] dark:bg-[#1E293B] border border-[#E2E8F0] dark:border-[#1E293B] rounded-md text-[11px]">
                 {(
                   [
                     { id: 'net', label: t(language, 'basisNet') },
@@ -1043,8 +1043,8 @@ export const AnnualMatrixWidget: React.FC<AnnualMatrixWidgetProps> = ({
                       onClick={() => setBasis(opt.id)}
                       className={`px-2 py-0.5 rounded font-medium transition-colors whitespace-nowrap ${
                         active
-                          ? 'bg-[#FFFFFF] text-[#0F172A] border border-[#CBD5E1]'
-                          : 'text-[#64748B] hover:text-[#0F172A] border border-transparent'
+                          ? 'bg-[#FFFFFF] dark:bg-[#111827] text-[#0F172A] dark:text-[#F1F5F9] border border-[#CBD5E1] dark:border-[#334155]'
+                          : 'text-[#64748B] dark:text-[#94A3B8] hover:text-[#0F172A] dark:hover:text-[#F1F5F9] border border-transparent'
                       }`}
                     >
                       {opt.label}
@@ -1059,7 +1059,7 @@ export const AnnualMatrixWidget: React.FC<AnnualMatrixWidgetProps> = ({
             <button
               type="button"
               onClick={() => onOpenAddModal('income')}
-              className="h-8 px-3 inline-flex items-center gap-1.5 rounded-md border border-emerald-200 bg-emerald-50 text-[12px] font-medium text-emerald-800 hover:bg-emerald-100 hover:border-emerald-300 transition-colors whitespace-nowrap"
+              className="h-8 px-3 inline-flex items-center gap-1.5 rounded-md border border-emerald-200 dark:border-[#14533E] bg-emerald-50 dark:bg-[#052E23]/70 text-[12px] font-medium text-emerald-800 dark:text-[#34D399] hover:bg-emerald-100 dark:hover:bg-[#0B3D2E] hover:border-emerald-300 dark:hover:border-[#1F6E54] transition-colors whitespace-nowrap"
             >
               <Plus className="w-3.5 h-3.5 text-emerald-700" />
               <span>{t(language, 'addIncomeBtn')}</span>
@@ -1067,7 +1067,7 @@ export const AnnualMatrixWidget: React.FC<AnnualMatrixWidgetProps> = ({
             <button
               type="button"
               onClick={() => onOpenAddModal('expense')}
-              className="h-8 px-3 inline-flex items-center gap-1.5 rounded-md border border-rose-200 bg-rose-50 text-[12px] font-medium text-rose-800 hover:bg-rose-100 hover:border-rose-300 transition-colors whitespace-nowrap"
+              className="h-8 px-3 inline-flex items-center gap-1.5 rounded-md border border-rose-200 dark:border-[#6B1D30] bg-rose-50 dark:bg-[#3B111C]/70 text-[12px] font-medium text-rose-800 dark:text-[#FB7185] hover:bg-rose-100 dark:hover:bg-[#4C1423] hover:border-rose-300 dark:hover:border-[#88243D] transition-colors whitespace-nowrap"
             >
               <Plus className="w-3.5 h-3.5 text-rose-700" />
               <span>{t(language, 'addExpenseBtn')}</span>
@@ -1079,8 +1079,8 @@ export const AnnualMatrixWidget: React.FC<AnnualMatrixWidgetProps> = ({
         <div className="overflow-x-auto">
           <table className="print-matrix-table w-full border-collapse text-left">
             <thead>
-              <tr className="bg-[#F8FAFC] border-b border-[#E2E8F0] text-[11px] font-semibold text-[#475569] uppercase tracking-[0.04em]">
-                <th className="sticky left-0 z-20 bg-[#F8FAFC] px-4 py-2.5 min-w-[235px] max-w-[270px] border-r border-[#E2E8F0]">
+              <tr className="bg-[#F8FAFC] dark:bg-[#0F172A] border-b border-[#E2E8F0] dark:border-[#1E293B] text-[11px] font-semibold text-[#475569] dark:text-[#94A3B8] uppercase tracking-[0.04em]">
+                <th className="sticky left-0 z-20 bg-[#F8FAFC] dark:bg-[#0F172A] px-4 py-2.5 min-w-[235px] max-w-[270px] border-r border-[#E2E8F0] dark:border-[#1E293B]">
                   {da ? 'Overblik pr. måned' : 'Monthly overview'}
                 </th>
                 {monthShorts.map((mName) => (
@@ -1091,20 +1091,20 @@ export const AnnualMatrixWidget: React.FC<AnnualMatrixWidgetProps> = ({
                     {mName}
                   </th>
                 ))}
-                <th className="sticky right-0 z-20 bg-[#F1F5F9] px-4 py-2.5 text-right min-w-[126px] border-l border-[#E2E8F0] text-[#0F172A]">
+                <th className="sticky right-0 z-20 bg-[#F1F5F9] dark:bg-[#1E293B] px-4 py-2.5 text-right min-w-[126px] border-l border-[#E2E8F0] dark:border-[#1E293B] text-[#0F172A] dark:text-[#F1F5F9]">
                   {t(language, 'fullYearCol')}
                 </th>
               </tr>
             </thead>
 
-            <tbody className="divide-y divide-[#E2E8F0] text-[12.5px]">
+            <tbody className="divide-y divide-[#E2E8F0] dark:divide-[#1E293B] text-[12.5px]">
               {/* Row 1: Indtægter i alt */}
-              <tr className="bg-[#FFFFFF] hover:bg-[#F8FAFC]/70 transition-colors">
-                <td className="sticky left-0 z-10 bg-[#FFFFFF] px-4 py-3 border-r border-[#E2E8F0]">
-                  <div className="font-semibold text-[#0F172A]">
+              <tr className="bg-[#FFFFFF] dark:bg-[#111827] hover:bg-[#F8FAFC]/70 dark:hover:bg-[#1E293B]/60 transition-colors">
+                <td className="sticky left-0 z-10 bg-[#FFFFFF] dark:bg-[#111827] px-4 py-3 border-r border-[#E2E8F0] dark:border-[#1E293B]">
+                  <div className="font-semibold text-[#0F172A] dark:text-[#F1F5F9]">
                     {t(language, 'rowIncomeSubtotal')}
                   </div>
-                  <div className="text-[11px] text-[#64748B]">
+                  <div className="text-[11px] text-[#64748B] dark:text-[#94A3B8]">
                     {da ? 'Alle indtægter samlet' : 'All income combined'}
                   </div>
                 </td>
@@ -1116,7 +1116,7 @@ export const AnnualMatrixWidget: React.FC<AnnualMatrixWidgetProps> = ({
                       'rowIncomeSubtotal'
                     )}: ${formatMoney(mRow.incomeDkk, currency, { eurRate })}`}
                     className={`px-2 py-3 text-right tabular whitespace-nowrap font-medium ${
-                      Math.abs(mRow.incomeDkk) < 0.01 ? 'text-[#94A3B8]' : 'text-[#157A5B]'
+                      Math.abs(mRow.incomeDkk) < 0.01 ? 'text-[#94A3B8] dark:text-[#64748B]' : 'text-[#157A5B] dark:text-[#34D399]'
                     }`}
                   >
                     {formatGridCellNumber(mRow.incomeDkk, currency, eurRate, {
@@ -1124,18 +1124,18 @@ export const AnnualMatrixWidget: React.FC<AnnualMatrixWidgetProps> = ({
                     })}
                   </td>
                 ))}
-                <td className="sticky right-0 z-10 bg-[#F8FAFC] px-4 py-3 text-right font-semibold tabular text-[#157A5B] whitespace-nowrap border-l border-[#E2E8F0]">
+                <td className="sticky right-0 z-10 bg-[#F8FAFC] dark:bg-[#0F172A] px-4 py-3 text-right font-semibold tabular text-[#157A5B] dark:text-[#34D399] whitespace-nowrap border-l border-[#E2E8F0] dark:border-[#1E293B]">
                   {formatMoney(summary.totalIncomeDkk, currency, { eurRate })}
                 </td>
               </tr>
 
               {/* Row 2: Budgetudgifter i alt */}
-              <tr className="bg-[#FFFFFF] hover:bg-[#F8FAFC]/70 transition-colors">
-                <td className="sticky left-0 z-10 bg-[#FFFFFF] px-4 py-3 border-r border-[#E2E8F0]">
-                  <div className="font-semibold text-[#0F172A]">
+              <tr className="bg-[#FFFFFF] dark:bg-[#111827] hover:bg-[#F8FAFC]/70 dark:hover:bg-[#1E293B]/60 transition-colors">
+                <td className="sticky left-0 z-10 bg-[#FFFFFF] dark:bg-[#111827] px-4 py-3 border-r border-[#E2E8F0] dark:border-[#1E293B]">
+                  <div className="font-semibold text-[#0F172A] dark:text-[#F1F5F9]">
                     {t(language, 'rowBudgetudgifterIAlt')}
                   </div>
-                  <div className="text-[11px] text-[#64748B]">
+                  <div className="text-[11px] text-[#64748B] dark:text-[#94A3B8]">
                     {syncedSubCount > 0 || syncedLedgerCount > 0
                       ? da
                         ? 'Faste udgifter, aktive abonnementer & posteringer'
@@ -1154,8 +1154,8 @@ export const AnnualMatrixWidget: React.FC<AnnualMatrixWidgetProps> = ({
                     )}: ${formatMoney(mRow.budgetExpenseDkk, currency, { eurRate })}`}
                     className={`px-2 py-3 text-right tabular whitespace-nowrap font-medium ${
                       Math.abs(mRow.budgetExpenseDkk) < 0.01
-                        ? 'text-[#94A3B8]'
-                        : 'text-[#B42840]'
+                        ? 'text-[#94A3B8] dark:text-[#64748B]'
+                        : 'text-[#B42840] dark:text-[#FB7185]'
                     }`}
                   >
                     {formatGridCellNumber(mRow.budgetExpenseDkk, currency, eurRate, {
@@ -1163,7 +1163,7 @@ export const AnnualMatrixWidget: React.FC<AnnualMatrixWidgetProps> = ({
                     })}
                   </td>
                 ))}
-                <td className="sticky right-0 z-10 bg-[#F8FAFC] px-4 py-3 text-right font-semibold tabular text-[#B42840] whitespace-nowrap border-l border-[#E2E8F0]">
+                <td className="sticky right-0 z-10 bg-[#F8FAFC] dark:bg-[#0F172A] px-4 py-3 text-right font-semibold tabular text-[#B42840] dark:text-[#FB7185] whitespace-nowrap border-l border-[#E2E8F0] dark:border-[#1E293B]">
                   {formatMoney(summary.totalBudgetExpenseDkk, currency, { eurRate })}
                 </td>
               </tr>
@@ -1171,12 +1171,12 @@ export const AnnualMatrixWidget: React.FC<AnnualMatrixWidgetProps> = ({
               {useBudgetAccountRows ? (
                 <>
                   {/* Row 3 (2-Account Mode): Fast overførsel til budgetkonto */}
-                  <tr className="bg-[#FFFFFF] hover:bg-[#F8FAFC]/70 transition-colors">
-                    <td className="sticky left-0 z-10 bg-[#FFFFFF] px-4 py-3 border-r border-[#E2E8F0]">
-                      <div className="font-semibold text-[#4338CA]">
+                  <tr className="bg-[#FFFFFF] dark:bg-[#111827] hover:bg-[#F8FAFC]/70 dark:hover:bg-[#1E293B]/60 transition-colors">
+                    <td className="sticky left-0 z-10 bg-[#FFFFFF] dark:bg-[#111827] px-4 py-3 border-r border-[#E2E8F0] dark:border-[#1E293B]">
+                      <div className="font-semibold text-[#4338CA] dark:text-[#93A8E8]">
                         {t(language, 'rowOverfoersel')}
                       </div>
-                      <div className="text-[11px] text-[#64748B]">
+                      <div className="text-[11px] text-[#64748B] dark:text-[#94A3B8]">
                         {da
                           ? 'Fra lønkonto (disponibel konto) til budgetkonto'
                           : 'From salary account (disposable) to budget account'}
@@ -1185,16 +1185,16 @@ export const AnnualMatrixWidget: React.FC<AnnualMatrixWidgetProps> = ({
                     {summary.months.map((mRow) => (
                       <td
                         key={mRow.monthIndex}
-                        className="px-2 py-3 text-right tabular whitespace-nowrap font-medium text-[#4338CA]"
+                        className="px-2 py-3 text-right tabular whitespace-nowrap font-medium text-[#4338CA] dark:text-[#93A8E8]"
                       >
                         {formatGridCellNumber(mRow.transferDkk, currency, eurRate, {
                           showZeroAsDash: false,
                         })}
                       </td>
                     ))}
-                    <td className="sticky right-0 z-10 bg-[#F8FAFC] px-4 py-2.5 text-right font-semibold tabular text-[#4338CA] whitespace-nowrap border-l border-[#E2E8F0]">
+                    <td className="sticky right-0 z-10 bg-[#F8FAFC] dark:bg-[#0F172A] px-4 py-2.5 text-right font-semibold tabular text-[#4338CA] dark:text-[#93A8E8] whitespace-nowrap border-l border-[#E2E8F0] dark:border-[#1E293B]">
                       <div>{formatMoney(summary.totalTransferDkk, currency, { eurRate })}</div>
-                      <div className="text-[10px] font-normal text-[#64748B]">
+                      <div className="text-[10px] font-normal text-[#64748B] dark:text-[#94A3B8]">
                         {formatMoney(summary.currentAvgMonthlyTransferDkk, currency, {
                           eurRate,
                         })}
@@ -1204,14 +1204,14 @@ export const AnnualMatrixWidget: React.FC<AnnualMatrixWidgetProps> = ({
                   </tr>
 
                   {/* Row 4 (2-Account Mode): Budgetkonto ved månedens slut */}
-                  <tr className="bg-[#F8FAFC] border-t-2 border-[#CBD5E1] font-semibold">
-                    <td className="sticky left-0 z-10 bg-[#F8FAFC] px-4 py-3.5 text-[#0F172A] border-r border-[#E2E8F0]">
+                  <tr className="bg-[#F8FAFC] dark:bg-[#0F172A] border-t-2 border-[#CBD5E1] dark:border-[#334155] font-semibold">
+                    <td className="sticky left-0 z-10 bg-[#F8FAFC] dark:bg-[#0F172A] px-4 py-3.5 text-[#0F172A] dark:text-[#F1F5F9] border-r border-[#E2E8F0] dark:border-[#1E293B]">
                       <div className="text-[13px] font-semibold">
                         {da
                           ? 'Budgetkonto ved månedens slut'
                           : 'Budget account at month end'}
                       </div>
-                      <div className="text-[11px] font-normal text-[#64748B]">
+                      <div className="text-[11px] font-normal text-[#64748B] dark:text-[#94A3B8]">
                         {da
                           ? 'Startsaldo + Fast overførsel − Budgetudgift'
                           : 'Starting balance + Fixed transfer − Expenses'}
@@ -1224,10 +1224,10 @@ export const AnnualMatrixWidget: React.FC<AnnualMatrixWidgetProps> = ({
                         workspace.annualPlan.targetReserveDkk > 0 &&
                         mRow.budgetAccountEndDkk < workspace.annualPlan.targetReserveDkk;
                       const cellTone = isNegative
-                        ? 'bg-[#FFF1F2] text-[#B42840] font-semibold'
+                        ? 'bg-[#FFF1F2] dark:bg-[#3B111C]/55 text-[#B42840] dark:text-[#FB7185] font-semibold'
                         : isBelowReserve
-                        ? 'bg-[#FFFBEB] text-[#B45309] font-semibold'
-                        : 'text-[#157A5B] font-semibold';
+                        ? 'bg-[#FFFBEB] dark:bg-[#38230A]/55 text-[#B45309] dark:text-[#FBBF24] font-semibold'
+                        : 'text-[#157A5B] dark:text-[#34D399] font-semibold';
                       return (
                         <td
                           key={mRow.monthIndex}
@@ -1241,14 +1241,14 @@ export const AnnualMatrixWidget: React.FC<AnnualMatrixWidgetProps> = ({
                       );
                     })}
                     <td
-                      className={`sticky right-0 z-10 px-4 py-3 text-right tabular text-[13px] whitespace-nowrap border-l border-[#CBD5E1] ${
+                      className={`sticky right-0 z-10 px-4 py-3 text-right tabular text-[13px] whitespace-nowrap border-l border-[#CBD5E1] dark:border-[#334155] ${
                         summary.budgetAccountYearEndDkk < 0
-                          ? 'bg-[#FFF1F2] text-[#B42840]'
+                          ? 'bg-[#FFF1F2] dark:bg-[#3B111C]/55 text-[#B42840] dark:text-[#FB7185]'
                           : workspace.annualPlan.targetReserveDkk > 0 &&
                             summary.budgetAccountYearEndDkk <
                               workspace.annualPlan.targetReserveDkk
-                          ? 'bg-[#FFFBEB] text-[#B45309]'
-                          : 'bg-[#ECFDF5] text-[#157A5B]'
+                          ? 'bg-[#FFFBEB] dark:bg-[#38230A]/55 text-[#B45309] dark:text-[#FBBF24]'
+                          : 'bg-[#ECFDF5] dark:bg-[#052E23]/60 text-[#157A5B] dark:text-[#34D399]'
                       }`}
                     >
                       <div className="text-[9.5px] font-medium opacity-75 leading-tight">
@@ -1262,12 +1262,12 @@ export const AnnualMatrixWidget: React.FC<AnnualMatrixWidgetProps> = ({
 
                   {/* Row 5 (2-Account Mode): Tilbage på lønkonto (Disponibel konto) */}
                   {summary.totalIncomeDkk > 0 && (
-                    <tr className="bg-[#FFFFFF] border-t border-[#E2E8F0] font-semibold">
-                      <td className="sticky left-0 z-10 bg-[#FFFFFF] px-4 py-3 text-[#0F172A] border-r border-[#E2E8F0]">
+                    <tr className="bg-[#FFFFFF] dark:bg-[#111827] border-t border-[#E2E8F0] dark:border-[#1E293B] font-semibold">
+                      <td className="sticky left-0 z-10 bg-[#FFFFFF] dark:bg-[#111827] px-4 py-3 text-[#0F172A] dark:text-[#F1F5F9] border-r border-[#E2E8F0] dark:border-[#1E293B]">
                         <div className="text-[12.5px] font-semibold">
                           {t(language, 'rowDisposableSalary')}
                         </div>
-                        <div className="text-[11px] font-normal text-[#64748B]">
+                        <div className="text-[11px] font-normal text-[#64748B] dark:text-[#94A3B8]">
                           {da
                             ? 'Indtægter i alt − Fast overførsel til budgetkonto'
                             : 'Total income − Fixed transfer to budget account'}
@@ -1279,7 +1279,7 @@ export const AnnualMatrixWidget: React.FC<AnnualMatrixWidgetProps> = ({
                           <td
                             key={mRow.monthIndex}
                             className={`px-2 py-3 text-right tabular text-[12.5px] whitespace-nowrap ${
-                              isNegative ? 'bg-[#FFF1F2] text-[#B42840]' : 'text-[#157A5B]'
+                              isNegative ? 'bg-[#FFF1F2] dark:bg-[#3B111C]/55 text-[#B42840] dark:text-[#FB7185]' : 'text-[#157A5B] dark:text-[#34D399]'
                             }`}
                           >
                             {formatGridCellNumber(mRow.disposableSalaryDkk, currency, eurRate)}
@@ -1287,10 +1287,10 @@ export const AnnualMatrixWidget: React.FC<AnnualMatrixWidgetProps> = ({
                         );
                       })}
                       <td
-                        className={`sticky right-0 z-10 px-4 py-2.5 text-right tabular whitespace-nowrap border-l border-[#E2E8F0] ${
+                        className={`sticky right-0 z-10 px-4 py-2.5 text-right tabular whitespace-nowrap border-l border-[#E2E8F0] dark:border-[#1E293B] ${
                           summary.actualDisposableSalaryAnnualDkk < 0
-                            ? 'bg-[#FFF1F2] text-[#B42840]'
-                            : 'bg-[#F8FAFC] text-[#157A5B]'
+                            ? 'bg-[#FFF1F2] dark:bg-[#3B111C]/55 text-[#B42840] dark:text-[#FB7185]'
+                            : 'bg-[#F8FAFC] dark:bg-[#0F172A] text-[#157A5B] dark:text-[#34D399]'
                         }`}
                       >
                         <div>
@@ -1298,7 +1298,7 @@ export const AnnualMatrixWidget: React.FC<AnnualMatrixWidgetProps> = ({
                             eurRate,
                           })}
                         </div>
-                        <div className="text-[10px] font-normal text-[#64748B]">
+                        <div className="text-[10px] font-normal text-[#64748B] dark:text-[#94A3B8]">
                           {formatMoney(summary.actualDisposableSalaryMonthlyAvgDkk, currency, {
                             eurRate,
                           })}
@@ -1311,12 +1311,12 @@ export const AnnualMatrixWidget: React.FC<AnnualMatrixWidgetProps> = ({
               ) : (
                 <>
                   {/* Row 3: Tilbage i måneden (Indtægt - Udgift) */}
-                  <tr className="bg-[#F8FAFC]/60 hover:bg-[#F8FAFC] transition-colors">
-                    <td className="sticky left-0 z-10 bg-[#F8FAFC] px-4 py-3 border-r border-[#E2E8F0]">
-                      <div className="font-semibold text-[#0F172A]">
+                  <tr className="bg-[#F8FAFC]/60 dark:bg-[#0F172A]/60 hover:bg-[#F8FAFC] dark:hover:bg-[#1E293B]/70 transition-colors">
+                    <td className="sticky left-0 z-10 bg-[#F8FAFC] dark:bg-[#0F172A] px-4 py-3 border-r border-[#E2E8F0] dark:border-[#1E293B]">
+                      <div className="font-semibold text-[#0F172A] dark:text-[#F1F5F9]">
                         {t(language, 'rowTilbageIMaaneden')}
                       </div>
-                      <div className="text-[11px] text-[#64748B]">
+                      <div className="text-[11px] text-[#64748B] dark:text-[#94A3B8]">
                         {da ? 'Indtægt − Udgift' : 'Income − Expenses'}
                       </div>
                     </td>
@@ -1324,10 +1324,10 @@ export const AnnualMatrixWidget: React.FC<AnnualMatrixWidgetProps> = ({
                       const monthNetDkk = round2(mRow.incomeDkk - mRow.budgetExpenseDkk);
                       const tone =
                         monthNetDkk < 0
-                          ? 'text-[#B42840]'
+                          ? 'text-[#B42840] dark:text-[#FB7185]'
                           : monthNetDkk > 0
-                          ? 'text-[#157A5B]'
-                          : 'text-[#64748B]';
+                          ? 'text-[#157A5B] dark:text-[#34D399]'
+                          : 'text-[#64748B] dark:text-[#94A3B8]';
                       return (
                         <td
                           key={mRow.monthIndex}
@@ -1344,12 +1344,12 @@ export const AnnualMatrixWidget: React.FC<AnnualMatrixWidgetProps> = ({
                       );
                     })}
                     <td
-                      className={`sticky right-0 z-10 bg-[#F1F5F9] px-4 py-3 text-right font-semibold tabular whitespace-nowrap border-l border-[#E2E8F0] ${
+                      className={`sticky right-0 z-10 bg-[#F1F5F9] dark:bg-[#1E293B] px-4 py-3 text-right font-semibold tabular whitespace-nowrap border-l border-[#E2E8F0] dark:border-[#1E293B] ${
                         totalNetWithoutTransfersDkk < 0
-                          ? 'text-[#B42840]'
+                          ? 'text-[#B42840] dark:text-[#FB7185]'
                           : totalNetWithoutTransfersDkk > 0
-                          ? 'text-[#157A5B]'
-                          : 'text-[#0F172A]'
+                          ? 'text-[#157A5B] dark:text-[#34D399]'
+                          : 'text-[#0F172A] dark:text-[#F1F5F9]'
                       }`}
                     >
                       {formatMoney(totalNetWithoutTransfersDkk, currency, {
@@ -1360,12 +1360,12 @@ export const AnnualMatrixWidget: React.FC<AnnualMatrixWidgetProps> = ({
                   </tr>
 
                   {/* Row 4: Tilbage ved månedens slut (Cumulative running balance) */}
-                  <tr className="bg-[#F8FAFC] border-t-2 border-[#CBD5E1] font-semibold">
-                    <td className="sticky left-0 z-10 bg-[#F8FAFC] px-4 py-3.5 text-[#0F172A] border-r border-[#E2E8F0]">
+                  <tr className="bg-[#F8FAFC] dark:bg-[#0F172A] border-t-2 border-[#CBD5E1] dark:border-[#334155] font-semibold">
+                    <td className="sticky left-0 z-10 bg-[#F8FAFC] dark:bg-[#0F172A] px-4 py-3.5 text-[#0F172A] dark:text-[#F1F5F9] border-r border-[#E2E8F0] dark:border-[#1E293B]">
                       <div className="text-[13px] font-semibold">
                         {t(language, 'plainMonthEndRemainingLabel')}
                       </div>
-                      <div className="text-[11px] font-normal text-[#64748B]">
+                      <div className="text-[11px] font-normal text-[#64748B] dark:text-[#94A3B8]">
                         {da
                           ? 'Løbende kontosaldo inkl. startsaldo'
                           : 'Running account balance incl. starting balance'}
@@ -1378,10 +1378,10 @@ export const AnnualMatrixWidget: React.FC<AnnualMatrixWidgetProps> = ({
                         workspace.annualPlan.targetReserveDkk > 0 &&
                         mRow.saldoIAltDkk < workspace.annualPlan.targetReserveDkk;
                       const cellTone = isNegative
-                        ? 'bg-[#FFF1F2] text-[#B42840] font-semibold'
+                        ? 'bg-[#FFF1F2] dark:bg-[#3B111C]/55 text-[#B42840] dark:text-[#FB7185] font-semibold'
                         : isBelowReserve
-                        ? 'bg-[#FFFBEB] text-[#B45309] font-semibold'
-                        : 'text-[#157A5B] font-semibold';
+                        ? 'bg-[#FFFBEB] dark:bg-[#38230A]/55 text-[#B45309] dark:text-[#FBBF24] font-semibold'
+                        : 'text-[#157A5B] dark:text-[#34D399] font-semibold';
                       return (
                         <td
                           key={mRow.monthIndex}
@@ -1402,13 +1402,13 @@ export const AnnualMatrixWidget: React.FC<AnnualMatrixWidgetProps> = ({
                       );
                     })}
                     <td
-                      className={`sticky right-0 z-10 px-4 py-3 text-right tabular text-[13px] whitespace-nowrap border-l border-[#CBD5E1] ${
+                      className={`sticky right-0 z-10 px-4 py-3 text-right tabular text-[13px] whitespace-nowrap border-l border-[#CBD5E1] dark:border-[#334155] ${
                         summary.yearEndBalanceDkk < 0
-                          ? 'bg-[#FFF1F2] text-[#B42840]'
+                          ? 'bg-[#FFF1F2] dark:bg-[#3B111C]/55 text-[#B42840] dark:text-[#FB7185]'
                           : workspace.annualPlan.targetReserveDkk > 0 &&
                             summary.yearEndBalanceDkk < workspace.annualPlan.targetReserveDkk
-                          ? 'bg-[#FFFBEB] text-[#B45309]'
-                          : 'bg-[#ECFDF5] text-[#157A5B]'
+                          ? 'bg-[#FFFBEB] dark:bg-[#38230A]/55 text-[#B45309] dark:text-[#FBBF24]'
+                          : 'bg-[#ECFDF5] dark:bg-[#052E23]/60 text-[#157A5B] dark:text-[#34D399]'
                       }`}
                     >
                       <div className="text-[9.5px] font-medium opacity-75 leading-tight">
@@ -1424,12 +1424,12 @@ export const AnnualMatrixWidget: React.FC<AnnualMatrixWidgetProps> = ({
         </div>
 
         {/* Calm Simplified Footer with One-Click Switch to Full 12-Month Details */}
-        <div className="no-print px-5 py-3 bg-[#F8FAFC] border-t border-[#E2E8F0] flex flex-wrap items-center justify-between gap-3">
+        <div className="no-print px-5 py-3 bg-[#F8FAFC] dark:bg-[#0F172A] border-t border-[#E2E8F0] dark:border-[#1E293B] flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2 text-[12px] min-w-0">
             {negativeEndMonths.length > 0 ? (
               <>
-                <AlertTriangle className="w-3.5 h-3.5 text-[#B42840] shrink-0" />
-                <span className="text-[#B42840]">
+                <AlertTriangle className="w-3.5 h-3.5 text-[#B42840] dark:text-[#FB7185] shrink-0" />
+                <span className="text-[#B42840] dark:text-[#FB7185]">
                   {da
                     ? `Under 0,00 kr. i ${negativeEndMonths.slice(0, 4).join(', ')}${
                         negativeEndMonths.length > 4
@@ -1445,15 +1445,15 @@ export const AnnualMatrixWidget: React.FC<AnnualMatrixWidgetProps> = ({
               </>
             ) : hasAnyItems ? (
               <>
-                <CheckCircle2 className="w-3.5 h-3.5 text-[#157A5B] shrink-0" />
-                <span className="text-[#475569]">
+                <CheckCircle2 className="w-3.5 h-3.5 text-[#157A5B] dark:text-[#34D399] shrink-0" />
+                <span className="text-[#475569] dark:text-[#94A3B8]">
                   {da
                     ? 'Alle 12 måneder slutter på eller over 0,00 kr.'
                     : 'All 12 months end at or above 0.00.'}
                 </span>
               </>
             ) : (
-              <span className="text-[#64748B]">
+              <span className="text-[#64748B] dark:text-[#94A3B8]">
                 {da
                   ? 'Tilføj din første indtægt eller udgift for at se dit 12-måneders overblik.'
                   : 'Add your first income or expense to populate the 12-month overview.'}
@@ -1464,7 +1464,7 @@ export const AnnualMatrixWidget: React.FC<AnnualMatrixWidgetProps> = ({
           <button
             type="button"
             onClick={() => onChangeViewMode('full')}
-            className="inline-flex items-center gap-1.5 text-[12px] font-medium text-[#172A3A] hover:text-[#3A4C86] underline-offset-4 hover:underline transition-colors whitespace-nowrap shrink-0"
+            className="inline-flex items-center gap-1.5 text-[12px] font-medium text-[#172A3A] dark:text-[#F1F5F9] hover:text-[#3A4C86] dark:hover:text-[#B5C6F5] underline-offset-4 hover:underline transition-colors whitespace-nowrap shrink-0"
           >
             <span>{t(language, 'matrixShowAllDetails')}</span>
             <ArrowRight className="w-3.5 h-3.5 shrink-0" />
@@ -1478,20 +1478,20 @@ export const AnnualMatrixWidget: React.FC<AnnualMatrixWidgetProps> = ({
     <div>
       {transferFlowStrip}
       {/* Grid Toolbar */}
-      <div className="no-print px-5 py-3 border-b border-[#E2E8F0] flex flex-wrap items-center justify-between gap-3">
+      <div className="no-print px-5 py-3 border-b border-[#E2E8F0] dark:border-[#1E293B] flex flex-wrap items-center justify-between gap-3">
         <div className="flex flex-wrap items-center gap-2.5 flex-1 min-w-[220px]">
           <div className="relative flex-1 max-w-[260px] min-w-[160px]">
-            <Search className="w-3.5 h-3.5 text-[#94A3B8] absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <Search className="w-3.5 h-3.5 text-[#94A3B8] dark:text-[#64748B] absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder={t(language, 'searchAnnualPlaceholder')}
-              className="w-full h-8 pl-8 pr-2.5 text-[12px] bg-[#F8FAFC] border border-[#E2E8F0] rounded-md text-[#0F172A] placeholder:text-[#94A3B8] focus:outline-none focus:bg-[#FFFFFF] focus:border-[#4338CA]"
+              className="w-full h-8 pl-8 pr-2.5 text-[12px] bg-[#F8FAFC] dark:bg-[#0F172A] border border-[#E2E8F0] dark:border-[#1E293B] rounded-md text-[#0F172A] dark:text-[#F1F5F9] placeholder:text-[#94A3B8] dark:placeholder:text-[#64748B] focus:outline-none focus:bg-[#FFFFFF] dark:focus:bg-[#111827] focus:border-[#4338CA] dark:focus:border-[#93A8E8]"
             />
           </div>
 
-          <div className="inline-flex items-center p-0.5 bg-[#F1F5F9] border border-[#E2E8F0] rounded-md text-[11px]">
+          <div className="inline-flex items-center p-0.5 bg-[#F1F5F9] dark:bg-[#1E293B] border border-[#E2E8F0] dark:border-[#1E293B] rounded-md text-[11px]">
             {(
               [
                 { id: 'all', label: t(language, 'txAll') },
@@ -1507,8 +1507,8 @@ export const AnnualMatrixWidget: React.FC<AnnualMatrixWidgetProps> = ({
                   onClick={() => setTypeFilter(opt.id)}
                   className={`px-2.5 py-1 rounded font-medium transition-colors whitespace-nowrap ${
                     active
-                      ? 'bg-[#FFFFFF] text-[#0F172A] border border-[#CBD5E1]'
-                      : 'text-[#64748B] hover:text-[#0F172A] border border-transparent'
+                      ? 'bg-[#FFFFFF] dark:bg-[#111827] text-[#0F172A] dark:text-[#F1F5F9] border border-[#CBD5E1] dark:border-[#334155]'
+                      : 'text-[#64748B] dark:text-[#94A3B8] hover:text-[#0F172A] dark:hover:text-[#F1F5F9] border border-transparent'
                   }`}
                 >
                   {opt.label}
@@ -1520,7 +1520,7 @@ export const AnnualMatrixWidget: React.FC<AnnualMatrixWidgetProps> = ({
           <div
             role="group"
             aria-label={da ? 'Gruppering af udgifter' : 'Expense grouping'}
-            className="inline-flex items-center p-0.5 bg-[#F1F5F9] border border-[#E2E8F0] rounded-md text-[11px]"
+            className="inline-flex items-center p-0.5 bg-[#F1F5F9] dark:bg-[#1E293B] border border-[#E2E8F0] dark:border-[#1E293B] rounded-md text-[11px]"
           >
             {(
               [
@@ -1543,8 +1543,8 @@ export const AnnualMatrixWidget: React.FC<AnnualMatrixWidgetProps> = ({
                   onClick={() => onChangeGroupingMode(opt.id)}
                   className={`px-2.5 py-1 rounded font-medium transition-colors whitespace-nowrap ${
                     active
-                      ? 'bg-[#FFFFFF] text-[#0F172A] border border-[#CBD5E1]'
-                      : 'text-[#64748B] hover:text-[#0F172A] border border-transparent'
+                      ? 'bg-[#FFFFFF] dark:bg-[#111827] text-[#0F172A] dark:text-[#F1F5F9] border border-[#CBD5E1] dark:border-[#334155]'
+                      : 'text-[#64748B] dark:text-[#94A3B8] hover:text-[#0F172A] dark:hover:text-[#F1F5F9] border border-transparent'
                   }`}
                 >
                   {opt.label}
@@ -1559,16 +1559,16 @@ export const AnnualMatrixWidget: React.FC<AnnualMatrixWidgetProps> = ({
               <button
                 type="button"
                 onClick={handleToggleExpandAll}
-                className="h-8 px-2.5 inline-flex items-center gap-1.5 rounded-md border border-[#E2E8F0] bg-[#FFFFFF] text-[11.5px] font-medium text-[#475569] hover:text-[#0F172A] hover:bg-[#F8FAFC] transition-colors whitespace-nowrap"
+                className="h-8 px-2.5 inline-flex items-center gap-1.5 rounded-md border border-[#E2E8F0] dark:border-[#1E293B] bg-[#FFFFFF] dark:bg-[#111827] text-[11.5px] font-medium text-[#475569] dark:text-[#94A3B8] hover:text-[#0F172A] dark:hover:text-[#F1F5F9] hover:bg-[#F8FAFC] dark:hover:bg-[#1E293B]/70 transition-colors whitespace-nowrap"
               >
                 {areAllCategoriesExpanded ? (
                   <>
-                    <ChevronsDownUp className="w-3.5 h-3.5 text-[#64748B] shrink-0" />
+                    <ChevronsDownUp className="w-3.5 h-3.5 text-[#64748B] dark:text-[#94A3B8] shrink-0" />
                     <span>{da ? 'Fold sammen' : 'Collapse all'}</span>
                   </>
                 ) : (
                   <>
-                    <ChevronsUpDown className="w-3.5 h-3.5 text-[#64748B] shrink-0" />
+                    <ChevronsUpDown className="w-3.5 h-3.5 text-[#64748B] dark:text-[#94A3B8] shrink-0" />
                     <span>{da ? 'Slå alle ud' : 'Expand all'}</span>
                   </>
                 )}
@@ -1576,7 +1576,7 @@ export const AnnualMatrixWidget: React.FC<AnnualMatrixWidgetProps> = ({
             )}
 
           {showVatTax && (
-            <div className="inline-flex items-center p-0.5 bg-[#F1F5F9] border border-[#E2E8F0] rounded-md text-[11px]">
+            <div className="inline-flex items-center p-0.5 bg-[#F1F5F9] dark:bg-[#1E293B] border border-[#E2E8F0] dark:border-[#1E293B] rounded-md text-[11px]">
               {(
                 [
                   { id: 'net', label: t(language, 'basisNet') },
@@ -1591,8 +1591,8 @@ export const AnnualMatrixWidget: React.FC<AnnualMatrixWidgetProps> = ({
                     onClick={() => setBasis(opt.id)}
                     className={`px-2 py-1 rounded font-medium transition-colors whitespace-nowrap ${
                       active
-                        ? 'bg-[#FFFFFF] text-[#0F172A] border border-[#CBD5E1]'
-                        : 'text-[#64748B] hover:text-[#0F172A] border border-transparent'
+                        ? 'bg-[#FFFFFF] dark:bg-[#111827] text-[#0F172A] dark:text-[#F1F5F9] border border-[#CBD5E1] dark:border-[#334155]'
+                        : 'text-[#64748B] dark:text-[#94A3B8] hover:text-[#0F172A] dark:hover:text-[#F1F5F9] border border-transparent'
                     }`}
                   >
                     {opt.label}
@@ -1607,7 +1607,7 @@ export const AnnualMatrixWidget: React.FC<AnnualMatrixWidgetProps> = ({
           <button
             type="button"
             onClick={() => onOpenAddModal('income')}
-            className="h-8 px-3 inline-flex items-center gap-1.5 rounded-md border border-emerald-200 bg-emerald-50 text-[12px] font-medium text-emerald-800 hover:bg-emerald-100 hover:border-emerald-300 transition-colors whitespace-nowrap"
+            className="h-8 px-3 inline-flex items-center gap-1.5 rounded-md border border-emerald-200 dark:border-[#14533E] bg-emerald-50 dark:bg-[#052E23]/70 text-[12px] font-medium text-emerald-800 dark:text-[#34D399] hover:bg-emerald-100 dark:hover:bg-[#0B3D2E] hover:border-emerald-300 dark:hover:border-[#1F6E54] transition-colors whitespace-nowrap"
           >
             <Plus className="w-3.5 h-3.5 text-emerald-700" />
             <span>{t(language, 'addIncomeBtn')}</span>
@@ -1615,7 +1615,7 @@ export const AnnualMatrixWidget: React.FC<AnnualMatrixWidgetProps> = ({
           <button
             type="button"
             onClick={() => onOpenAddModal('expense')}
-            className="h-8 px-3 inline-flex items-center gap-1.5 rounded-md border border-rose-200 bg-rose-50 text-[12px] font-medium text-rose-800 hover:bg-rose-100 hover:border-rose-300 transition-colors whitespace-nowrap"
+            className="h-8 px-3 inline-flex items-center gap-1.5 rounded-md border border-rose-200 dark:border-[#6B1D30] bg-rose-50 dark:bg-[#3B111C]/70 text-[12px] font-medium text-rose-800 dark:text-[#FB7185] hover:bg-rose-100 dark:hover:bg-[#4C1423] hover:border-rose-300 dark:hover:border-[#88243D] transition-colors whitespace-nowrap"
           >
             <Plus className="w-3.5 h-3.5 text-rose-700" />
             <span>{t(language, 'addExpenseBtn')}</span>
@@ -1624,7 +1624,7 @@ export const AnnualMatrixWidget: React.FC<AnnualMatrixWidgetProps> = ({
       </div>
 
       {/* Hint Strip */}
-      <div className="px-5 py-2 bg-[#F8FAFC] border-b border-[#E2E8F0] flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#64748B]">
+      <div className="px-5 py-2 bg-[#F8FAFC] dark:bg-[#0F172A] border-b border-[#E2E8F0] dark:border-[#1E293B] flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#64748B] dark:text-[#94A3B8]">
         <div className="no-print flex flex-wrap items-center gap-2.5">
           <span>
             {groupingMode === 'grouped'
@@ -1638,36 +1638,36 @@ export const AnnualMatrixWidget: React.FC<AnnualMatrixWidgetProps> = ({
               type="button"
               onClick={onOpenStartupBudget}
               disabled={!onOpenStartupBudget}
-              className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md border border-[#CBD5E1] bg-[#FFFFFF] text-[11px] font-medium text-[#334155] hover:bg-[#F1F5F9] hover:text-[#0F172A] transition-colors whitespace-nowrap disabled:cursor-default"
+              className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md border border-[#CBD5E1] dark:border-[#334155] bg-[#FFFFFF] dark:bg-[#111827] text-[11px] font-medium text-[#334155] dark:text-[#CBD5E1] hover:bg-[#F1F5F9] dark:hover:bg-[#1E293B] hover:text-[#0F172A] dark:hover:text-[#F1F5F9] transition-colors whitespace-nowrap disabled:cursor-default"
             >
-              <CheckCircle2 className="w-3 h-3 text-[#157A5B] shrink-0" />
+              <CheckCircle2 className="w-3 h-3 text-[#157A5B] dark:text-[#34D399] shrink-0" />
               <span>
                 {da
                   ? 'Synkroniseret med Etableringsbudget'
                   : 'Synced with Startup Budget'}
               </span>
               {effectivePlanResult.establishmentLoanItems.length > 0 && (
-                <span className="text-[#64748B] font-normal">
+                <span className="text-[#64748B] dark:text-[#94A3B8] font-normal">
                   · {da ? 'Afdrag & Renter' : 'Principal & Interest'}
                 </span>
               )}
               {effectivePlanResult.linkedEstablishmentReserveDkk > 0 && (
-                <span className="text-[#64748B] font-normal">
+                <span className="text-[#64748B] dark:text-[#94A3B8] font-normal">
                   · {da ? 'Primo-reserve' : 'Opening reserve'}
                 </span>
               )}
             </button>
           )}
         </div>
-        <span className="tabular font-medium text-[#475569]">{currencyHeaderHint}</span>
+        <span className="tabular font-medium text-[#475569] dark:text-[#94A3B8]">{currencyHeaderHint}</span>
       </div>
 
       {/* 12-Month Spreadsheet Table */}
       <div className="overflow-x-auto">
         <table className="print-matrix-table w-full border-collapse text-left">
           <thead>
-            <tr className="bg-[#F8FAFC] border-b border-[#E2E8F0] text-[11px] font-semibold text-[#475569] uppercase tracking-[0.04em]">
-              <th className="sticky left-0 z-20 bg-[#F8FAFC] px-4 py-2.5 min-w-[235px] max-w-[275px] border-r border-[#E2E8F0]">
+            <tr className="bg-[#F8FAFC] dark:bg-[#0F172A] border-b border-[#E2E8F0] dark:border-[#1E293B] text-[11px] font-semibold text-[#475569] dark:text-[#94A3B8] uppercase tracking-[0.04em]">
+              <th className="sticky left-0 z-20 bg-[#F8FAFC] dark:bg-[#0F172A] px-4 py-2.5 min-w-[235px] max-w-[275px] border-r border-[#E2E8F0] dark:border-[#1E293B]">
                 {groupingMode === 'grouped'
                   ? da
                     ? 'Kategori / Budgetpost'
@@ -1682,23 +1682,23 @@ export const AnnualMatrixWidget: React.FC<AnnualMatrixWidgetProps> = ({
                   {mName}
                 </th>
               ))}
-              <th className="sticky right-0 z-20 bg-[#F1F5F9] px-4 py-2 text-right min-w-[132px] border-l border-[#E2E8F0] text-[#0F172A]">
+              <th className="sticky right-0 z-20 bg-[#F1F5F9] dark:bg-[#1E293B] px-4 py-2 text-right min-w-[132px] border-l border-[#E2E8F0] dark:border-[#1E293B] text-[#0F172A] dark:text-[#F1F5F9]">
                 <div>{t(language, 'fullYearCol')}</div>
-                <div className="text-[9.5px] font-normal normal-case tracking-normal text-[#64748B]">
+                <div className="text-[9.5px] font-normal normal-case tracking-normal text-[#64748B] dark:text-[#94A3B8]">
                   {da ? 'Gns./md.' : 'Avg/mo'}
                 </div>
               </th>
             </tr>
           </thead>
 
-          <tbody className="divide-y divide-[#F1F5F9] text-[12px]">
+          <tbody className="divide-y divide-[#F1F5F9] dark:divide-[#1E293B] text-[12px]">
             {/* === INCOME SECTION === */}
             {typeFilter !== 'expense' && (
               <>
-                <tr className="bg-[#F8FAFC]/80">
+                <tr className="bg-[#F8FAFC]/80 dark:bg-[#0F172A]/80">
                   <td
                     colSpan={14}
-                    className="px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.05em] text-[#059669]"
+                    className="px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.05em] text-[#059669] dark:text-[#34D399]"
                   >
                     {t(language, 'rowIncomeHeader')}
                   </td>
@@ -1706,7 +1706,7 @@ export const AnnualMatrixWidget: React.FC<AnnualMatrixWidgetProps> = ({
 
                 {filteredIncomeItems.length === 0 && filteredSyncedIncomeTxs.length === 0 ? (
                   <tr>
-                    <td colSpan={14} className="px-4 py-3 text-[12px] text-[#64748B] italic">
+                    <td colSpan={14} className="px-4 py-3 text-[12px] text-[#64748B] dark:text-[#94A3B8] italic">
                       {t(language, 'emptyIncomeRows')}
                     </td>
                   </tr>
@@ -1720,18 +1720,18 @@ export const AnnualMatrixWidget: React.FC<AnnualMatrixWidgetProps> = ({
                       return (
                         <tr
                           key={item.id}
-                          className="group hover:bg-[#F8FAFC] transition-colors"
+                          className="group hover:bg-[#F8FAFC] dark:hover:bg-[#1E293B]/70 transition-colors"
                         >
-                          <td className="sticky left-0 z-10 bg-[#FFFFFF] group-hover:bg-[#F8FAFC] px-4 py-2 border-r border-[#E2E8F0]">
+                          <td className="sticky left-0 z-10 bg-[#FFFFFF] dark:bg-[#111827] group-hover:bg-[#F8FAFC] dark:group-hover:bg-[#162033] px-4 py-2 border-r border-[#E2E8F0] dark:border-[#1E293B]">
                             <div className="flex items-start justify-between gap-2">
                               <div className="min-w-0">
-                                <div className="font-medium text-[#0F172A] truncate">
+                                <div className="font-medium text-[#0F172A] dark:text-[#F1F5F9] truncate">
                                   {item.title}
                                 </div>
-                                <div className="text-[11px] text-[#64748B] truncate">
+                                <div className="text-[11px] text-[#64748B] dark:text-[#94A3B8] truncate">
                                   {item.category}
                                   {' · '}
-                                  <span className="text-[#475569]">
+                                  <span className="text-[#475569] dark:text-[#94A3B8]">
                                     {getPaymentTimingShortLabel(
                                       resolveItemPaymentTiming(item),
                                       language
@@ -1756,7 +1756,7 @@ export const AnnualMatrixWidget: React.FC<AnnualMatrixWidgetProps> = ({
                                   onClick={() => onOpenEditModal(item)}
                                   title={t(language, 'txEdit')}
                                   aria-label={t(language, 'txEdit')}
-                                  className="h-6 w-6 inline-flex items-center justify-center rounded text-[#64748B] hover:text-[#0F172A] hover:bg-[#E2E8F0]/60"
+                                  className="h-6 w-6 inline-flex items-center justify-center rounded text-[#64748B] dark:text-[#94A3B8] hover:text-[#0F172A] dark:hover:text-[#F1F5F9] hover:bg-[#E2E8F0]/60 dark:hover:bg-[#334155]/60"
                                 >
                                   <Pencil className="w-3 h-3" />
                                 </button>
@@ -1765,7 +1765,7 @@ export const AnnualMatrixWidget: React.FC<AnnualMatrixWidgetProps> = ({
                                   onClick={() => onDeleteItem(item.id)}
                                   title={t(language, 'txDelete')}
                                   aria-label={t(language, 'txDelete')}
-                                  className="h-6 w-6 inline-flex items-center justify-center rounded text-[#64748B] hover:text-[#BE123C] hover:bg-[#FFF1F2]"
+                                  className="h-6 w-6 inline-flex items-center justify-center rounded text-[#64748B] dark:text-[#94A3B8] hover:text-[#BE123C] dark:hover:text-[#FDA4AF] hover:bg-[#FFF1F2] dark:hover:bg-[#4C1423]/70"
                                 >
                                   <Trash2 className="w-3 h-3" />
                                 </button>
@@ -1780,7 +1780,7 @@ export const AnnualMatrixWidget: React.FC<AnnualMatrixWidgetProps> = ({
                                 currency={currency}
                                 eurRate={eurRate}
                                 title={`${item.title} (${monthFulls[mIdx]})`}
-                                className="text-[#059669]"
+                                className="text-[#059669] dark:text-[#34D399]"
                                 onCommitDkk={(editedDisplayDkk) =>
                                   onUpdateItemMonthCell(
                                     item.id,
@@ -1792,7 +1792,7 @@ export const AnnualMatrixWidget: React.FC<AnnualMatrixWidgetProps> = ({
                             </td>
                           ))}
 
-                          <td className="sticky right-0 z-10 bg-[#F8FAFC] group-hover:bg-[#F1F5F9] px-4 py-2 text-right font-semibold tabular text-[#059669] whitespace-nowrap border-l border-[#E2E8F0]">
+                          <td className="sticky right-0 z-10 bg-[#F8FAFC] dark:bg-[#0F172A] group-hover:bg-[#F1F5F9] dark:group-hover:bg-[#1E293B] px-4 py-2 text-right font-semibold tabular text-[#059669] dark:text-[#34D399] whitespace-nowrap border-l border-[#E2E8F0] dark:border-[#1E293B]">
                             {formatMoney(annualTotal, currency, { eurRate })}
                           </td>
                         </tr>
@@ -1808,18 +1808,18 @@ export const AnnualMatrixWidget: React.FC<AnnualMatrixWidgetProps> = ({
                       return (
                         <tr
                           key={item.id}
-                          className="group bg-[#FAFBFD] hover:bg-[#F8FAFC] transition-colors"
+                          className="group bg-[#FAFBFD] dark:bg-[#0F172A] hover:bg-[#F8FAFC] dark:hover:bg-[#1E293B]/70 transition-colors"
                         >
-                          <td className="sticky left-0 z-10 bg-[#FAFBFD] group-hover:bg-[#F8FAFC] px-4 py-2 border-r border-[#E2E8F0]">
+                          <td className="sticky left-0 z-10 bg-[#FAFBFD] dark:bg-[#0F172A] group-hover:bg-[#F8FAFC] dark:group-hover:bg-[#162033] px-4 py-2 border-r border-[#E2E8F0] dark:border-[#1E293B]">
                             <div className="flex items-start justify-between gap-2">
                               <div className="min-w-0">
-                                <div className="font-medium text-[#0F172A] truncate">
+                                <div className="font-medium text-[#0F172A] dark:text-[#F1F5F9] truncate">
                                   {item.title}
                                 </div>
-                                <div className="text-[11px] text-[#64748B] truncate">
+                                <div className="text-[11px] text-[#64748B] dark:text-[#94A3B8] truncate">
                                   {item.category}
                                   {' · '}
-                                  <span className="text-[#157A5B] font-medium">
+                                  <span className="text-[#157A5B] dark:text-[#34D399] font-medium">
                                     {da ? 'Fra Posteringer' : 'From Ledger'}
                                   </span>
                                   {' · '}
@@ -1832,7 +1832,7 @@ export const AnnualMatrixWidget: React.FC<AnnualMatrixWidgetProps> = ({
                                   onClick={() => onOpenEditTransaction(transaction)}
                                   title={t(language, 'txEdit')}
                                   aria-label={t(language, 'txEdit')}
-                                  className="no-print h-6 w-6 inline-flex items-center justify-center rounded text-[#64748B] hover:text-[#0F172A] hover:bg-[#E2E8F0]/60 opacity-0 group-hover:opacity-100 focus:opacity-100 transition-opacity shrink-0"
+                                  className="no-print h-6 w-6 inline-flex items-center justify-center rounded text-[#64748B] dark:text-[#94A3B8] hover:text-[#0F172A] dark:hover:text-[#F1F5F9] hover:bg-[#E2E8F0]/60 dark:hover:bg-[#334155]/60 opacity-0 group-hover:opacity-100 focus:opacity-100 transition-opacity shrink-0"
                                 >
                                   <Pencil className="w-3 h-3" />
                                 </button>
@@ -1856,7 +1856,7 @@ export const AnnualMatrixWidget: React.FC<AnnualMatrixWidgetProps> = ({
                                   : undefined
                               }
                               className={`px-2 py-2 text-right tabular whitespace-nowrap ${
-                                Math.abs(val) < 0.01 ? 'text-[#CBD5E1]' : 'text-[#059669]'
+                                Math.abs(val) < 0.01 ? 'text-[#CBD5E1] dark:text-[#334155]' : 'text-[#059669] dark:text-[#34D399]'
                               }`}
                             >
                               {formatGridCellNumber(val, currency, eurRate, {
@@ -1864,7 +1864,7 @@ export const AnnualMatrixWidget: React.FC<AnnualMatrixWidgetProps> = ({
                               })}
                             </td>
                           ))}
-                          <td className="sticky right-0 z-10 bg-[#F8FAFC] px-4 py-2 text-right font-semibold tabular text-[#059669] whitespace-nowrap border-l border-[#E2E8F0]">
+                          <td className="sticky right-0 z-10 bg-[#F8FAFC] dark:bg-[#0F172A] px-4 py-2 text-right font-semibold tabular text-[#059669] dark:text-[#34D399] whitespace-nowrap border-l border-[#E2E8F0] dark:border-[#1E293B]">
                             {formatMoney(annualTotal, currency, { eurRate })}
                           </td>
                         </tr>
@@ -1873,21 +1873,21 @@ export const AnnualMatrixWidget: React.FC<AnnualMatrixWidgetProps> = ({
                   </>
                 )}
 
-                <tr className="bg-[#F8FAFC] border-t border-[#E2E8F0] font-semibold">
-                  <td className="sticky left-0 z-10 bg-[#F8FAFC] px-4 py-2 text-[#0F172A] border-r border-[#E2E8F0]">
+                <tr className="bg-[#F8FAFC] dark:bg-[#0F172A] border-t border-[#E2E8F0] dark:border-[#1E293B] font-semibold">
+                  <td className="sticky left-0 z-10 bg-[#F8FAFC] dark:bg-[#0F172A] px-4 py-2 text-[#0F172A] dark:text-[#F1F5F9] border-r border-[#E2E8F0] dark:border-[#1E293B]">
                     {t(language, 'rowIncomeSubtotal')}
                   </td>
                   {summary.months.map((mRow) => (
                     <td
                       key={mRow.monthIndex}
-                      className="px-2 py-2 text-right tabular text-[#059669] whitespace-nowrap"
+                      className="px-2 py-2 text-right tabular text-[#059669] dark:text-[#34D399] whitespace-nowrap"
                     >
                       {formatGridCellNumber(mRow.incomeDkk, currency, eurRate, {
                         showZeroAsDash: true,
                       })}
                     </td>
                   ))}
-                  <td className="sticky right-0 z-10 bg-[#F1F5F9] px-4 py-2 text-right tabular text-[#059669] whitespace-nowrap border-l border-[#E2E8F0]">
+                  <td className="sticky right-0 z-10 bg-[#F1F5F9] dark:bg-[#1E293B] px-4 py-2 text-right tabular text-[#059669] dark:text-[#34D399] whitespace-nowrap border-l border-[#E2E8F0] dark:border-[#1E293B]">
                     {formatMoney(summary.totalIncomeDkk, currency, { eurRate })}
                   </td>
                 </tr>
@@ -1904,16 +1904,16 @@ export const AnnualMatrixWidget: React.FC<AnnualMatrixWidgetProps> = ({
                 const avgMonthly = round2(entry.annualTotal / 12);
                 const leftPad = indented ? 'pl-9 pr-4' : 'px-4';
                 const rowBg = indented
-                  ? 'bg-[#FAFBFD] hover:bg-[#F1F5F9]/70'
+                  ? 'bg-[#FAFBFD] dark:bg-[#0F172A] hover:bg-[#F1F5F9]/70 dark:hover:bg-[#1E293B]'
                   : entry.kind === 'annual'
-                  ? 'bg-[#FFFFFF] hover:bg-[#F8FAFC]'
-                  : 'bg-[#FAFBFD] hover:bg-[#F8FAFC]';
+                  ? 'bg-[#FFFFFF] dark:bg-[#111827] hover:bg-[#F8FAFC] dark:hover:bg-[#1E293B]/70'
+                  : 'bg-[#FAFBFD] dark:bg-[#0F172A] hover:bg-[#F8FAFC] dark:hover:bg-[#1E293B]/70';
                 const stickyLeftBg = indented
-                  ? 'bg-[#FAFBFD] group-hover:bg-[#F1F5F9]/70'
+                  ? 'bg-[#FAFBFD] dark:bg-[#0F172A] group-hover:bg-[#F1F5F9]/70 dark:group-hover:bg-[#1E293B]'
                   : entry.kind === 'annual'
-                  ? 'bg-[#FFFFFF] group-hover:bg-[#F8FAFC]'
-                  : 'bg-[#FAFBFD] group-hover:bg-[#F8FAFC]';
-                const valueTone = isSavings ? 'text-[#3A4C86]' : 'text-[#0F172A]';
+                  ? 'bg-[#FFFFFF] dark:bg-[#111827] group-hover:bg-[#F8FAFC] dark:group-hover:bg-[#162033]'
+                  : 'bg-[#FAFBFD] dark:bg-[#0F172A] group-hover:bg-[#F8FAFC] dark:group-hover:bg-[#162033]';
+                const valueTone = isSavings ? 'text-[#3A4C86] dark:text-[#93A8E8]' : 'text-[#0F172A] dark:text-[#F1F5F9]';
 
                 if (entry.kind === 'annual') {
                   const item = entry.item;
@@ -1923,23 +1923,23 @@ export const AnnualMatrixWidget: React.FC<AnnualMatrixWidgetProps> = ({
                       className={`group ${rowBg} transition-colors`}
                     >
                       <td
-                        className={`sticky left-0 z-10 ${stickyLeftBg} ${leftPad} py-2 border-r border-[#E2E8F0]`}
+                        className={`sticky left-0 z-10 ${stickyLeftBg} ${leftPad} py-2 border-r border-[#E2E8F0] dark:border-[#1E293B]`}
                       >
                         <div className="flex items-start justify-between gap-2">
                           <div className="min-w-0">
-                            <div className="font-medium text-[#0F172A] truncate">
+                            <div className="font-medium text-[#0F172A] dark:text-[#F1F5F9] truncate">
                               {item.title}
                             </div>
-                            <div className="text-[11px] text-[#64748B] truncate">
+                            <div className="text-[11px] text-[#64748B] dark:text-[#94A3B8] truncate">
                               {!indented && (
                                 <>
                                   <span>{entry.category}</span>
                                   {' · '}
                                 </>
                               )}
-                              <span className="text-[#475569]">{entry.frequencyLabel}</span>
+                              <span className="text-[#475569] dark:text-[#94A3B8]">{entry.frequencyLabel}</span>
                               {' · '}
-                              <span className="text-[#475569]">
+                              <span className="text-[#475569] dark:text-[#94A3B8]">
                                 {getPaymentTimingShortLabel(entry.paymentTiming, language)}
                               </span>
                               {showVatTax && (
@@ -1961,7 +1961,7 @@ export const AnnualMatrixWidget: React.FC<AnnualMatrixWidgetProps> = ({
                               onClick={() => onOpenEditModal(item)}
                               title={t(language, 'txEdit')}
                               aria-label={t(language, 'txEdit')}
-                              className="h-6 w-6 inline-flex items-center justify-center rounded text-[#64748B] hover:text-[#0F172A] hover:bg-[#E2E8F0]/60"
+                              className="h-6 w-6 inline-flex items-center justify-center rounded text-[#64748B] dark:text-[#94A3B8] hover:text-[#0F172A] dark:hover:text-[#F1F5F9] hover:bg-[#E2E8F0]/60 dark:hover:bg-[#334155]/60"
                             >
                               <Pencil className="w-3 h-3" />
                             </button>
@@ -1970,7 +1970,7 @@ export const AnnualMatrixWidget: React.FC<AnnualMatrixWidgetProps> = ({
                               onClick={() => onDeleteItem(item.id)}
                               title={t(language, 'txDelete')}
                               aria-label={t(language, 'txDelete')}
-                              className="h-6 w-6 inline-flex items-center justify-center rounded text-[#64748B] hover:text-[#BE123C] hover:bg-[#FFF1F2]"
+                              className="h-6 w-6 inline-flex items-center justify-center rounded text-[#64748B] dark:text-[#94A3B8] hover:text-[#BE123C] dark:hover:text-[#FDA4AF] hover:bg-[#FFF1F2] dark:hover:bg-[#4C1423]/70"
                             >
                               <Trash2 className="w-3 h-3" />
                             </button>
@@ -1997,11 +1997,11 @@ export const AnnualMatrixWidget: React.FC<AnnualMatrixWidgetProps> = ({
                         </td>
                       ))}
 
-                      <td className="sticky right-0 z-10 bg-[#F8FAFC] group-hover:bg-[#F1F5F9] px-4 py-1.5 text-right tabular whitespace-nowrap border-l border-[#E2E8F0]">
+                      <td className="sticky right-0 z-10 bg-[#F8FAFC] dark:bg-[#0F172A] group-hover:bg-[#F1F5F9] dark:group-hover:bg-[#1E293B] px-4 py-1.5 text-right tabular whitespace-nowrap border-l border-[#E2E8F0] dark:border-[#1E293B]">
                         <div className={`font-semibold ${valueTone}`}>
                           {formatMoney(entry.annualTotal, currency, { eurRate })}
                         </div>
-                        <div className="text-[10px] text-[#64748B]">
+                        <div className="text-[10px] text-[#64748B] dark:text-[#94A3B8]">
                           {formatMoney(avgMonthly, currency, { eurRate })}/{da ? 'md.' : 'mo'}
                         </div>
                       </td>
@@ -2017,15 +2017,15 @@ export const AnnualMatrixWidget: React.FC<AnnualMatrixWidgetProps> = ({
                       className={`group ${rowBg} transition-colors`}
                     >
                       <td
-                        className={`sticky left-0 z-10 ${stickyLeftBg} ${leftPad} py-2 border-r border-[#E2E8F0]`}
+                        className={`sticky left-0 z-10 ${stickyLeftBg} ${leftPad} py-2 border-r border-[#E2E8F0] dark:border-[#1E293B]`}
                       >
                         <div className="flex items-start justify-between gap-2">
                           <div className="min-w-0">
-                            <div className="font-medium text-[#0F172A] truncate">
+                            <div className="font-medium text-[#0F172A] dark:text-[#F1F5F9] truncate">
                               {entry.title}
                             </div>
-                            <div className="text-[11px] text-[#64748B] truncate">
-                              <span className="text-[#B42840] font-medium">
+                            <div className="text-[11px] text-[#64748B] dark:text-[#94A3B8] truncate">
+                              <span className="text-[#B42840] dark:text-[#FB7185] font-medium">
                                 {da ? 'Abonnement' : 'Subscription'}
                               </span>
                               {!indented && (
@@ -2051,7 +2051,7 @@ export const AnnualMatrixWidget: React.FC<AnnualMatrixWidgetProps> = ({
                                   ? `Sæt ${subscription.name} på pause for at teste besparelse`
                                   : `Pause ${subscription.name} to test savings`
                               }
-                              className="no-print px-1.5 py-0.5 rounded text-[10.5px] font-medium text-[#64748B] hover:text-[#B42840] hover:bg-[#FFF1F2] opacity-0 group-hover:opacity-100 focus:opacity-100 transition-opacity whitespace-nowrap shrink-0"
+                              className="no-print px-1.5 py-0.5 rounded text-[10.5px] font-medium text-[#64748B] dark:text-[#94A3B8] hover:text-[#B42840] dark:hover:text-[#FDA4AF] hover:bg-[#FFF1F2] dark:hover:bg-[#4C1423]/70 opacity-0 group-hover:opacity-100 focus:opacity-100 transition-opacity whitespace-nowrap shrink-0"
                             >
                               {da ? 'Pause' : 'Pause'}
                             </button>
@@ -2077,11 +2077,11 @@ export const AnnualMatrixWidget: React.FC<AnnualMatrixWidgetProps> = ({
                           })}
                         </td>
                       ))}
-                      <td className="sticky right-0 z-10 bg-[#F8FAFC] group-hover:bg-[#F1F5F9] px-4 py-1.5 text-right tabular whitespace-nowrap border-l border-[#E2E8F0]">
+                      <td className="sticky right-0 z-10 bg-[#F8FAFC] dark:bg-[#0F172A] group-hover:bg-[#F1F5F9] dark:group-hover:bg-[#1E293B] px-4 py-1.5 text-right tabular whitespace-nowrap border-l border-[#E2E8F0] dark:border-[#1E293B]">
                         <div className={`font-semibold ${valueTone}`}>
                           {formatMoney(entry.annualTotal, currency, { eurRate })}
                         </div>
-                        <div className="text-[10px] text-[#64748B]">
+                        <div className="text-[10px] text-[#64748B] dark:text-[#94A3B8]">
                           {formatMoney(avgMonthly, currency, { eurRate })}/{da ? 'md.' : 'mo'}
                         </div>
                       </td>
@@ -2097,15 +2097,15 @@ export const AnnualMatrixWidget: React.FC<AnnualMatrixWidgetProps> = ({
                       className={`group ${rowBg} transition-colors`}
                     >
                       <td
-                        className={`sticky left-0 z-10 ${stickyLeftBg} ${leftPad} py-2 border-r border-[#E2E8F0]`}
+                        className={`sticky left-0 z-10 ${stickyLeftBg} ${leftPad} py-2 border-r border-[#E2E8F0] dark:border-[#1E293B]`}
                       >
                         <div className="flex items-start justify-between gap-2">
                           <div className="min-w-0">
-                            <div className="font-medium text-[#0F172A] truncate">
+                            <div className="font-medium text-[#0F172A] dark:text-[#F1F5F9] truncate">
                               {entry.title}
                             </div>
-                            <div className="text-[11px] text-[#64748B] truncate">
-                              <span className="text-[#157A5B] font-medium">
+                            <div className="text-[11px] text-[#64748B] dark:text-[#94A3B8] truncate">
+                              <span className="text-[#157A5B] dark:text-[#34D399] font-medium">
                                 {da ? 'Opsparingsmål' : 'Savings goal'}
                               </span>
                               {goal.accountType && (
@@ -2139,11 +2139,11 @@ export const AnnualMatrixWidget: React.FC<AnnualMatrixWidgetProps> = ({
                           })}
                         </td>
                       ))}
-                      <td className="sticky right-0 z-10 bg-[#F8FAFC] group-hover:bg-[#F1F5F9] px-4 py-1.5 text-right tabular whitespace-nowrap border-l border-[#E2E8F0]">
+                      <td className="sticky right-0 z-10 bg-[#F8FAFC] dark:bg-[#0F172A] group-hover:bg-[#F1F5F9] dark:group-hover:bg-[#1E293B] px-4 py-1.5 text-right tabular whitespace-nowrap border-l border-[#E2E8F0] dark:border-[#1E293B]">
                         <div className={`font-semibold ${valueTone}`}>
                           {formatMoney(entry.annualTotal, currency, { eurRate })}
                         </div>
-                        <div className="text-[10px] text-[#64748B]">
+                        <div className="text-[10px] text-[#64748B] dark:text-[#94A3B8]">
                           {formatMoney(avgMonthly, currency, { eurRate })}/{da ? 'md.' : 'mo'}
                         </div>
                       </td>
@@ -2158,22 +2158,22 @@ export const AnnualMatrixWidget: React.FC<AnnualMatrixWidgetProps> = ({
                     <tr
                       key={entry.id}
                       data-source={item.source}
-                      className="group bg-[#F8FAFC] hover:bg-[#F1F5F9]/80 transition-colors"
+                      className="group bg-[#F8FAFC] dark:bg-[#0F172A] hover:bg-[#F1F5F9]/80 dark:hover:bg-[#1E293B] transition-colors"
                     >
                       <td
-                        className={`sticky left-0 z-10 bg-[#F8FAFC] group-hover:bg-[#F1F5F9]/80 ${leftPad} py-2 border-r border-[#E2E8F0]`}
+                        className={`sticky left-0 z-10 bg-[#F8FAFC] dark:bg-[#0F172A] group-hover:bg-[#F1F5F9]/80 dark:group-hover:bg-[#1E293B] ${leftPad} py-2 border-r border-[#E2E8F0] dark:border-[#1E293B]`}
                       >
                         <div className="flex items-start justify-between gap-2">
                           <div className="min-w-0">
-                            <div className="flex items-center gap-1.5 font-medium text-[#0F172A] truncate">
+                            <div className="flex items-center gap-1.5 font-medium text-[#0F172A] dark:text-[#F1F5F9] truncate">
                               <Lock
                                 aria-hidden="true"
-                                className="w-3 h-3 text-[#64748B] shrink-0"
+                                className="w-3 h-3 text-[#64748B] dark:text-[#94A3B8] shrink-0"
                               />
                               <span className="truncate">{entry.title}</span>
                             </div>
-                            <div className="text-[11px] text-[#64748B] truncate">
-                              <span className="text-[#157A5B] font-medium">
+                            <div className="text-[11px] text-[#64748B] dark:text-[#94A3B8] truncate">
+                              <span className="text-[#157A5B] dark:text-[#34D399] font-medium">
                                 {da
                                   ? 'Synkroniseret fra Etableringsbudget'
                                   : 'Synced from Startup Budget'}
@@ -2194,9 +2194,9 @@ export const AnnualMatrixWidget: React.FC<AnnualMatrixWidgetProps> = ({
                                   ? 'Redigér lånevilkår i Etableringsbudgettet'
                                   : 'Edit loan terms in Startup Budget'
                               }
-                              className="no-print h-6 px-2 inline-flex items-center gap-1 rounded border border-[#CBD5E1] bg-[#FFFFFF] text-[10.5px] font-medium text-[#334155] hover:text-[#0F172A] hover:bg-[#F1F5F9] transition-colors whitespace-nowrap shrink-0"
+                              className="no-print h-6 px-2 inline-flex items-center gap-1 rounded border border-[#CBD5E1] dark:border-[#334155] bg-[#FFFFFF] dark:bg-[#111827] text-[10.5px] font-medium text-[#334155] dark:text-[#CBD5E1] hover:text-[#0F172A] dark:hover:text-[#F1F5F9] hover:bg-[#F1F5F9] dark:hover:bg-[#1E293B] transition-colors whitespace-nowrap shrink-0"
                             >
-                              <Link2 className="w-3 h-3 text-[#475569]" />
+                              <Link2 className="w-3 h-3 text-[#475569] dark:text-[#94A3B8]" />
                               <span>{da ? 'Redigér' : 'Edit'}</span>
                             </button>
                           )}
@@ -2219,7 +2219,7 @@ export const AnnualMatrixWidget: React.FC<AnnualMatrixWidgetProps> = ({
                               : undefined
                           }
                           className={`px-2 py-2 text-right tabular whitespace-nowrap ${
-                            Math.abs(val) < 0.01 ? 'text-[#CBD5E1]' : 'text-[#0F172A] font-medium'
+                            Math.abs(val) < 0.01 ? 'text-[#CBD5E1] dark:text-[#334155]' : 'text-[#0F172A] dark:text-[#F1F5F9] font-medium'
                           }`}
                         >
                           {formatGridCellNumber(val, currency, eurRate, {
@@ -2227,11 +2227,11 @@ export const AnnualMatrixWidget: React.FC<AnnualMatrixWidgetProps> = ({
                           })}
                         </td>
                       ))}
-                      <td className="sticky right-0 z-10 bg-[#F1F5F9] group-hover:bg-[#E2E8F0]/60 px-4 py-1.5 text-right tabular whitespace-nowrap border-l border-[#E2E8F0]">
-                        <div className="font-semibold text-[#0F172A]">
+                      <td className="sticky right-0 z-10 bg-[#F1F5F9] dark:bg-[#1E293B] group-hover:bg-[#E2E8F0]/60 dark:group-hover:bg-[#334155]/60 px-4 py-1.5 text-right tabular whitespace-nowrap border-l border-[#E2E8F0] dark:border-[#1E293B]">
+                        <div className="font-semibold text-[#0F172A] dark:text-[#F1F5F9]">
                           {formatMoney(entry.annualTotal, currency, { eurRate })}
                         </div>
-                        <div className="text-[10px] text-[#64748B]">
+                        <div className="text-[10px] text-[#64748B] dark:text-[#94A3B8]">
                           {formatMoney(avgMonthly, currency, { eurRate })}/{da ? 'md.' : 'mo'}
                         </div>
                       </td>
@@ -2243,21 +2243,21 @@ export const AnnualMatrixWidget: React.FC<AnnualMatrixWidgetProps> = ({
                 return (
                   <tr key={entry.id} className={`group ${rowBg} transition-colors`}>
                     <td
-                      className={`sticky left-0 z-10 ${stickyLeftBg} ${leftPad} py-2 border-r border-[#E2E8F0]`}
+                      className={`sticky left-0 z-10 ${stickyLeftBg} ${leftPad} py-2 border-r border-[#E2E8F0] dark:border-[#1E293B]`}
                     >
                       <div className="flex items-start justify-between gap-2">
                         <div className="min-w-0">
-                          <div className="font-medium text-[#0F172A] truncate">
+                          <div className="font-medium text-[#0F172A] dark:text-[#F1F5F9] truncate">
                             {entry.title}
                           </div>
-                          <div className="text-[11px] text-[#64748B] truncate">
+                          <div className="text-[11px] text-[#64748B] dark:text-[#94A3B8] truncate">
                             {!indented && (
                               <>
                                 <span>{entry.category}</span>
                                 {' · '}
                               </>
                             )}
-                            <span className="text-[#475569] font-medium">
+                            <span className="text-[#475569] dark:text-[#94A3B8] font-medium">
                               {da ? 'Fra Posteringer' : 'From Ledger'}
                             </span>
                             {' · '}
@@ -2270,7 +2270,7 @@ export const AnnualMatrixWidget: React.FC<AnnualMatrixWidgetProps> = ({
                             onClick={() => onOpenEditTransaction(transaction)}
                             title={t(language, 'txEdit')}
                             aria-label={t(language, 'txEdit')}
-                            className="no-print h-6 w-6 inline-flex items-center justify-center rounded text-[#64748B] hover:text-[#0F172A] hover:bg-[#E2E8F0]/60 opacity-0 group-hover:opacity-100 focus:opacity-100 transition-opacity shrink-0"
+                            className="no-print h-6 w-6 inline-flex items-center justify-center rounded text-[#64748B] dark:text-[#94A3B8] hover:text-[#0F172A] dark:hover:text-[#F1F5F9] hover:bg-[#E2E8F0]/60 dark:hover:bg-[#334155]/60 opacity-0 group-hover:opacity-100 focus:opacity-100 transition-opacity shrink-0"
                           >
                             <Pencil className="w-3 h-3" />
                           </button>
@@ -2294,7 +2294,7 @@ export const AnnualMatrixWidget: React.FC<AnnualMatrixWidgetProps> = ({
                             : undefined
                         }
                         className={`px-2 py-2 text-right tabular whitespace-nowrap ${
-                          Math.abs(val) < 0.01 ? 'text-[#CBD5E1]' : valueTone
+                          Math.abs(val) < 0.01 ? 'text-[#CBD5E1] dark:text-[#334155]' : valueTone
                         }`}
                       >
                         {formatGridCellNumber(val, currency, eurRate, {
@@ -2302,11 +2302,11 @@ export const AnnualMatrixWidget: React.FC<AnnualMatrixWidgetProps> = ({
                         })}
                       </td>
                     ))}
-                    <td className="sticky right-0 z-10 bg-[#F8FAFC] group-hover:bg-[#F1F5F9] px-4 py-1.5 text-right tabular whitespace-nowrap border-l border-[#E2E8F0]">
+                    <td className="sticky right-0 z-10 bg-[#F8FAFC] dark:bg-[#0F172A] group-hover:bg-[#F1F5F9] dark:group-hover:bg-[#1E293B] px-4 py-1.5 text-right tabular whitespace-nowrap border-l border-[#E2E8F0] dark:border-[#1E293B]">
                       <div className={`font-semibold ${valueTone}`}>
                         {formatMoney(entry.annualTotal, currency, { eurRate })}
                       </div>
-                      <div className="text-[10px] text-[#64748B]">
+                      <div className="text-[10px] text-[#64748B] dark:text-[#94A3B8]">
                         {formatMoney(avgMonthly, currency, { eurRate })}/{da ? 'md.' : 'mo'}
                       </div>
                     </td>
@@ -2321,7 +2321,7 @@ export const AnnualMatrixWidget: React.FC<AnnualMatrixWidgetProps> = ({
                 const isExpanded =
                   Boolean(expandedCategories[group.key]) ||
                   normalizedSearch.length > 0;
-                const valueTone = isSavings ? 'text-[#3A4C86]' : 'text-[#0F172A]';
+                const valueTone = isSavings ? 'text-[#3A4C86] dark:text-[#93A8E8]' : 'text-[#0F172A] dark:text-[#F1F5F9]';
                 const itemCountLabel = da
                   ? `${group.entries.length} ${group.entries.length === 1 ? 'post' : 'poster'}`
                   : `${group.entries.length} ${group.entries.length === 1 ? 'item' : 'items'}`;
@@ -2330,15 +2330,15 @@ export const AnnualMatrixWidget: React.FC<AnnualMatrixWidgetProps> = ({
 
                 return (
                   <React.Fragment key={group.key}>
-                    <tr className="bg-[#FFFFFF] hover:bg-[#F8FAFC] transition-colors">
-                      <td className="sticky left-0 z-10 bg-[#FFFFFF] hover:bg-[#F8FAFC] px-4 py-2.5 border-r border-[#E2E8F0]">
+                    <tr className="bg-[#FFFFFF] dark:bg-[#111827] hover:bg-[#F8FAFC] dark:hover:bg-[#1E293B]/70 transition-colors">
+                      <td className="sticky left-0 z-10 bg-[#FFFFFF] dark:bg-[#111827] hover:bg-[#F8FAFC] dark:hover:bg-[#1E293B]/70 px-4 py-2.5 border-r border-[#E2E8F0] dark:border-[#1E293B]">
                         <button
                           type="button"
                           aria-expanded={isExpanded}
                           onClick={() => toggleCategoryExpanded(group.key)}
-                          className="w-full text-left flex items-start gap-2 group/cat focus-visible:outline-2 focus-visible:outline-[#3A4C86] rounded"
+                          className="w-full text-left flex items-start gap-2 group/cat focus-visible:outline-2 focus-visible:outline-[#3A4C86] dark:focus-visible:outline-[#93A8E8] rounded"
                         >
-                          <span className="mt-0.5 text-[#64748B] group-hover/cat:text-[#0F172A] shrink-0">
+                          <span className="mt-0.5 text-[#64748B] dark:text-[#94A3B8] group-hover/cat:text-[#0F172A] shrink-0">
                             {isExpanded ? (
                               <ChevronDown className="w-3.5 h-3.5" />
                             ) : (
@@ -2346,10 +2346,10 @@ export const AnnualMatrixWidget: React.FC<AnnualMatrixWidgetProps> = ({
                             )}
                           </span>
                           <div className="min-w-0">
-                            <div className="font-semibold text-[#0F172A] truncate">
+                            <div className="font-semibold text-[#0F172A] dark:text-[#F1F5F9] truncate">
                               {group.categoryName}
                             </div>
-                            <div className="text-[11px] text-[#64748B] truncate tabular">
+                            <div className="text-[11px] text-[#64748B] dark:text-[#94A3B8] truncate tabular">
                               <span>{itemCountLabel}</span>
                               {freqSummary && (
                                 <>
@@ -2377,7 +2377,7 @@ export const AnnualMatrixWidget: React.FC<AnnualMatrixWidgetProps> = ({
                             { eurRate }
                           )}`}
                           className={`px-2 py-2.5 text-right tabular whitespace-nowrap font-medium ${
-                            Math.abs(monthVal) < 0.01 ? 'text-[#CBD5E1]' : valueTone
+                            Math.abs(monthVal) < 0.01 ? 'text-[#CBD5E1] dark:text-[#334155]' : valueTone
                           }`}
                         >
                           {formatGridCellNumber(monthVal, currency, eurRate, {
@@ -2386,11 +2386,11 @@ export const AnnualMatrixWidget: React.FC<AnnualMatrixWidgetProps> = ({
                         </td>
                       ))}
 
-                      <td className="sticky right-0 z-10 bg-[#F8FAFC] px-4 py-2 text-right tabular whitespace-nowrap border-l border-[#E2E8F0]">
+                      <td className="sticky right-0 z-10 bg-[#F8FAFC] dark:bg-[#0F172A] px-4 py-2 text-right tabular whitespace-nowrap border-l border-[#E2E8F0] dark:border-[#1E293B]">
                         <div className={`font-semibold ${valueTone}`}>
                           {formatMoney(group.annualTotalDkk, currency, { eurRate })}
                         </div>
-                        <div className="text-[10px] text-[#64748B]">
+                        <div className="text-[10px] text-[#64748B] dark:text-[#94A3B8]">
                           {formatMoney(group.avgMonthlyDkk, currency, { eurRate })}/
                           {da ? 'md.' : 'mo'}
                         </div>
@@ -2410,10 +2410,10 @@ export const AnnualMatrixWidget: React.FC<AnnualMatrixWidgetProps> = ({
 
               return (
                 <>
-                  <tr className="bg-[#F8FAFC]/80 border-t border-[#E2E8F0]">
+                  <tr className="bg-[#F8FAFC]/80 dark:bg-[#0F172A]/80 border-t border-[#E2E8F0] dark:border-[#1E293B]">
                     <td
                       colSpan={14}
-                      className="px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.05em] text-[#475569]"
+                      className="px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.05em] text-[#475569] dark:text-[#94A3B8]"
                     >
                       <div className="flex items-center justify-between gap-2">
                         <span>
@@ -2424,7 +2424,7 @@ export const AnnualMatrixWidget: React.FC<AnnualMatrixWidgetProps> = ({
                             : t(language, 'rowExpenseHeader')}
                         </span>
                         {groupingMode === 'grouped' && expenseCategoryGroups.length > 0 && (
-                          <span className="font-normal normal-case tracking-normal text-[#64748B] tabular">
+                          <span className="font-normal normal-case tracking-normal text-[#64748B] dark:text-[#94A3B8] tabular">
                             {da
                               ? `${expenseCategoryGroups.length} kategorier · ${operatingExpenseEntries.length} poster`
                               : `${expenseCategoryGroups.length} categories · ${operatingExpenseEntries.length} items`}
@@ -2436,13 +2436,13 @@ export const AnnualMatrixWidget: React.FC<AnnualMatrixWidgetProps> = ({
 
                   {operatingExpenseEntries.length === 0 && savingsEntries.length === 0 ? (
                     <tr>
-                      <td colSpan={14} className="px-4 py-3 text-[12px] text-[#64748B] italic">
+                      <td colSpan={14} className="px-4 py-3 text-[12px] text-[#64748B] dark:text-[#94A3B8] italic">
                         {t(language, 'emptyExpenseRows')}
                       </td>
                     </tr>
                   ) : operatingExpenseEntries.length === 0 ? (
                     <tr>
-                      <td colSpan={14} className="px-4 py-2.5 text-[12px] text-[#64748B] italic">
+                      <td colSpan={14} className="px-4 py-2.5 text-[12px] text-[#64748B] dark:text-[#94A3B8] italic">
                         {da
                           ? 'Ingen drifts- eller leveudgifter matcher filteret.'
                           : 'No operating or living expenses match the filter.'}
@@ -2460,30 +2460,30 @@ export const AnnualMatrixWidget: React.FC<AnnualMatrixWidgetProps> = ({
 
                   {/* Operating/Living Expense Subtotal when Savings are separated below */}
                   {savingsEntries.length > 0 && operatingExpenseEntries.length > 0 && (
-                    <tr className="bg-[#F8FAFC] border-t border-[#E2E8F0] font-semibold">
-                      <td className="sticky left-0 z-10 bg-[#F8FAFC] px-4 py-2 text-[#0F172A] border-r border-[#E2E8F0]">
+                    <tr className="bg-[#F8FAFC] dark:bg-[#0F172A] border-t border-[#E2E8F0] dark:border-[#1E293B] font-semibold">
+                      <td className="sticky left-0 z-10 bg-[#F8FAFC] dark:bg-[#0F172A] px-4 py-2 text-[#0F172A] dark:text-[#F1F5F9] border-r border-[#E2E8F0] dark:border-[#1E293B]">
                         <div>
                           {da
                             ? 'Drifts- & leveudgifter i alt'
                             : 'Operating & living expenses subtotal'}
                         </div>
-                        <div className="text-[10.5px] font-normal text-[#64748B]">
+                        <div className="text-[10.5px] font-normal text-[#64748B] dark:text-[#94A3B8]">
                           {da ? 'Ekskl. opsparing' : 'Excl. savings'}
                         </div>
                       </td>
                       {operatingTotalsByMonth.map((val, mIdx) => (
                         <td
                           key={mIdx}
-                          className="px-2 py-2 text-right tabular text-[#0F172A] whitespace-nowrap"
+                          className="px-2 py-2 text-right tabular text-[#0F172A] dark:text-[#F1F5F9] whitespace-nowrap"
                         >
                           {formatGridCellNumber(val, currency, eurRate, {
                             showZeroAsDash: true,
                           })}
                         </td>
                       ))}
-                      <td className="sticky right-0 z-10 bg-[#F1F5F9] px-4 py-1.5 text-right tabular text-[#0F172A] whitespace-nowrap border-l border-[#E2E8F0]">
+                      <td className="sticky right-0 z-10 bg-[#F1F5F9] dark:bg-[#1E293B] px-4 py-1.5 text-right tabular text-[#0F172A] dark:text-[#F1F5F9] whitespace-nowrap border-l border-[#E2E8F0] dark:border-[#1E293B]">
                         <div>{formatMoney(operatingAnnualTotalDkk, currency, { eurRate })}</div>
-                        <div className="text-[10px] font-normal text-[#64748B]">
+                        <div className="text-[10px] font-normal text-[#64748B] dark:text-[#94A3B8]">
                           {formatMoney(round2(operatingAnnualTotalDkk / 12), currency, {
                             eurRate,
                           })}
@@ -2496,16 +2496,16 @@ export const AnnualMatrixWidget: React.FC<AnnualMatrixWidgetProps> = ({
                   {/* === SEPARATED SAVINGS SECTION === */}
                   {savingsEntries.length > 0 && (
                     <>
-                      <tr className="bg-[#F8FAFC]/80 border-t border-[#E2E8F0]">
+                      <tr className="bg-[#F8FAFC]/80 dark:bg-[#0F172A]/80 border-t border-[#E2E8F0] dark:border-[#1E293B]">
                         <td
                           colSpan={14}
-                          className="px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.05em] text-[#3A4C86]"
+                          className="px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.05em] text-[#3A4C86] dark:text-[#93A8E8]"
                         >
                           <div className="flex items-center justify-between gap-2">
                             <span>
                               {da ? 'Opsparing & Buffer' : 'Savings & Reserves'}
                             </span>
-                            <span className="font-normal normal-case tracking-normal text-[#64748B]">
+                            <span className="font-normal normal-case tracking-normal text-[#64748B] dark:text-[#94A3B8]">
                               {da
                                 ? 'Holdes adskilt fra drifts- og leveudgifter'
                                 : 'Kept separate from operating & living expenses'}
@@ -2530,23 +2530,23 @@ export const AnnualMatrixWidget: React.FC<AnnualMatrixWidgetProps> = ({
                             })
                           )}
 
-                      <tr className="bg-[#F8FAFC] border-t border-[#E2E8F0] font-semibold">
-                        <td className="sticky left-0 z-10 bg-[#F8FAFC] px-4 py-2 text-[#3A4C86] border-r border-[#E2E8F0]">
+                      <tr className="bg-[#F8FAFC] dark:bg-[#0F172A] border-t border-[#E2E8F0] dark:border-[#1E293B] font-semibold">
+                        <td className="sticky left-0 z-10 bg-[#F8FAFC] dark:bg-[#0F172A] px-4 py-2 text-[#3A4C86] dark:text-[#93A8E8] border-r border-[#E2E8F0] dark:border-[#1E293B]">
                           {da ? 'Opsparing i alt' : 'Total savings'}
                         </td>
                         {savingsTotalsByMonth.map((val, mIdx) => (
                           <td
                             key={mIdx}
-                            className="px-2 py-2 text-right tabular text-[#3A4C86] whitespace-nowrap"
+                            className="px-2 py-2 text-right tabular text-[#3A4C86] dark:text-[#93A8E8] whitespace-nowrap"
                           >
                             {formatGridCellNumber(val, currency, eurRate, {
                               showZeroAsDash: true,
                             })}
                           </td>
                         ))}
-                        <td className="sticky right-0 z-10 bg-[#F1F5F9] px-4 py-1.5 text-right tabular text-[#3A4C86] whitespace-nowrap border-l border-[#E2E8F0]">
+                        <td className="sticky right-0 z-10 bg-[#F1F5F9] dark:bg-[#1E293B] px-4 py-1.5 text-right tabular text-[#3A4C86] dark:text-[#93A8E8] whitespace-nowrap border-l border-[#E2E8F0] dark:border-[#1E293B]">
                           <div>{formatMoney(savingsAnnualTotalDkk, currency, { eurRate })}</div>
-                          <div className="text-[10px] font-normal text-[#64748B]">
+                          <div className="text-[10px] font-normal text-[#64748B] dark:text-[#94A3B8]">
                             {formatMoney(round2(savingsAnnualTotalDkk / 12), currency, {
                               eurRate,
                             })}
@@ -2561,11 +2561,11 @@ export const AnnualMatrixWidget: React.FC<AnnualMatrixWidgetProps> = ({
             })()}
 
             {/* === SALDOOVERFØRSEL SUMMARY ROWS === */}
-            <tr className="border-t-2 border-[#CBD5E1] bg-[#F8FAFC] font-medium">
-              <td className="sticky left-0 z-10 bg-[#F8FAFC] px-4 py-2.5 text-[#0F172A] border-r border-[#E2E8F0]">
+            <tr className="border-t-2 border-[#CBD5E1] dark:border-[#334155] bg-[#F8FAFC] dark:bg-[#0F172A] font-medium">
+              <td className="sticky left-0 z-10 bg-[#F8FAFC] dark:bg-[#0F172A] px-4 py-2.5 text-[#0F172A] dark:text-[#F1F5F9] border-r border-[#E2E8F0] dark:border-[#1E293B]">
                 <div className="font-semibold">{t(language, 'rowBudgetudgift')}</div>
                 {savingsEntries.length > 0 && (
-                  <div className="text-[10.5px] font-normal text-[#64748B]">
+                  <div className="text-[10.5px] font-normal text-[#64748B] dark:text-[#94A3B8]">
                     {da
                       ? 'Driftsudgifter + Opsparing (samlet træk)'
                       : 'Expenses + Savings (total outflow)'}
@@ -2575,14 +2575,14 @@ export const AnnualMatrixWidget: React.FC<AnnualMatrixWidgetProps> = ({
               {summary.months.map((mRow) => (
                 <td
                   key={mRow.monthIndex}
-                  className="px-2 py-2.5 text-right tabular text-[#0F172A] whitespace-nowrap"
+                  className="px-2 py-2.5 text-right tabular text-[#0F172A] dark:text-[#F1F5F9] whitespace-nowrap"
                 >
                   {formatGridCellNumber(mRow.budgetExpenseDkk, currency, eurRate)}
                 </td>
               ))}
-              <td className="sticky right-0 z-10 bg-[#F1F5F9] px-4 py-2 text-right font-semibold tabular text-[#0F172A] whitespace-nowrap border-l border-[#E2E8F0]">
+              <td className="sticky right-0 z-10 bg-[#F1F5F9] dark:bg-[#1E293B] px-4 py-2 text-right font-semibold tabular text-[#0F172A] dark:text-[#F1F5F9] whitespace-nowrap border-l border-[#E2E8F0] dark:border-[#1E293B]">
                 <div>{formatMoney(summary.totalBudgetExpenseDkk, currency, { eurRate })}</div>
-                <div className="text-[10px] font-normal text-[#64748B]">
+                <div className="text-[10px] font-normal text-[#64748B] dark:text-[#94A3B8]">
                   {formatMoney(round2(summary.totalBudgetExpenseDkk / 12), currency, {
                     eurRate,
                   })}
@@ -2591,10 +2591,10 @@ export const AnnualMatrixWidget: React.FC<AnnualMatrixWidgetProps> = ({
               </td>
             </tr>
 
-            <tr className="bg-[#FFFFFF] border-t border-[#E2E8F0]">
-              <td className="sticky left-0 z-10 bg-[#FFFFFF] px-4 py-2 text-[#4338CA] border-r border-[#E2E8F0]">
+            <tr className="bg-[#FFFFFF] dark:bg-[#111827] border-t border-[#E2E8F0] dark:border-[#1E293B]">
+              <td className="sticky left-0 z-10 bg-[#FFFFFF] dark:bg-[#111827] px-4 py-2 text-[#4338CA] dark:text-[#93A8E8] border-r border-[#E2E8F0] dark:border-[#1E293B]">
                 <div className="font-semibold">{t(language, 'rowOverfoersel')}</div>
-                <div className="no-print text-[10.5px] text-[#64748B] font-normal">
+                <div className="no-print text-[10.5px] text-[#64748B] dark:text-[#94A3B8] font-normal">
                   {t(language, 'rowOverfoerselSub')}
                 </div>
               </td>
@@ -2608,8 +2608,8 @@ export const AnnualMatrixWidget: React.FC<AnnualMatrixWidgetProps> = ({
                     title={`${t(language, 'rowOverfoersel')} (${monthFulls[mRow.monthIndex]})`}
                     className={
                       mRow.transferDkk > 0
-                        ? 'font-medium text-[#4338CA]'
-                        : 'text-[#64748B]'
+                        ? 'font-medium text-[#4338CA] dark:text-[#93A8E8]'
+                        : 'text-[#64748B] dark:text-[#94A3B8]'
                     }
                     onCommitDkk={(newTransferDkk) =>
                       onUpdateTransferMonth(mRow.monthIndex, newTransferDkk)
@@ -2617,17 +2617,17 @@ export const AnnualMatrixWidget: React.FC<AnnualMatrixWidgetProps> = ({
                   />
                 </td>
               ))}
-              <td className="sticky right-0 z-10 bg-[#F8FAFC] px-4 py-1.5 text-right font-semibold tabular text-[#4338CA] whitespace-nowrap border-l border-[#E2E8F0]">
+              <td className="sticky right-0 z-10 bg-[#F8FAFC] dark:bg-[#0F172A] px-4 py-1.5 text-right font-semibold tabular text-[#4338CA] dark:text-[#93A8E8] whitespace-nowrap border-l border-[#E2E8F0] dark:border-[#1E293B]">
                 <div>{formatMoney(summary.totalTransferDkk, currency, { eurRate })}</div>
-                <div className="text-[10px] font-normal text-[#64748B]">
+                <div className="text-[10px] font-normal text-[#64748B] dark:text-[#94A3B8]">
                   {formatMoney(summary.currentAvgMonthlyTransferDkk, currency, { eurRate })}/
                   {da ? 'md.' : 'mo'}
                 </div>
               </td>
             </tr>
 
-            <tr className="bg-[#F8FAFC] border-t border-[#E2E8F0] font-medium">
-              <td className="sticky left-0 z-10 bg-[#F8FAFC] px-4 py-2.5 text-[#0F172A] border-r border-[#E2E8F0]">
+            <tr className="bg-[#F8FAFC] dark:bg-[#0F172A] border-t border-[#E2E8F0] dark:border-[#1E293B] font-medium">
+              <td className="sticky left-0 z-10 bg-[#F8FAFC] dark:bg-[#0F172A] px-4 py-2.5 text-[#0F172A] dark:text-[#F1F5F9] border-r border-[#E2E8F0] dark:border-[#1E293B]">
                 <div className="font-semibold">
                   {useBudgetAccountRows
                     ? da
@@ -2635,7 +2635,7 @@ export const AnnualMatrixWidget: React.FC<AnnualMatrixWidgetProps> = ({
                       : 'Monthly net (Budget account)'
                     : t(language, 'rowSaldoMaaned')}
                 </div>
-                <div className="text-[10.5px] text-[#64748B] font-normal">
+                <div className="text-[10.5px] text-[#64748B] dark:text-[#94A3B8] font-normal">
                   {useBudgetAccountRows
                     ? da
                       ? 'Fast overførsel − Budgetudgift'
@@ -2651,10 +2651,10 @@ export const AnnualMatrixWidget: React.FC<AnnualMatrixWidgetProps> = ({
                   : mRow.saldoMaanedDkk;
                 const color =
                   netVal < 0
-                    ? 'text-[#BE123C]'
+                    ? 'text-[#BE123C] dark:text-[#FB7185]'
                     : netVal > 0
-                    ? 'text-[#059669]'
-                    : 'text-[#64748B]';
+                    ? 'text-[#059669] dark:text-[#34D399]'
+                    : 'text-[#64748B] dark:text-[#94A3B8]';
                 return (
                   <td
                     key={mRow.monthIndex}
@@ -2672,12 +2672,12 @@ export const AnnualMatrixWidget: React.FC<AnnualMatrixWidgetProps> = ({
                   : summary.totalSaldoMaanedDkk;
                 return (
                   <td
-                    className={`sticky right-0 z-10 bg-[#F1F5F9] px-4 py-2.5 text-right font-semibold tabular whitespace-nowrap border-l border-[#E2E8F0] ${
+                    className={`sticky right-0 z-10 bg-[#F1F5F9] dark:bg-[#1E293B] px-4 py-2.5 text-right font-semibold tabular whitespace-nowrap border-l border-[#E2E8F0] dark:border-[#1E293B] ${
                       annualNetVal < 0
-                        ? 'text-[#BE123C]'
+                        ? 'text-[#BE123C] dark:text-[#FB7185]'
                         : annualNetVal > 0
-                        ? 'text-[#059669]'
-                        : 'text-[#0F172A]'
+                        ? 'text-[#059669] dark:text-[#34D399]'
+                        : 'text-[#0F172A] dark:text-[#F1F5F9]'
                     }`}
                   >
                     {formatMoney(annualNetVal, currency, {
@@ -2693,22 +2693,22 @@ export const AnnualMatrixWidget: React.FC<AnnualMatrixWidgetProps> = ({
               effectivePlanResult.linkedEstablishmentReserveDkk > 0 && (
                 <tr
                   data-source="establishment_reserve"
-                  className="bg-[#F8FAFC] border-t border-[#E2E8F0]"
+                  className="bg-[#F8FAFC] dark:bg-[#0F172A] border-t border-[#E2E8F0] dark:border-[#1E293B]"
                 >
-                  <td className="sticky left-0 z-10 bg-[#F8FAFC] px-4 py-2 text-[#475569] border-r border-[#E2E8F0]">
+                  <td className="sticky left-0 z-10 bg-[#F8FAFC] dark:bg-[#0F172A] px-4 py-2 text-[#475569] dark:text-[#94A3B8] border-r border-[#E2E8F0] dark:border-[#1E293B]">
                     <div className="flex items-start justify-between gap-2">
                       <div className="min-w-0">
-                        <div className="flex items-center gap-1.5 font-medium text-[#0F172A] truncate">
+                        <div className="flex items-center gap-1.5 font-medium text-[#0F172A] dark:text-[#F1F5F9] truncate">
                           <Lock
                             aria-hidden="true"
-                            className="w-3 h-3 text-[#64748B] shrink-0"
+                            className="w-3 h-3 text-[#64748B] dark:text-[#94A3B8] shrink-0"
                           />
                           <span className="truncate">
                             {effectivePlanResult.establishmentReserveItem.title}
                           </span>
                         </div>
-                        <div className="text-[10.5px] text-[#64748B] truncate">
-                          <span className="text-[#3A4C86] font-medium">
+                        <div className="text-[10.5px] text-[#64748B] dark:text-[#94A3B8] truncate">
+                          <span className="text-[#3A4C86] dark:text-[#93A8E8] font-medium">
                             {da ? 'Fra Etableringsbudget' : 'From Startup Budget'}
                           </span>
                           {' · '}
@@ -2723,9 +2723,9 @@ export const AnnualMatrixWidget: React.FC<AnnualMatrixWidgetProps> = ({
                         <button
                           type="button"
                           onClick={onOpenStartupBudget}
-                          className="no-print h-6 px-2 inline-flex items-center gap-1 rounded border border-[#CBD5E1] bg-[#FFFFFF] text-[10.5px] font-medium text-[#334155] hover:text-[#0F172A] hover:bg-[#F1F5F9] transition-colors whitespace-nowrap shrink-0"
+                          className="no-print h-6 px-2 inline-flex items-center gap-1 rounded border border-[#CBD5E1] dark:border-[#334155] bg-[#FFFFFF] dark:bg-[#111827] text-[10.5px] font-medium text-[#334155] dark:text-[#CBD5E1] hover:text-[#0F172A] dark:hover:text-[#F1F5F9] hover:bg-[#F1F5F9] dark:hover:bg-[#1E293B] transition-colors whitespace-nowrap shrink-0"
                         >
-                          <Link2 className="w-3 h-3 text-[#475569]" />
+                          <Link2 className="w-3 h-3 text-[#475569] dark:text-[#94A3B8]" />
                           <span>{da ? 'Redigér' : 'Edit'}</span>
                         </button>
                       )}
@@ -2736,8 +2736,8 @@ export const AnnualMatrixWidget: React.FC<AnnualMatrixWidgetProps> = ({
                       key={mRow.monthIndex}
                       className={`px-2 py-2 text-right tabular whitespace-nowrap ${
                         mRow.monthIndex === 0
-                          ? 'font-medium text-[#157A5B]'
-                          : 'text-[#CBD5E1]'
+                          ? 'font-medium text-[#157A5B] dark:text-[#34D399]'
+                          : 'text-[#CBD5E1] dark:text-[#334155]'
                       }`}
                     >
                       {mRow.monthIndex === 0
@@ -2749,8 +2749,8 @@ export const AnnualMatrixWidget: React.FC<AnnualMatrixWidgetProps> = ({
                         : '—'}
                     </td>
                   ))}
-                  <td className="sticky right-0 z-10 bg-[#F1F5F9] px-4 py-2 text-right tabular whitespace-nowrap border-l border-[#E2E8F0] text-[#157A5B] font-medium">
-                    <span className="text-[10px] font-normal text-[#64748B] mr-1.5">
+                  <td className="sticky right-0 z-10 bg-[#F1F5F9] dark:bg-[#1E293B] px-4 py-2 text-right tabular whitespace-nowrap border-l border-[#E2E8F0] dark:border-[#1E293B] text-[#157A5B] dark:text-[#34D399] font-medium">
+                    <span className="text-[10px] font-normal text-[#64748B] dark:text-[#94A3B8] mr-1.5">
                       {da ? 'Reserve' : 'Reserve'}
                     </span>
                     {formatMoney(
@@ -2762,16 +2762,16 @@ export const AnnualMatrixWidget: React.FC<AnnualMatrixWidgetProps> = ({
                 </tr>
               )}
 
-            <tr className="bg-[#FFFFFF] border-t border-[#E2E8F0]">
-              <td className="sticky left-0 z-10 bg-[#FFFFFF] px-4 py-2 text-[#475569] border-r border-[#E2E8F0]">
-                <div className="font-medium text-[#0F172A]">
+            <tr className="bg-[#FFFFFF] dark:bg-[#111827] border-t border-[#E2E8F0] dark:border-[#1E293B]">
+              <td className="sticky left-0 z-10 bg-[#FFFFFF] dark:bg-[#111827] px-4 py-2 text-[#475569] dark:text-[#94A3B8] border-r border-[#E2E8F0] dark:border-[#1E293B]">
+                <div className="font-medium text-[#0F172A] dark:text-[#F1F5F9]">
                   {useBudgetAccountRows
                     ? da
                       ? 'Saldo overført (Budgetkonto)'
                       : 'Carried over (Budget account)'
                     : t(language, 'rowSaldoOverfoert')}
                 </div>
-                <div className="text-[10.5px] text-[#64748B]">
+                <div className="text-[10.5px] text-[#64748B] dark:text-[#94A3B8]">
                   {effectivePlanResult.linkedEstablishmentReserveDkk > 0
                     ? da
                       ? 'Jan Primo inkl. koblet likviditetsreserve · Overført fra forrige md.'
@@ -2789,7 +2789,7 @@ export const AnnualMatrixWidget: React.FC<AnnualMatrixWidgetProps> = ({
                   <td
                     key={mRow.monthIndex}
                     className={`px-1 py-1.5 text-right tabular whitespace-nowrap ${
-                      carriedVal < 0 ? 'text-[#BE123C]' : 'text-[#475569]'
+                      carriedVal < 0 ? 'text-[#BE123C] dark:text-[#FB7185]' : 'text-[#475569] dark:text-[#94A3B8]'
                     }`}
                   >
                     {mRow.monthIndex === 0 ? (
@@ -2802,10 +2802,10 @@ export const AnnualMatrixWidget: React.FC<AnnualMatrixWidgetProps> = ({
                         title={t(language, 'openingBalanceLabel')}
                         className={`font-medium ${
                           summary.openingBalanceDkk < 0
-                            ? 'text-[#BE123C]'
+                            ? 'text-[#BE123C] dark:text-[#FB7185]'
                             : summary.openingBalanceDkk > 0
-                            ? 'text-[#157A5B]'
-                            : 'text-[#0F172A]'
+                            ? 'text-[#157A5B] dark:text-[#34D399]'
+                            : 'text-[#0F172A] dark:text-[#F1F5F9]'
                         }`}
                         onCommitDkk={onUpdateOpeningBalance}
                       />
@@ -2818,23 +2818,23 @@ export const AnnualMatrixWidget: React.FC<AnnualMatrixWidgetProps> = ({
                 );
               })}
               <td
-                className={`sticky right-0 z-10 bg-[#F8FAFC] px-4 py-2 text-right tabular whitespace-nowrap border-l border-[#E2E8F0] ${
+                className={`sticky right-0 z-10 bg-[#F8FAFC] dark:bg-[#0F172A] px-4 py-2 text-right tabular whitespace-nowrap border-l border-[#E2E8F0] dark:border-[#1E293B] ${
                   summary.openingBalanceDkk < 0
-                    ? 'text-[#BE123C] font-medium'
+                    ? 'text-[#BE123C] dark:text-[#FB7185] font-medium'
                     : summary.openingBalanceDkk > 0
-                    ? 'text-[#157A5B] font-medium'
-                    : 'text-[#475569]'
+                    ? 'text-[#157A5B] dark:text-[#34D399] font-medium'
+                    : 'text-[#475569] dark:text-[#94A3B8]'
                 }`}
               >
-                <span className="text-[10px] font-normal tracking-[0.02em] text-[#64748B] mr-1.5">
+                <span className="text-[10px] font-normal tracking-[0.02em] text-[#64748B] dark:text-[#94A3B8] mr-1.5">
                   {workspace.mode === 'personal' ? 'Start' : 'Primo'}
                 </span>
                 {formatMoney(summary.openingBalanceDkk, currency, { eurRate })}
               </td>
             </tr>
 
-            <tr className="bg-[#F8FAFC] border-t-2 border-[#CBD5E1] font-semibold">
-              <td className="sticky left-0 z-10 bg-[#F8FAFC] px-4 py-3 text-[#0F172A] border-r border-[#E2E8F0]">
+            <tr className="bg-[#F8FAFC] dark:bg-[#0F172A] border-t-2 border-[#CBD5E1] dark:border-[#334155] font-semibold">
+              <td className="sticky left-0 z-10 bg-[#F8FAFC] dark:bg-[#0F172A] px-4 py-3 text-[#0F172A] dark:text-[#F1F5F9] border-r border-[#E2E8F0] dark:border-[#1E293B]">
                 <div className="text-[13px] font-semibold">
                   {useBudgetAccountRows
                     ? da
@@ -2844,7 +2844,7 @@ export const AnnualMatrixWidget: React.FC<AnnualMatrixWidgetProps> = ({
                     ? t(language, 'plainMonthEndRemainingLabel')
                     : `${t(language, 'rowSaldoIAlt')} (Ultimo)`}
                 </div>
-                <div className="text-[10.5px] font-normal text-[#64748B]">
+                <div className="text-[10.5px] font-normal text-[#64748B] dark:text-[#94A3B8]">
                   {useBudgetAccountRows
                     ? summary.budgetAccountIsCovered
                       ? da
@@ -2872,13 +2872,13 @@ export const AnnualMatrixWidget: React.FC<AnnualMatrixWidgetProps> = ({
                 const creditFloor = -summary.creditLimitDkk;
                 const cellTone =
                   endVal < creditFloor - 0.005
-                    ? 'bg-[#FFF1F2] text-[#BE123C]'
+                    ? 'bg-[#FFF1F2] dark:bg-[#3B111C]/55 text-[#BE123C] dark:text-[#FB7185]'
                     : workspace.annualPlan.targetReserveDkk > 0 &&
                       endVal < workspace.annualPlan.targetReserveDkk
-                    ? 'bg-[#FFFBEB] text-[#B45309]'
+                    ? 'bg-[#FFFBEB] dark:bg-[#38230A]/55 text-[#B45309] dark:text-[#FBBF24]'
                     : endVal < 0
-                    ? 'text-[#0F172A]'
-                    : 'text-[#059669]';
+                    ? 'text-[#0F172A] dark:text-[#F1F5F9]'
+                    : 'text-[#059669] dark:text-[#34D399]';
                 return (
                   <td
                     key={mRow.monthIndex}
@@ -2913,15 +2913,15 @@ export const AnnualMatrixWidget: React.FC<AnnualMatrixWidgetProps> = ({
                       currency,
                       { eurRate }
                     )}`}
-                    className={`sticky right-0 z-10 px-4 py-2.5 text-right tabular text-[13px] whitespace-nowrap border-l border-[#CBD5E1] ${
+                    className={`sticky right-0 z-10 px-4 py-2.5 text-right tabular text-[13px] whitespace-nowrap border-l border-[#CBD5E1] dark:border-[#334155] ${
                       yearEndVal < creditFloor - 0.005
-                        ? 'bg-[#FFF1F2] text-[#BE123C]'
+                        ? 'bg-[#FFF1F2] dark:bg-[#3B111C]/55 text-[#BE123C] dark:text-[#FB7185]'
                         : workspace.annualPlan.targetReserveDkk > 0 &&
                           yearEndVal < workspace.annualPlan.targetReserveDkk
-                        ? 'bg-[#FFFBEB] text-[#B45309]'
+                        ? 'bg-[#FFFBEB] dark:bg-[#38230A]/55 text-[#B45309] dark:text-[#FBBF24]'
                         : yearEndVal < 0
-                        ? 'bg-[#F8FAFC] text-[#0F172A]'
-                        : 'bg-[#ECFDF5] text-[#059669]'
+                        ? 'bg-[#F8FAFC] dark:bg-[#0F172A] text-[#0F172A] dark:text-[#F1F5F9]'
+                        : 'bg-[#ECFDF5] dark:bg-[#052E23]/60 text-[#059669] dark:text-[#34D399]'
                     }`}
                   >
                     <div className="text-[9.5px] font-medium opacity-75 leading-tight">
@@ -2938,16 +2938,16 @@ export const AnnualMatrixWidget: React.FC<AnnualMatrixWidgetProps> = ({
             </tr>
 
             {/* Intra-month Trough Balance ("Laveste saldo i måneden") */}
-            <tr className="bg-[#FFFFFF] border-t border-[#E2E8F0] text-[11.5px]">
-              <td className="sticky left-0 z-10 bg-[#FFFFFF] px-4 py-2 text-[#475569] border-r border-[#E2E8F0]">
-                <div className="font-medium text-[#0F172A]">
+            <tr className="bg-[#FFFFFF] dark:bg-[#111827] border-t border-[#E2E8F0] dark:border-[#1E293B] text-[11.5px]">
+              <td className="sticky left-0 z-10 bg-[#FFFFFF] dark:bg-[#111827] px-4 py-2 text-[#475569] dark:text-[#94A3B8] border-r border-[#E2E8F0] dark:border-[#1E293B]">
+                <div className="font-medium text-[#0F172A] dark:text-[#F1F5F9]">
                   {useBudgetAccountRows
                     ? da
                       ? 'Laveste saldo på budgetkonto'
                       : 'Lowest budget account balance'
                     : t(language, 'intraMonthLowestLabel')}
                 </div>
-                <div className="text-[10.5px] text-[#64748B]">
+                <div className="text-[10.5px] text-[#64748B] dark:text-[#94A3B8]">
                   {t(language, 'intraMonthSubLabel')}
                 </div>
               </td>
@@ -2970,12 +2970,12 @@ export const AnnualMatrixWidget: React.FC<AnnualMatrixWidgetProps> = ({
                 const creditFloor = -summary.creditLimitDkk;
                 const cellTone =
                   minVal < creditFloor - 0.005
-                    ? 'bg-[#FFF1F2]/80 text-[#BE123C] font-semibold'
+                    ? 'bg-[#FFF1F2]/80 dark:bg-[#3B111C]/45 text-[#BE123C] dark:text-[#FB7185] font-semibold'
                     : (!useBudgetAccountRows && mRow.intraMonthWarning !== 'none') ||
                       (workspace.annualPlan.targetReserveDkk > 0 &&
                         minVal < workspace.annualPlan.targetReserveDkk)
-                    ? 'bg-[#FFFBEB]/80 text-[#B45309] font-medium'
-                    : 'text-[#475569]';
+                    ? 'bg-[#FFFBEB]/80 dark:bg-[#38230A]/45 text-[#B45309] dark:text-[#FBBF24] font-medium'
+                    : 'text-[#475569] dark:text-[#94A3B8]';
                 const stageLabel = getPaymentTimingShortLabel(minStage, language);
                 return (
                   <td
@@ -3020,14 +3020,14 @@ export const AnnualMatrixWidget: React.FC<AnnualMatrixWidgetProps> = ({
                       currency,
                       { eurRate }
                     )}`}
-                    className={`sticky right-0 z-10 px-4 py-2 text-right font-semibold tabular whitespace-nowrap border-l border-[#E2E8F0] ${
+                    className={`sticky right-0 z-10 px-4 py-2 text-right font-semibold tabular whitespace-nowrap border-l border-[#E2E8F0] dark:border-[#1E293B] ${
                       yearMinVal < creditFloor - 0.005
-                        ? 'bg-[#FFF1F2] text-[#BE123C]'
+                        ? 'bg-[#FFF1F2] dark:bg-[#3B111C]/55 text-[#BE123C] dark:text-[#FB7185]'
                         : (!useBudgetAccountRows && summary.hasLiquidityWarning) ||
                           (workspace.annualPlan.targetReserveDkk > 0 &&
                             yearMinVal < workspace.annualPlan.targetReserveDkk)
-                        ? 'bg-[#FFFBEB] text-[#B45309]'
-                        : 'bg-[#F8FAFC] text-[#0F172A]'
+                        ? 'bg-[#FFFBEB] dark:bg-[#38230A]/55 text-[#B45309] dark:text-[#FBBF24]'
+                        : 'bg-[#F8FAFC] dark:bg-[#0F172A] text-[#0F172A] dark:text-[#F1F5F9]'
                     }`}
                   >
                     <div className="text-[9.5px] font-medium opacity-75 leading-tight">
@@ -3041,12 +3041,12 @@ export const AnnualMatrixWidget: React.FC<AnnualMatrixWidgetProps> = ({
 
             {/* Dedicated Disposable Salary Row ("Tilbage på lønkonto / Disponibel konto") */}
             {summary.totalIncomeDkk > 0 && (
-              <tr className="bg-[#F8FAFC]/80 border-t-2 border-[#E2E8F0] font-semibold">
-                <td className="sticky left-0 z-10 bg-[#F8FAFC] px-4 py-2.5 text-[#0F172A] border-r border-[#E2E8F0]">
+              <tr className="bg-[#F8FAFC]/80 dark:bg-[#0F172A]/80 border-t-2 border-[#E2E8F0] dark:border-[#1E293B] font-semibold">
+                <td className="sticky left-0 z-10 bg-[#F8FAFC] dark:bg-[#0F172A] px-4 py-2.5 text-[#0F172A] dark:text-[#F1F5F9] border-r border-[#E2E8F0] dark:border-[#1E293B]">
                   <div className="text-[12.5px] font-semibold">
                     {t(language, 'rowDisposableSalary')}
                   </div>
-                  <div className="text-[10.5px] font-normal text-[#64748B]">
+                  <div className="text-[10.5px] font-normal text-[#64748B] dark:text-[#94A3B8]">
                     {useBudgetAccountRows
                       ? da
                         ? 'Indtægter i alt − Fast overførsel til budgetkonto · Til dagligt forbrug'
@@ -3062,8 +3062,8 @@ export const AnnualMatrixWidget: React.FC<AnnualMatrixWidgetProps> = ({
                     : mRow.projectedDisposableSalaryDkk;
                   const cellTone =
                     dispVal < 0
-                      ? 'bg-[#FFF1F2] text-[#BE123C]'
-                      : 'text-[#059669]';
+                      ? 'bg-[#FFF1F2] dark:bg-[#3B111C]/55 text-[#BE123C] dark:text-[#FB7185]'
+                      : 'text-[#059669] dark:text-[#34D399]';
                   return (
                     <td
                       key={mRow.monthIndex}
@@ -3086,14 +3086,14 @@ export const AnnualMatrixWidget: React.FC<AnnualMatrixWidgetProps> = ({
                     : summary.projectedDisposableSalaryMonthlyAvgDkk;
                   return (
                     <td
-                      className={`sticky right-0 z-10 px-4 py-2 text-right font-semibold tabular whitespace-nowrap border-l border-[#E2E8F0] ${
+                      className={`sticky right-0 z-10 px-4 py-2 text-right font-semibold tabular whitespace-nowrap border-l border-[#E2E8F0] dark:border-[#1E293B] ${
                         annualDisp < 0
-                          ? 'bg-[#FFF1F2] text-[#BE123C]'
-                          : 'bg-[#ECFDF5]/80 text-[#059669]'
+                          ? 'bg-[#FFF1F2] dark:bg-[#3B111C]/55 text-[#BE123C] dark:text-[#FB7185]'
+                          : 'bg-[#ECFDF5]/80 dark:bg-[#052E23]/50 text-[#059669] dark:text-[#34D399]'
                       }`}
                     >
                       <div>{formatMoney(annualDisp, currency, { eurRate })}</div>
-                      <div className="text-[10px] font-normal text-[#475569]">
+                      <div className="text-[10px] font-normal text-[#475569] dark:text-[#94A3B8]">
                         {formatMoney(avgDisp, currency, { eurRate })}/{da ? 'md.' : 'mo'}
                       </div>
                     </td>
@@ -3103,12 +3103,12 @@ export const AnnualMatrixWidget: React.FC<AnnualMatrixWidgetProps> = ({
             )}
 
             {showVatTax && (
-              <tr className="bg-[#FFFFFF] border-t border-[#E2E8F0] text-[11.5px]">
-                <td className="sticky left-0 z-10 bg-[#FFFFFF] px-4 py-2 text-[#475569] border-r border-[#E2E8F0]">
-                  <div className="font-medium text-[#4338CA]">
+              <tr className="bg-[#FFFFFF] dark:bg-[#111827] border-t border-[#E2E8F0] dark:border-[#1E293B] text-[11.5px]">
+                <td className="sticky left-0 z-10 bg-[#FFFFFF] dark:bg-[#111827] px-4 py-2 text-[#475569] dark:text-[#94A3B8] border-r border-[#E2E8F0] dark:border-[#1E293B]">
+                  <div className="font-medium text-[#4338CA] dark:text-[#93A8E8]">
                     {t(language, 'rowNetVatSummary')}
                   </div>
-                  <div className="text-[10.5px] text-[#64748B]">
+                  <div className="text-[10.5px] text-[#64748B] dark:text-[#94A3B8]">
                     {language === 'da'
                       ? 'Salgsmoms − Købsmoms (+ skyldig / − til gode)'
                       : 'Output VAT − Input VAT (+ payable / − receivable)'}
@@ -3117,14 +3117,14 @@ export const AnnualMatrixWidget: React.FC<AnnualMatrixWidgetProps> = ({
                 {summary.months.map((mRow) => (
                   <td
                     key={mRow.monthIndex}
-                    className="px-2 py-2 text-right tabular text-[#475569] whitespace-nowrap"
+                    className="px-2 py-2 text-right tabular text-[#475569] dark:text-[#94A3B8] whitespace-nowrap"
                   >
                     {formatGridCellNumber(mRow.netVatDkk, currency, eurRate, {
                       signed: true,
                     })}
                   </td>
                 ))}
-                <td className="sticky right-0 z-10 bg-[#F8FAFC] px-4 py-2 text-right font-semibold tabular text-[#4338CA] whitespace-nowrap border-l border-[#E2E8F0]">
+                <td className="sticky right-0 z-10 bg-[#F8FAFC] dark:bg-[#0F172A] px-4 py-2 text-right font-semibold tabular text-[#4338CA] dark:text-[#93A8E8] whitespace-nowrap border-l border-[#E2E8F0] dark:border-[#1E293B]">
                   {formatMoney(summary.totalNetVatDkk, currency, {
                     eurRate,
                     signed: true,
@@ -3137,7 +3137,7 @@ export const AnnualMatrixWidget: React.FC<AnnualMatrixWidgetProps> = ({
       </div>
 
       {/* Subtle footer switch back to Simplified overview */}
-      <div className="no-print px-5 py-2.5 bg-[#F8FAFC] border-t border-[#E2E8F0] flex flex-wrap items-center justify-between gap-2 text-[11.5px] text-[#64748B]">
+      <div className="no-print px-5 py-2.5 bg-[#F8FAFC] dark:bg-[#0F172A] border-t border-[#E2E8F0] dark:border-[#1E293B] flex flex-wrap items-center justify-between gap-2 text-[11.5px] text-[#64748B] dark:text-[#94A3B8]">
         <span className="tabular">
           {incomeItemCount}{' '}
           {da
@@ -3179,7 +3179,7 @@ export const AnnualMatrixWidget: React.FC<AnnualMatrixWidgetProps> = ({
         <button
           type="button"
           onClick={() => onChangeViewMode('simplified')}
-          className="inline-flex items-center gap-1 font-medium text-[#475569] hover:text-[#111C28] underline-offset-2 hover:underline transition-colors whitespace-nowrap"
+          className="inline-flex items-center gap-1 font-medium text-[#475569] dark:text-[#94A3B8] hover:text-[#111C28] dark:hover:text-[#F1F5F9] underline-offset-2 hover:underline transition-colors whitespace-nowrap"
         >
           <ArrowLeft className="w-3 h-3 shrink-0" />
           <span>{t(language, 'matrixSwitchSimplified')}</span>

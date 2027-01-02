@@ -682,7 +682,7 @@ export const LocalAnalystDrawer: React.FC<LocalAnalystDrawerProps> = ({
             exit={{ opacity: 0 }}
             transition={{ duration: 0.16 }}
             onClick={onClose}
-            className="fixed inset-0 bg-[#0F172A]/10"
+            className="fixed inset-0 bg-[#0F172A]/10 dark:bg-black/40"
           />
 
           {/* Right Slide-Over Panel */}
@@ -691,16 +691,16 @@ export const LocalAnalystDrawer: React.FC<LocalAnalystDrawerProps> = ({
             animate={{ x: 0, opacity: 1 }}
             exit={{ x: 40, opacity: 0.9 }}
             transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
-            className="relative z-10 w-full max-w-[520px] h-full bg-[#FFFFFF] border-l border-[#E2E8F0] shadow-[-8px_0_24px_rgba(15,23,42,0.08)] flex flex-col"
+            className="relative z-10 w-full max-w-[520px] h-full bg-[#FFFFFF] dark:bg-[#111827] border-l border-[#E2E8F0] dark:border-[#1E293B] shadow-[-8px_0_24px_rgba(15,23,42,0.08)] flex flex-col"
           >
             {/* Header with strict local privacy assurance */}
-            <div className="px-5 py-4 border-b border-[#E2E8F0] bg-[#FFFFFF] shrink-0">
+            <div className="px-5 py-4 border-b border-[#E2E8F0] dark:border-[#1E293B] bg-[#FFFFFF] dark:bg-[#111827] shrink-0">
               <div className="flex items-start justify-between gap-3">
                 <div className="min-w-0">
-                  <h2 className="text-[15px] font-semibold tracking-[-0.01em] text-[#0F172A]">
+                  <h2 className="text-[15px] font-semibold tracking-[-0.01em] text-[#0F172A] dark:text-[#F1F5F9]">
                     {da ? 'Budgetassistent' : 'Budget Assistant'}
                   </h2>
-                  <div className="mt-1 flex items-center gap-1.5 text-[12px] font-medium text-[#059669]">
+                  <div className="mt-1 flex items-center gap-1.5 text-[12px] font-medium text-[#059669] dark:text-[#34D399]">
                     <ShieldCheck className="w-3.5 h-3.5 shrink-0" />
                     <span>
                       {da
@@ -713,16 +713,16 @@ export const LocalAnalystDrawer: React.FC<LocalAnalystDrawerProps> = ({
                   type="button"
                   onClick={onClose}
                   aria-label={da ? 'Luk budgetassistent' : 'Close budget assistant'}
-                  className="h-8 w-8 inline-flex items-center justify-center rounded-md border border-[#E2E8F0] text-[#475569] hover:text-[#0F172A] hover:bg-[#F8FAFC] transition-colors shrink-0"
+                  className="h-8 w-8 inline-flex items-center justify-center rounded-md border border-[#E2E8F0] dark:border-[#1E293B] text-[#475569] dark:text-[#94A3B8] hover:text-[#0F172A] dark:hover:text-[#F1F5F9] hover:bg-[#F8FAFC] dark:hover:bg-[#1E293B]/70 transition-colors shrink-0"
                 >
                   <X className="w-4 h-4" />
                 </button>
               </div>
 
               {/* Active Budget Context + Clickable Active Assistant Mode Pill */}
-              <div className="mt-3 pt-2.5 border-t border-[#F1F5F9] flex flex-wrap items-center justify-between gap-2 text-[11px]">
-                <div className="flex items-center gap-1.5 text-[#64748B] min-w-0">
-                  <span className="font-medium text-[#0F172A] truncate max-w-[165px]">
+              <div className="mt-3 pt-2.5 border-t border-[#F1F5F9] dark:border-[#1E293B] flex flex-wrap items-center justify-between gap-2 text-[11px]">
+                <div className="flex items-center gap-1.5 text-[#64748B] dark:text-[#94A3B8] min-w-0">
+                  <span className="font-medium text-[#0F172A] dark:text-[#F1F5F9] truncate max-w-[165px]">
                     {workspace.workspaceName}
                   </span>
                   <span aria-hidden="true">·</span>
@@ -741,10 +741,10 @@ export const LocalAnalystDrawer: React.FC<LocalAnalystDrawerProps> = ({
                   }
                   className={`inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md border text-[11px] font-medium transition-colors whitespace-nowrap ${
                     activeLlmName
-                      ? 'border-[#A7F3D0] bg-[#ECFDF5] text-[#065F46] hover:bg-[#D1FAE5]/70'
+                      ? 'border-[#A7F3D0] dark:border-[#14533E] bg-[#ECFDF5] dark:bg-[#052E23]/60 text-[#065F46] dark:text-[#34D399] hover:bg-[#D1FAE5]/70 dark:hover:bg-[#0B3D2E]/70'
                       : settingsOpen
-                      ? 'border-[#0F172A] bg-[#F8FAFC] text-[#0F172A]'
-                      : 'border-[#E2E8F0] bg-[#F8FAFC] text-[#334155] hover:border-[#CBD5E1] hover:text-[#0F172A]'
+                      ? 'border-[#0F172A] dark:border-[#94A3B8] bg-[#F8FAFC] dark:bg-[#0F172A] text-[#0F172A] dark:text-[#F1F5F9]'
+                      : 'border-[#E2E8F0] dark:border-[#1E293B] bg-[#F8FAFC] dark:bg-[#0F172A] text-[#334155] dark:text-[#CBD5E1] hover:border-[#CBD5E1] dark:hover:border-[#475569] hover:text-[#0F172A] dark:hover:text-[#F1F5F9]'
                   }`}
                 >
                   <Settings className="w-3 h-3 shrink-0" />
@@ -764,28 +764,28 @@ export const LocalAnalystDrawer: React.FC<LocalAnalystDrawerProps> = ({
             {settingsOpen ? (
               <>
                 {/* Plain-Language AI Settings View */}
-                <div className="flex-1 overflow-y-auto px-5 py-4 space-y-4 bg-[#F8FAFC]">
+                <div className="flex-1 overflow-y-auto px-5 py-4 space-y-4 bg-[#F8FAFC] dark:bg-[#0B1120]">
                   <div className="flex items-center justify-between gap-2">
                     <button
                       type="button"
                       onClick={() => setSettingsOpen(false)}
-                      className="inline-flex items-center gap-1.5 text-[12px] font-medium text-[#475569] hover:text-[#0F172A] transition-colors"
+                      className="inline-flex items-center gap-1.5 text-[12px] font-medium text-[#475569] dark:text-[#94A3B8] hover:text-[#0F172A] dark:hover:text-[#F1F5F9] transition-colors"
                     >
                       <ArrowLeft className="w-3.5 h-3.5" />
                       <span>
                         {da ? 'Tilbage til assistent' : 'Back to assistant'}
                       </span>
                     </button>
-                    <span className="text-[11px] text-[#64748B]">
+                    <span className="text-[11px] text-[#64748B] dark:text-[#94A3B8]">
                       {da ? '100% lokalt på din enhed' : '100% on your device'}
                     </span>
                   </div>
 
                   <div>
-                    <h3 className="text-[14px] font-semibold text-[#0F172A]">
+                    <h3 className="text-[14px] font-semibold text-[#0F172A] dark:text-[#F1F5F9]">
                       {da ? 'AI-indstillinger' : 'AI Settings'}
                     </h3>
-                    <p className="mt-1 text-[12px] text-[#475569] leading-relaxed">
+                    <p className="mt-1 text-[12px] text-[#475569] dark:text-[#94A3B8] leading-relaxed">
                       {da
                         ? 'Vælg hvordan Budgetassistenten skal hjælpe dig. Begge muligheder holder dine budgettal privat på din egen enhed.'
                         : 'Choose how the Budget Assistant helps you. Both options keep your budget numbers private on your own device.'}
@@ -803,10 +803,10 @@ export const LocalAnalystDrawer: React.FC<LocalAnalystDrawerProps> = ({
                         setEngineMode('deterministic');
                       }
                     }}
-                    className={`p-4 rounded-lg border bg-[#FFFFFF] transition-colors cursor-pointer ${
+                    className={`p-4 rounded-lg border bg-[#FFFFFF] dark:bg-[#111827] transition-colors cursor-pointer ${
                       engineMode === 'deterministic'
-                        ? 'border-[#0F172A]'
-                        : 'border-[#E2E8F0] hover:border-[#CBD5E1]'
+                        ? 'border-[#0F172A] dark:border-[#94A3B8]'
+                        : 'border-[#E2E8F0] dark:border-[#1E293B] hover:border-[#CBD5E1] dark:hover:border-[#475569]'
                     }`}
                   >
                     <div className="flex items-start justify-between gap-3">
@@ -815,26 +815,26 @@ export const LocalAnalystDrawer: React.FC<LocalAnalystDrawerProps> = ({
                           aria-hidden="true"
                           className={`mt-0.5 h-4 w-4 rounded-full border flex items-center justify-center shrink-0 ${
                             engineMode === 'deterministic'
-                              ? 'border-[#0F172A] bg-[#0F172A]'
-                              : 'border-[#CBD5E1] bg-[#FFFFFF]'
+                              ? 'border-[#0F172A] dark:border-[#94A3B8] bg-[#0F172A] dark:bg-[#F1F5F9] dark:text-[#0B1120]'
+                              : 'border-[#CBD5E1] dark:border-[#334155] bg-[#FFFFFF] dark:bg-[#111827]'
                           }`}
                         >
                           {engineMode === 'deterministic' && (
-                            <span className="h-1.5 w-1.5 rounded-full bg-[#FFFFFF]" />
+                            <span className="h-1.5 w-1.5 rounded-full bg-[#FFFFFF] dark:bg-[#111827]" />
                           )}
                         </span>
                         <div>
                           <div className="flex flex-wrap items-center gap-2">
-                            <span className="text-[13px] font-semibold text-[#0F172A]">
+                            <span className="text-[13px] font-semibold text-[#0F172A] dark:text-[#F1F5F9]">
                               {da
                                 ? 'Hurtig lokal beregning (Standard)'
                                 : 'Fast local calculation (Default)'}
                             </span>
-                            <span className="text-[10.5px] font-medium text-[#059669]">
+                            <span className="text-[10.5px] font-medium text-[#059669] dark:text-[#34D399]">
                               · {da ? 'Anbefalet' : 'Recommended'}
                             </span>
                           </div>
-                          <p className="mt-1 text-[12px] text-[#475569] leading-relaxed">
+                          <p className="mt-1 text-[12px] text-[#475569] dark:text-[#94A3B8] leading-relaxed">
                             {da
                               ? 'Anbefalet til præcis og gennemskuelig budgetanalyse uden download. Forklarer grundlag, beregning og næste skridt direkte ud fra dine tal.'
                               : 'Recommended for accurate, transparent budget analysis with zero download. Explains rationale, exact formula, and next steps directly from your numbers.'}
@@ -842,7 +842,7 @@ export const LocalAnalystDrawer: React.FC<LocalAnalystDrawerProps> = ({
                         </div>
                       </div>
                       {engineMode === 'deterministic' && (
-                        <span className="text-[11px] font-medium text-[#059669] whitespace-nowrap shrink-0">
+                        <span className="text-[11px] font-medium text-[#059669] dark:text-[#34D399] whitespace-nowrap shrink-0">
                           {da ? 'Aktiv' : 'Active'}
                         </span>
                       )}
@@ -851,10 +851,10 @@ export const LocalAnalystDrawer: React.FC<LocalAnalystDrawerProps> = ({
 
                   {/* Option 2: Enhanced Local AI (Optional) */}
                   <div
-                    className={`p-4 rounded-lg border bg-[#FFFFFF] space-y-3.5 transition-colors overflow-hidden min-w-0 ${
+                    className={`p-4 rounded-lg border bg-[#FFFFFF] dark:bg-[#111827] space-y-3.5 transition-colors overflow-hidden min-w-0 ${
                       isEnhancedSelected
-                        ? 'border-[#0F172A]'
-                        : 'border-[#E2E8F0] hover:border-[#CBD5E1]'
+                        ? 'border-[#0F172A] dark:border-[#94A3B8]'
+                        : 'border-[#E2E8F0] dark:border-[#1E293B] hover:border-[#CBD5E1] dark:hover:border-[#475569]'
                     }`}
                   >
                     <div
@@ -878,17 +878,17 @@ export const LocalAnalystDrawer: React.FC<LocalAnalystDrawerProps> = ({
                           aria-hidden="true"
                           className={`mt-0.5 h-4 w-4 rounded-full border flex items-center justify-center shrink-0 ${
                             isEnhancedSelected
-                              ? 'border-[#0F172A] bg-[#0F172A]'
-                              : 'border-[#CBD5E1] bg-[#FFFFFF]'
+                              ? 'border-[#0F172A] dark:border-[#94A3B8] bg-[#0F172A] dark:bg-[#F1F5F9] dark:text-[#0B1120]'
+                              : 'border-[#CBD5E1] dark:border-[#334155] bg-[#FFFFFF] dark:bg-[#111827]'
                           }`}
                         >
                           {isEnhancedSelected && (
-                            <span className="h-1.5 w-1.5 rounded-full bg-[#FFFFFF]" />
+                            <span className="h-1.5 w-1.5 rounded-full bg-[#FFFFFF] dark:bg-[#111827]" />
                           )}
                         </span>
                         <div className="min-w-0">
                           <div className="flex flex-wrap items-center gap-2">
-                            <span className="text-[13px] font-semibold text-[#0F172A]">
+                            <span className="text-[13px] font-semibold text-[#0F172A] dark:text-[#F1F5F9]">
                               {da
                                 ? 'Udvidet lokal AI (Valgfri)'
                                 : 'Enhanced local AI (Optional)'}
@@ -896,10 +896,10 @@ export const LocalAnalystDrawer: React.FC<LocalAnalystDrawerProps> = ({
                             <span
                               className={`inline-flex items-center px-2 py-0.5 rounded-md border text-[11px] font-medium whitespace-nowrap ${
                                 selectedWebLlmMeta.notRecommendedForDanish
-                                  ? 'border-[#FDE68A] bg-[#FFFBEB] text-[#B45309]'
+                                  ? 'border-[#FDE68A] dark:border-[#6B4214] bg-[#FFFBEB] dark:bg-[#38230A]/55 text-[#B45309] dark:text-[#FBBF24]'
                                   : selectedWebLlmMeta.recommended
-                                  ? 'border-[#A7F3D0] bg-[#ECFDF5] text-[#065F46]'
-                                  : 'border-[#CBD5E1] bg-[#F8FAFC] text-[#334155]'
+                                  ? 'border-[#A7F3D0] dark:border-[#14533E] bg-[#ECFDF5] dark:bg-[#052E23]/60 text-[#065F46] dark:text-[#34D399]'
+                                  : 'border-[#CBD5E1] dark:border-[#334155] bg-[#F8FAFC] dark:bg-[#0F172A] text-[#334155] dark:text-[#CBD5E1]'
                               }`}
                             >
                               {da
@@ -907,7 +907,7 @@ export const LocalAnalystDrawer: React.FC<LocalAnalystDrawerProps> = ({
                                 : selectedWebLlmMeta.badgeEn}
                             </span>
                           </div>
-                          <p className="mt-1 text-[12px] text-[#475569] leading-relaxed">
+                          <p className="mt-1 text-[12px] text-[#475569] dark:text-[#94A3B8] leading-relaxed">
                             {da
                               ? 'Valgfri lokal sprogmodel, der opsummerer dine beregnede forslag direkte på din enhed uden at sende budgetdata til eksterne servere.'
                               : 'Optional local language model that summarizes your calculated proposals directly on your device without sending budget data to external servers.'}
@@ -919,12 +919,12 @@ export const LocalAnalystDrawer: React.FC<LocalAnalystDrawerProps> = ({
                       <span
                         className={`text-[11px] font-medium whitespace-nowrap shrink-0 tabular ${
                           webLlmLoading
-                            ? 'text-[#334155]'
+                            ? 'text-[#334155] dark:text-[#CBD5E1]'
                             : isEnhancedSelected && isEnhancedReady
-                            ? 'text-[#059669]'
+                            ? 'text-[#059669] dark:text-[#34D399]'
                             : isSelectedModelDownloaded || ollamaStatus === 'connected'
-                            ? 'text-[#059669]'
-                            : 'text-[#64748B]'
+                            ? 'text-[#059669] dark:text-[#34D399]'
+                            : 'text-[#64748B] dark:text-[#94A3B8]'
                         }`}
                       >
                         {webLlmLoading
@@ -950,31 +950,31 @@ export const LocalAnalystDrawer: React.FC<LocalAnalystDrawerProps> = ({
                       {webGpuAvailable ? (
                         <>
                           {/* Installed / Model identity bar */}
-                          <div className="flex flex-wrap items-center justify-between gap-2 px-3 py-2 rounded-md bg-[#F8FAFC] border border-[#E2E8F0]">
+                          <div className="flex flex-wrap items-center justify-between gap-2 px-3 py-2 rounded-md bg-[#F8FAFC] dark:bg-[#0F172A] border border-[#E2E8F0] dark:border-[#1E293B]">
                             <div className="flex items-center gap-2 min-w-0">
-                              <span className="text-[12px] font-semibold text-[#0F172A] whitespace-nowrap">
+                              <span className="text-[12px] font-semibold text-[#0F172A] dark:text-[#F1F5F9] whitespace-nowrap">
                                 {selectedWebLlmMeta.shortName}
                               </span>
-                              <span className="text-[11px] text-[#64748B] tabular whitespace-nowrap">
+                              <span className="text-[11px] text-[#64748B] dark:text-[#94A3B8] tabular whitespace-nowrap">
                                 {selectedModelSizeLabel}
                               </span>
                             </div>
 
                             {webLlmLoading ? (
-                              <span className="inline-flex items-center px-2 py-0.5 rounded-md border border-[#CBD5E1] bg-[#FFFFFF] text-[11px] font-medium text-[#334155] whitespace-nowrap tabular">
+                              <span className="inline-flex items-center px-2 py-0.5 rounded-md border border-[#CBD5E1] dark:border-[#334155] bg-[#FFFFFF] dark:bg-[#111827] text-[11px] font-medium text-[#334155] dark:text-[#CBD5E1] whitespace-nowrap tabular">
                                 {da
                                   ? `Henter ${selectedWebLlmMeta.shortName}…`
                                   : `Downloading ${selectedWebLlmMeta.shortName}…`}
                               </span>
                             ) : isSelectedModelDownloaded ? (
-                              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md border border-[#A7F3D0] bg-[#ECFDF5] text-[11px] font-medium text-[#065F46] whitespace-nowrap">
+                              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md border border-[#A7F3D0] dark:border-[#14533E] bg-[#ECFDF5] dark:bg-[#052E23]/60 text-[11px] font-medium text-[#065F46] dark:text-[#34D399] whitespace-nowrap">
                                 <Check className="w-3 h-3 shrink-0" />
                                 <span>
                                   {da ? 'Hentet på enhed' : 'Cached on device'}
                                 </span>
                               </span>
                             ) : (
-                              <span className="inline-flex items-center px-2 py-0.5 rounded-md border border-[#E2E8F0] bg-[#FFFFFF] text-[11px] font-medium text-[#64748B] whitespace-nowrap">
+                              <span className="inline-flex items-center px-2 py-0.5 rounded-md border border-[#E2E8F0] dark:border-[#1E293B] bg-[#FFFFFF] dark:bg-[#111827] text-[11px] font-medium text-[#64748B] dark:text-[#94A3B8] whitespace-nowrap">
                                 {da ? 'Ikke hentet' : 'Not downloaded'}
                               </span>
                             )}
@@ -987,7 +987,7 @@ export const LocalAnalystDrawer: React.FC<LocalAnalystDrawerProps> = ({
                               value={selectedWebLlmModel}
                               onChange={(e) => setSelectedWebLlmModel(e.target.value)}
                               disabled={webLlmLoading || webLlmDeleting}
-                              className="w-full h-9 px-2.5 text-[12px] bg-[#FFFFFF] border border-[#CBD5E1] rounded-md text-[#0F172A]"
+                              className="w-full h-9 px-2.5 text-[12px] bg-[#FFFFFF] dark:bg-[#111827] border border-[#CBD5E1] dark:border-[#334155] rounded-md text-[#0F172A] dark:text-[#F1F5F9]"
                             >
                               {WEBLLM_MODELS.map((m) => {
                                 const cached =
@@ -1018,7 +1018,7 @@ export const LocalAnalystDrawer: React.FC<LocalAnalystDrawerProps> = ({
                                     type="button"
                                     onClick={handleLoadWebLlm}
                                     disabled={webLlmLoading || webLlmDeleting}
-                                    className="h-8 px-3 inline-flex items-center justify-center gap-1.5 rounded-md bg-[#0F172A] text-[12px] font-medium text-[#FFFFFF] hover:bg-[#1E293B] disabled:opacity-45 whitespace-nowrap shrink-0"
+                                    className="h-8 px-3 inline-flex items-center justify-center gap-1.5 rounded-md bg-[#0F172A] dark:bg-[#F1F5F9] dark:text-[#0B1120] text-[12px] font-medium text-[#FFFFFF] hover:bg-[#1E293B] dark:hover:bg-[#E2E8F0] disabled:opacity-45 whitespace-nowrap shrink-0"
                                   >
                                     <Check className="w-3.5 h-3.5 shrink-0" />
                                     <span>
@@ -1037,7 +1037,7 @@ export const LocalAnalystDrawer: React.FC<LocalAnalystDrawerProps> = ({
                                   type="button"
                                   onClick={handleDeleteWebLlmCache}
                                   disabled={webLlmLoading || webLlmDeleting}
-                                  className="h-8 px-3 rounded-md border border-[#E2E8F0] bg-[#FFFFFF] text-[12px] font-medium text-[#475569] hover:text-[#0F172A] hover:bg-[#F8FAFC] disabled:opacity-45 whitespace-nowrap shrink-0"
+                                  className="h-8 px-3 rounded-md border border-[#E2E8F0] dark:border-[#1E293B] bg-[#FFFFFF] dark:bg-[#111827] text-[12px] font-medium text-[#475569] dark:text-[#94A3B8] hover:text-[#0F172A] dark:hover:text-[#F1F5F9] hover:bg-[#F8FAFC] dark:hover:bg-[#1E293B]/70 disabled:opacity-45 whitespace-nowrap shrink-0"
                                 >
                                   {webLlmDeleting
                                     ? da
@@ -1053,7 +1053,7 @@ export const LocalAnalystDrawer: React.FC<LocalAnalystDrawerProps> = ({
                                 type="button"
                                 onClick={handleLoadWebLlm}
                                 disabled={webLlmLoading}
-                                className="h-8 px-3 inline-flex items-center justify-center gap-1.5 rounded-md bg-[#0F172A] text-[12px] font-medium text-[#FFFFFF] hover:bg-[#1E293B] disabled:opacity-45 whitespace-nowrap shrink-0"
+                                className="h-8 px-3 inline-flex items-center justify-center gap-1.5 rounded-md bg-[#0F172A] dark:bg-[#F1F5F9] dark:text-[#0B1120] text-[12px] font-medium text-[#FFFFFF] hover:bg-[#1E293B] dark:hover:bg-[#E2E8F0] disabled:opacity-45 whitespace-nowrap shrink-0"
                               >
                                 <Download className="w-3.5 h-3.5 shrink-0" />
                                 <span>
@@ -1073,8 +1073,8 @@ export const LocalAnalystDrawer: React.FC<LocalAnalystDrawerProps> = ({
                             <p
                               className={`text-[11px] leading-relaxed ${
                                 selectedWebLlmMeta.notRecommendedForDanish
-                                  ? 'text-[#B45309] bg-[#FFFBEB] border border-[#FDE68A] rounded px-2.5 py-1.5'
-                                  : 'text-[#64748B]'
+                                  ? 'text-[#B45309] dark:text-[#FBBF24] bg-[#FFFBEB] dark:bg-[#38230A]/55 border border-[#FDE68A] dark:border-[#6B4214] rounded px-2.5 py-1.5'
+                                  : 'text-[#64748B] dark:text-[#94A3B8]'
                               }`}
                             >
                               {da ? selectedWebLlmMeta.noteDa : selectedWebLlmMeta.noteEn}
@@ -1082,20 +1082,20 @@ export const LocalAnalystDrawer: React.FC<LocalAnalystDrawerProps> = ({
                           )}
 
                           {webLlmLoading && webLlmProgress && (
-                            <div className="p-2.5 rounded-md bg-[#F8FAFC] border border-[#E2E8F0] space-y-1.5">
+                            <div className="p-2.5 rounded-md bg-[#F8FAFC] dark:bg-[#0F172A] border border-[#E2E8F0] dark:border-[#1E293B] space-y-1.5">
                               <div className="flex items-center justify-between gap-2 text-[11px]">
-                                <span className="font-medium text-[#0F172A] truncate">
+                                <span className="font-medium text-[#0F172A] dark:text-[#F1F5F9] truncate">
                                   {da
                                     ? `Henter ${selectedWebLlmMeta.shortName}…`
                                     : `Downloading ${selectedWebLlmMeta.shortName}…`}
                                 </span>
-                                <span className="tabular font-semibold text-[#0F172A] shrink-0">
+                                <span className="tabular font-semibold text-[#0F172A] dark:text-[#F1F5F9] shrink-0">
                                   {Math.round(webLlmProgress.progress * 100)}%
                                 </span>
                               </div>
-                              <div className="h-1.5 w-full bg-[#E2E8F0] rounded-sm overflow-hidden">
+                              <div className="h-1.5 w-full bg-[#E2E8F0] dark:bg-[#1E293B] rounded-sm overflow-hidden">
                                 <div
-                                  className="h-full bg-[#0F172A] transition-all duration-150"
+                                  className="h-full bg-[#0F172A] dark:bg-[#F1F5F9] dark:text-[#0B1120] transition-all duration-150"
                                   style={{
                                     width: `${Math.round(
                                       webLlmProgress.progress * 100
@@ -1104,7 +1104,7 @@ export const LocalAnalystDrawer: React.FC<LocalAnalystDrawerProps> = ({
                                 />
                               </div>
                               {webLlmProgress.text && (
-                                <p className="text-[10.5px] text-[#64748B] truncate">
+                                <p className="text-[10.5px] text-[#64748B] dark:text-[#94A3B8] truncate">
                                   {webLlmProgress.text}
                                 </p>
                               )}
@@ -1112,7 +1112,7 @@ export const LocalAnalystDrawer: React.FC<LocalAnalystDrawerProps> = ({
                           )}
 
                           {isSelectedModelDownloaded && !webLlmLoading && (
-                            <div className="text-[11px] text-[#059669] flex items-center gap-1.5">
+                            <div className="text-[11px] text-[#059669] dark:text-[#34D399] flex items-center gap-1.5">
                               <Check className="w-3.5 h-3.5 shrink-0" />
                               <span>
                                 {isSelectedModelLoaded && engineMode === 'webllm'
@@ -1127,7 +1127,7 @@ export const LocalAnalystDrawer: React.FC<LocalAnalystDrawerProps> = ({
                           )}
                         </>
                       ) : (
-                        <p className="text-[11px] text-[#64748B] leading-relaxed">
+                        <p className="text-[11px] text-[#64748B] dark:text-[#94A3B8] leading-relaxed">
                           {da
                             ? 'Denne browser understøtter ikke direkte download af lokal AI-model. Brug "Hurtig lokal beregning" ovenfor, eller tilslut en egen lokal adresse under Avanceret.'
                             : 'This browser does not support direct in-browser AI downloads. Use "Fast local calculation" above, or connect a custom local address under Advanced.'}
@@ -1135,18 +1135,18 @@ export const LocalAnalystDrawer: React.FC<LocalAnalystDrawerProps> = ({
                       )}
 
                       {webLlmError && (
-                        <div className="text-[11px] text-[#BE123C] bg-[#FFF1F2] border border-[#FECDD3] rounded px-2.5 py-1.5">
+                        <div className="text-[11px] text-[#BE123C] dark:text-[#FB7185] bg-[#FFF1F2] dark:bg-[#3B111C]/55 border border-[#FECDD3] dark:border-[#6B1D30] rounded px-2.5 py-1.5">
                           {webLlmError}
                         </div>
                       )}
 
                       {/* Collapsed Advanced Toggle for Custom Local Address (Ollama) */}
-                      <div className="pt-2 border-t border-[#F1F5F9]">
+                      <div className="pt-2 border-t border-[#F1F5F9] dark:border-[#1E293B]">
                         <div className="flex flex-wrap items-center justify-between gap-2">
                           <button
                             type="button"
                             onClick={() => setAdvancedOllamaOpen((o) => !o)}
-                            className="inline-flex items-center gap-1.5 text-[11px] font-medium text-[#475569] hover:text-[#0F172A] transition-colors"
+                            className="inline-flex items-center gap-1.5 text-[11px] font-medium text-[#475569] dark:text-[#94A3B8] hover:text-[#0F172A] dark:hover:text-[#F1F5F9] transition-colors"
                           >
                             {advancedOllamaOpen ? (
                               <ChevronUp className="w-3.5 h-3.5 shrink-0" />
@@ -1160,7 +1160,7 @@ export const LocalAnalystDrawer: React.FC<LocalAnalystDrawerProps> = ({
                             </span>
                           </button>
                           {ollamaStatus === 'connected' && (
-                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded border border-[#A7F3D0] bg-[#ECFDF5] text-[10.5px] font-medium text-[#065F46] tabular whitespace-nowrap">
+                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded border border-[#A7F3D0] dark:border-[#14533E] bg-[#ECFDF5] dark:bg-[#052E23]/60 text-[10.5px] font-medium text-[#065F46] dark:text-[#34D399] tabular whitespace-nowrap">
                               <Check className="w-3 h-3 shrink-0" />
                               <span>
                                 {da
@@ -1176,8 +1176,8 @@ export const LocalAnalystDrawer: React.FC<LocalAnalystDrawerProps> = ({
                         </div>
 
                         {advancedOllamaOpen && (
-                          <div className="mt-2.5 p-3 rounded-md bg-[#F8FAFC] border border-[#E2E8F0] space-y-3">
-                            <p className="text-[11px] text-[#475569] leading-relaxed">
+                          <div className="mt-2.5 p-3 rounded-md bg-[#F8FAFC] dark:bg-[#0F172A] border border-[#E2E8F0] dark:border-[#1E293B] space-y-3">
+                            <p className="text-[11px] text-[#475569] dark:text-[#94A3B8] leading-relaxed">
                               {da
                                 ? 'Forbind direkte til en lokal Ollama-instans på din egen computer. Dine budgettal sendes udelukkende til localhost.'
                                 : 'Connect directly to a local Ollama instance on your own computer. Your budget figures stay strictly on localhost.'}
@@ -1187,7 +1187,7 @@ export const LocalAnalystDrawer: React.FC<LocalAnalystDrawerProps> = ({
                             <div className="space-y-1.5">
                               <label
                                 htmlFor="ollama-url-input"
-                                className="block text-[11px] font-medium text-[#475569]"
+                                className="block text-[11px] font-medium text-[#475569] dark:text-[#94A3B8]"
                               >
                                 {da ? 'Lokal Ollama-adresse' : 'Local Ollama endpoint'}
                               </label>
@@ -1208,15 +1208,15 @@ export const LocalAnalystDrawer: React.FC<LocalAnalystDrawerProps> = ({
                                     }
                                   }}
                                   placeholder={DEFAULT_OLLAMA_URL}
-                                  className="flex-1 min-w-0 h-8 px-2.5 text-[12px] bg-[#FFFFFF] border border-[#CBD5E1] rounded-md text-[#0F172A] tabular focus:outline-none focus:border-[#0F172A]"
+                                  className="flex-1 min-w-0 h-8 px-2.5 text-[12px] bg-[#FFFFFF] dark:bg-[#111827] border border-[#CBD5E1] dark:border-[#334155] rounded-md text-[#0F172A] dark:text-[#F1F5F9] tabular focus:outline-none focus:border-[#0F172A] dark:focus:border-[#93A8E8]"
                                 />
                                 <button
                                   type="button"
                                   onClick={handleTestOllama}
                                   disabled={ollamaStatus === 'testing'}
-                                  className="h-8 px-3 inline-flex items-center justify-center gap-1.5 rounded-md border border-[#CBD5E1] bg-[#FFFFFF] text-[12px] font-medium text-[#0F172A] hover:bg-[#F1F5F9] disabled:opacity-55 transition-colors whitespace-nowrap shrink-0"
+                                  className="h-8 px-3 inline-flex items-center justify-center gap-1.5 rounded-md border border-[#CBD5E1] dark:border-[#334155] bg-[#FFFFFF] dark:bg-[#111827] text-[12px] font-medium text-[#0F172A] dark:text-[#F1F5F9] hover:bg-[#F1F5F9] dark:hover:bg-[#1E293B] disabled:opacity-55 transition-colors whitespace-nowrap shrink-0"
                                 >
-                                  <Server className="w-3.5 h-3.5 text-[#475569] shrink-0" />
+                                  <Server className="w-3.5 h-3.5 text-[#475569] dark:text-[#94A3B8] shrink-0" />
                                   <span>
                                     {ollamaStatus === 'testing'
                                       ? da
@@ -1234,7 +1234,7 @@ export const LocalAnalystDrawer: React.FC<LocalAnalystDrawerProps> = ({
                             {ollamaStatus === 'connected' && (
                               <div className="space-y-2.5 pt-1">
                                 <div className="flex flex-wrap items-center justify-between gap-2">
-                                  <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md border border-[#A7F3D0] bg-[#ECFDF5] text-[11px] font-medium text-[#065F46] tabular">
+                                  <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md border border-[#A7F3D0] dark:border-[#14533E] bg-[#ECFDF5] dark:bg-[#052E23]/60 text-[11px] font-medium text-[#065F46] dark:text-[#34D399] tabular">
                                     <Check className="w-3.5 h-3.5 shrink-0" />
                                     <span>
                                       {da
@@ -1253,14 +1253,14 @@ export const LocalAnalystDrawer: React.FC<LocalAnalystDrawerProps> = ({
 
                                   {ollamaModels.length > 0 && (
                                     engineMode === 'ollama' ? (
-                                      <span className="inline-flex items-center px-2 py-0.5 rounded border border-[#A7F3D0] bg-[#FFFFFF] text-[10.5px] font-medium text-[#065F46]">
+                                      <span className="inline-flex items-center px-2 py-0.5 rounded border border-[#A7F3D0] dark:border-[#14533E] bg-[#FFFFFF] dark:bg-[#111827] text-[10.5px] font-medium text-[#065F46] dark:text-[#34D399]">
                                         {da ? 'Aktiv' : 'Active'}
                                       </span>
                                     ) : (
                                       <button
                                         type="button"
                                         onClick={() => setEngineMode('ollama')}
-                                        className="h-7 px-2.5 inline-flex items-center rounded-md border border-[#CBD5E1] bg-[#FFFFFF] text-[11px] font-medium text-[#0F172A] hover:bg-[#F1F5F9] transition-colors whitespace-nowrap"
+                                        className="h-7 px-2.5 inline-flex items-center rounded-md border border-[#CBD5E1] dark:border-[#334155] bg-[#FFFFFF] dark:bg-[#111827] text-[11px] font-medium text-[#0F172A] dark:text-[#F1F5F9] hover:bg-[#F1F5F9] dark:hover:bg-[#1E293B] transition-colors whitespace-nowrap"
                                       >
                                         {da ? 'Brug Ollama-model' : 'Use Ollama model'}
                                       </button>
@@ -1272,7 +1272,7 @@ export const LocalAnalystDrawer: React.FC<LocalAnalystDrawerProps> = ({
                                   <div className="space-y-1">
                                     <label
                                       htmlFor="ollama-model-select"
-                                      className="block text-[11px] font-medium text-[#475569]"
+                                      className="block text-[11px] font-medium text-[#475569] dark:text-[#94A3B8]"
                                     >
                                       {da ? 'Installeret model' : 'Installed model'}
                                     </label>
@@ -1283,7 +1283,7 @@ export const LocalAnalystDrawer: React.FC<LocalAnalystDrawerProps> = ({
                                         setOllamaModel(e.target.value);
                                         setEngineMode('ollama');
                                       }}
-                                      className="w-full min-w-0 h-8 px-2.5 text-[12px] bg-[#FFFFFF] border border-[#CBD5E1] rounded-md text-[#0F172A] focus:outline-none focus:border-[#0F172A]"
+                                      className="w-full min-w-0 h-8 px-2.5 text-[12px] bg-[#FFFFFF] dark:bg-[#111827] border border-[#CBD5E1] dark:border-[#334155] rounded-md text-[#0F172A] dark:text-[#F1F5F9] focus:outline-none focus:border-[#0F172A] dark:focus:border-[#93A8E8]"
                                     >
                                       {ollamaModels.map((name) => (
                                         <option key={name} value={name}>
@@ -1293,13 +1293,13 @@ export const LocalAnalystDrawer: React.FC<LocalAnalystDrawerProps> = ({
                                     </select>
                                   </div>
                                 ) : (
-                                  <div className="p-2.5 rounded-md bg-[#FFFFFF] border border-[#E2E8F0] space-y-1.5 text-[11px] text-[#475569]">
+                                  <div className="p-2.5 rounded-md bg-[#FFFFFF] dark:bg-[#111827] border border-[#E2E8F0] dark:border-[#1E293B] space-y-1.5 text-[11px] text-[#475569] dark:text-[#94A3B8]">
                                     <p className="leading-relaxed">
                                       {da
                                         ? 'Ollama kører, men der er ingen modeller installeret endnu. Hent f.eks. en dansk-venlig model i terminalen og klik "Test forbindelse" igen:'
                                         : 'Ollama is running, but no models are installed yet. Pull a model in your terminal and click "Test connection" again:'}
                                     </p>
-                                    <code className="block px-2 py-1 rounded bg-[#F8FAFC] border border-[#E2E8F0] font-mono text-[11px] text-[#0F172A]">
+                                    <code className="block px-2 py-1 rounded bg-[#F8FAFC] dark:bg-[#0F172A] border border-[#E2E8F0] dark:border-[#1E293B] font-mono text-[11px] text-[#0F172A] dark:text-[#F1F5F9]">
                                       ollama pull gemma4:e2b
                                     </code>
                                   </div>
@@ -1309,23 +1309,23 @@ export const LocalAnalystDrawer: React.FC<LocalAnalystDrawerProps> = ({
 
                             {/* Clear inline failure guidance with CORS startup command */}
                             {ollamaStatus === 'error' && ollamaError && (
-                              <div className="p-2.5 rounded-md bg-[#FFF1F2] border border-[#FECDD3] space-y-2 text-[11px] text-[#9F1239]">
+                              <div className="p-2.5 rounded-md bg-[#FFF1F2] dark:bg-[#3B111C]/55 border border-[#FECDD3] dark:border-[#6B1D30] space-y-2 text-[11px] text-[#9F1239] dark:text-[#FB7185]">
                                 <p className="leading-relaxed">{ollamaError}</p>
                                 {(ollamaErrorKind === 'network_or_cors' ||
                                   ollamaErrorKind === 'timeout') && (
                                   <div className="space-y-1.5">
-                                    <div className="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded bg-[#FFFFFF] border border-[#FECDD3]">
-                                      <code className="font-mono text-[11px] text-[#0F172A] break-all select-all">
+                                    <div className="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded bg-[#FFFFFF] dark:bg-[#111827] border border-[#FECDD3] dark:border-[#6B1D30]">
+                                      <code className="font-mono text-[11px] text-[#0F172A] dark:text-[#F1F5F9] break-all select-all">
                                         {OLLAMA_CORS_COMMAND}
                                       </code>
                                       <button
                                         type="button"
                                         onClick={handleCopyCorsCommand}
-                                        className="inline-flex items-center gap-1 px-2 py-0.5 rounded border border-[#E2E8F0] bg-[#F8FAFC] text-[10.5px] font-medium text-[#334155] hover:text-[#0F172A] hover:bg-[#F1F5F9] whitespace-nowrap shrink-0"
+                                        className="inline-flex items-center gap-1 px-2 py-0.5 rounded border border-[#E2E8F0] dark:border-[#1E293B] bg-[#F8FAFC] dark:bg-[#0F172A] text-[10.5px] font-medium text-[#334155] dark:text-[#CBD5E1] hover:text-[#0F172A] dark:hover:text-[#F1F5F9] hover:bg-[#F1F5F9] dark:hover:bg-[#1E293B] whitespace-nowrap shrink-0"
                                       >
                                         {copiedCorsCmd ? (
                                           <>
-                                            <Check className="w-3 h-3 text-[#059669]" />
+                                            <Check className="w-3 h-3 text-[#059669] dark:text-[#34D399]" />
                                             <span>{da ? 'Kopieret' : 'Copied'}</span>
                                           </>
                                         ) : (
@@ -1336,7 +1336,7 @@ export const LocalAnalystDrawer: React.FC<LocalAnalystDrawerProps> = ({
                                         )}
                                       </button>
                                     </div>
-                                    <p className="text-[10.5px] text-[#881337] leading-relaxed">
+                                    <p className="text-[10.5px] text-[#881337] dark:text-[#FB7185] leading-relaxed">
                                       {da
                                         ? 'Browseren kræver CORS-tilladelse for at kalde localhost. Stop evt. en kørende Ollama-proces først, og start den med kommandoen ovenfor.'
                                         : 'Browsers require CORS headers to reach localhost. Quit any running Ollama instance first, then start it with the command above.'}
@@ -1346,7 +1346,7 @@ export const LocalAnalystDrawer: React.FC<LocalAnalystDrawerProps> = ({
                               </div>
                             )}
 
-                            <p className="text-[11px] text-[#64748B] leading-relaxed">
+                            <p className="text-[11px] text-[#64748B] dark:text-[#94A3B8] leading-relaxed">
                               {da
                                 ? 'Kun lokale adresser på din egen computer (localhost / 127.0.0.1) tillades. Eksterne servere afvises automatisk.'
                                 : 'Only local addresses on your own computer (localhost / 127.0.0.1) are allowed. External servers are automatically blocked.'}
@@ -1359,8 +1359,8 @@ export const LocalAnalystDrawer: React.FC<LocalAnalystDrawerProps> = ({
                 </div>
 
                 {/* Settings Footer */}
-                <div className="px-5 py-3 bg-[#FFFFFF] border-t border-[#E2E8F0] flex items-center justify-between gap-2 shrink-0">
-                  <span className="text-[11px] text-[#475569] truncate">
+                <div className="px-5 py-3 bg-[#FFFFFF] dark:bg-[#111827] border-t border-[#E2E8F0] dark:border-[#1E293B] flex items-center justify-between gap-2 shrink-0">
+                  <span className="text-[11px] text-[#475569] dark:text-[#94A3B8] truncate">
                     {activeLlmFullLabel
                       ? da
                         ? `Aktiv: ${activeLlmFullLabel}`
@@ -1372,7 +1372,7 @@ export const LocalAnalystDrawer: React.FC<LocalAnalystDrawerProps> = ({
                   <button
                     type="button"
                     onClick={() => setSettingsOpen(false)}
-                    className="h-8 px-4 rounded-md bg-[#0F172A] text-[12px] font-medium text-[#FFFFFF] hover:bg-[#1E293B] transition-colors whitespace-nowrap"
+                    className="h-8 px-4 rounded-md bg-[#0F172A] dark:bg-[#F1F5F9] dark:text-[#0B1120] text-[12px] font-medium text-[#FFFFFF] hover:bg-[#1E293B] dark:hover:bg-[#E2E8F0] transition-colors whitespace-nowrap"
                   >
                     {da ? 'Færdig' : 'Done'}
                   </button>
@@ -1381,18 +1381,18 @@ export const LocalAnalystDrawer: React.FC<LocalAnalystDrawerProps> = ({
             ) : (
               <>
                 {/* Main Scrollable Analysis Stream */}
-                <div className="flex-1 overflow-y-auto px-5 py-4 space-y-5 bg-[#F8FAFC]">
+                <div className="flex-1 overflow-y-auto px-5 py-4 space-y-5 bg-[#F8FAFC] dark:bg-[#0B1120]">
               {/* Quick Prompts Bar (full list when empty, compact row once an analysis is active) */}
               <section aria-label={da ? 'Hurtige analyser' : 'Quick analyses'}>
                 <div className="flex items-center justify-between mb-2">
-                  <span className="text-[11px] font-semibold uppercase tracking-[0.04em] text-[#64748B]">
+                  <span className="text-[11px] font-semibold uppercase tracking-[0.04em] text-[#64748B] dark:text-[#94A3B8]">
                     {da ? 'Hurtige budgetspørgsmål' : 'Quick Diagnostic Prompts'}
                   </span>
                   {turns.length > 0 && (
                     <button
                       type="button"
                       onClick={() => setTurns([])}
-                      className="inline-flex items-center gap-1 text-[11px] text-[#64748B] hover:text-[#0F172A]"
+                      className="inline-flex items-center gap-1 text-[11px] text-[#64748B] dark:text-[#94A3B8] hover:text-[#0F172A] dark:hover:text-[#F1F5F9]"
                     >
                       <RotateCcw className="w-3 h-3" />
                       <span>{da ? 'Ryd historik' : 'Clear'}</span>
@@ -1408,12 +1408,12 @@ export const LocalAnalystDrawer: React.FC<LocalAnalystDrawerProps> = ({
                         type="button"
                         disabled={isAnalyzing}
                         onClick={() => runPrompt(qp.prompt)}
-                        className="w-full text-left px-3 py-2.5 rounded-md bg-[#FFFFFF] border border-[#E2E8F0] hover:border-[#CBD5E1] hover:bg-[#F8FAFC] transition-colors flex items-center justify-between gap-3 group"
+                        className="w-full text-left px-3 py-2.5 rounded-md bg-[#FFFFFF] dark:bg-[#111827] border border-[#E2E8F0] dark:border-[#1E293B] hover:border-[#CBD5E1] dark:hover:border-[#475569] hover:bg-[#F8FAFC] dark:hover:bg-[#1E293B]/70 transition-colors flex items-center justify-between gap-3 group"
                       >
-                        <span className="text-[12px] text-[#0F172A] leading-snug">
+                        <span className="text-[12px] text-[#0F172A] dark:text-[#F1F5F9] leading-snug">
                           {qp.prompt}
                         </span>
-                        <ArrowRight className="w-3.5 h-3.5 text-[#94A3B8] group-hover:text-[#0F172A] shrink-0 transition-colors" />
+                        <ArrowRight className="w-3.5 h-3.5 text-[#94A3B8] dark:text-[#64748B] group-hover:text-[#0F172A] dark:group-hover:text-[#F1F5F9] shrink-0 transition-colors" />
                       </button>
                     ))}
                   </div>
@@ -1425,10 +1425,10 @@ export const LocalAnalystDrawer: React.FC<LocalAnalystDrawerProps> = ({
                         type="button"
                         disabled={isAnalyzing}
                         onClick={() => runPrompt(qp.prompt)}
-                        className="h-7 px-2.5 inline-flex items-center gap-1 rounded-md bg-[#FFFFFF] border border-[#E2E8F0] hover:border-[#CBD5E1] hover:bg-[#F1F5F9] text-[11px] font-medium text-[#334155] hover:text-[#0F172A] transition-colors whitespace-nowrap tabular"
+                        className="h-7 px-2.5 inline-flex items-center gap-1 rounded-md bg-[#FFFFFF] dark:bg-[#111827] border border-[#E2E8F0] dark:border-[#1E293B] hover:border-[#CBD5E1] dark:hover:border-[#475569] hover:bg-[#F1F5F9] dark:hover:bg-[#1E293B] text-[11px] font-medium text-[#334155] dark:text-[#CBD5E1] hover:text-[#0F172A] dark:hover:text-[#F1F5F9] transition-colors whitespace-nowrap tabular"
                       >
                         <span>{qp.label}</span>
-                        <ArrowRight className="w-3 h-3 text-[#94A3B8]" />
+                        <ArrowRight className="w-3 h-3 text-[#94A3B8] dark:text-[#64748B]" />
                       </button>
                     ))}
                   </div>
@@ -1437,8 +1437,8 @@ export const LocalAnalystDrawer: React.FC<LocalAnalystDrawerProps> = ({
 
               {/* Empty state hint */}
               {turns.length === 0 && (
-                <div className="bg-[#FFFFFF] border border-[#E2E8F0] rounded-lg p-4 text-[12px] text-[#475569] space-y-1.5">
-                  <p className="font-medium text-[#0F172A]">
+                <div className="bg-[#FFFFFF] dark:bg-[#111827] border border-[#E2E8F0] dark:border-[#1E293B] rounded-lg p-4 text-[12px] text-[#475569] dark:text-[#94A3B8] space-y-1.5">
+                  <p className="font-medium text-[#0F172A] dark:text-[#F1F5F9]">
                     {da
                       ? `Udforsk "hvad nu hvis"-scenarier i "${workspace.workspaceName}"`
                       : `Explore "what-if" scenarios in "${workspace.workspaceName}"`}
@@ -1476,14 +1476,14 @@ export const LocalAnalystDrawer: React.FC<LocalAnalystDrawerProps> = ({
                 return (
                   <article
                     key={turn.id}
-                    className="bg-[#FFFFFF] border border-[#E2E8F0] rounded-lg overflow-hidden"
+                    className="bg-[#FFFFFF] dark:bg-[#111827] border border-[#E2E8F0] dark:border-[#1E293B] rounded-lg overflow-hidden"
                   >
                     {/* Question Header */}
-                    <div className="px-4 py-3 bg-[#F8FAFC] border-b border-[#E2E8F0] flex items-start justify-between gap-2">
-                      <p className="text-[12px] font-medium text-[#0F172A] leading-snug">
+                    <div className="px-4 py-3 bg-[#F8FAFC] dark:bg-[#0F172A] border-b border-[#E2E8F0] dark:border-[#1E293B] flex items-start justify-between gap-2">
+                      <p className="text-[12px] font-medium text-[#0F172A] dark:text-[#F1F5F9] leading-snug">
                         {turn.question}
                       </p>
-                      <span className="text-[11px] text-[#94A3B8] tabular shrink-0">
+                      <span className="text-[11px] text-[#94A3B8] dark:text-[#64748B] tabular shrink-0">
                         {turn.timestamp}
                       </span>
                     </div>
@@ -1495,20 +1495,20 @@ export const LocalAnalystDrawer: React.FC<LocalAnalystDrawerProps> = ({
                           <span
                             className={`inline-flex items-center px-2 py-0.5 rounded-md border font-medium ${
                               turn.engineSource === 'llm'
-                                ? 'border-[#A7F3D0] bg-[#ECFDF5] text-[#065F46]'
-                                : 'border-[#E2E8F0] bg-[#F8FAFC] text-[#334155]'
+                                ? 'border-[#A7F3D0] dark:border-[#14533E] bg-[#ECFDF5] dark:bg-[#052E23]/60 text-[#065F46] dark:text-[#34D399]'
+                                : 'border-[#E2E8F0] dark:border-[#1E293B] bg-[#F8FAFC] dark:bg-[#0F172A] text-[#334155] dark:text-[#CBD5E1]'
                             }`}
                           >
                             {turn.engineLabel}
                           </span>
-                          <span className="text-[#059669]">
+                          <span className="text-[#059669] dark:text-[#34D399]">
                             {da ? '100% på din enhed' : '100% on your device'}
                           </span>
                         </div>
-                        <h3 className="text-[14px] font-semibold text-[#0F172A] leading-snug">
+                        <h3 className="text-[14px] font-semibold text-[#0F172A] dark:text-[#F1F5F9] leading-snug">
                           {turn.analysis.headline}
                         </h3>
-                        <p className="text-[12px] text-[#475569] leading-relaxed">
+                        <p className="text-[12px] text-[#475569] dark:text-[#94A3B8] leading-relaxed">
                           {turn.analysis.summary}
                         </p>
                       </div>
@@ -1517,8 +1517,8 @@ export const LocalAnalystDrawer: React.FC<LocalAnalystDrawerProps> = ({
                       {turn.analysis.isOffTopic &&
                         turn.analysis.suggestedPrompts &&
                         turn.analysis.suggestedPrompts.length > 0 && (
-                          <div className="pt-2 border-t border-[#F1F5F9] space-y-1.5">
-                            <div className="text-[11px] font-medium text-[#64748B]">
+                          <div className="pt-2 border-t border-[#F1F5F9] dark:border-[#1E293B] space-y-1.5">
+                            <div className="text-[11px] font-medium text-[#64748B] dark:text-[#94A3B8]">
                               {da
                                 ? 'Prøv f.eks. et af disse budgetspørgsmål:'
                                 : 'Try one of these budget questions instead:'}
@@ -1530,12 +1530,12 @@ export const LocalAnalystDrawer: React.FC<LocalAnalystDrawerProps> = ({
                                   type="button"
                                   disabled={isAnalyzing}
                                   onClick={() => runPrompt(sp.prompt)}
-                                  className="w-full text-left px-3 py-2 rounded-md bg-[#F8FAFC] border border-[#E2E8F0] hover:border-[#CBD5E1] hover:bg-[#FFFFFF] transition-colors flex items-center justify-between gap-2.5 group"
+                                  className="w-full text-left px-3 py-2 rounded-md bg-[#F8FAFC] dark:bg-[#0F172A] border border-[#E2E8F0] dark:border-[#1E293B] hover:border-[#CBD5E1] dark:hover:border-[#475569] hover:bg-[#FFFFFF] dark:hover:bg-[#1E293B] transition-colors flex items-center justify-between gap-2.5 group"
                                 >
-                                  <span className="text-[12px] text-[#0F172A] leading-snug">
+                                  <span className="text-[12px] text-[#0F172A] dark:text-[#F1F5F9] leading-snug">
                                     {sp.prompt}
                                   </span>
-                                  <ArrowRight className="w-3.5 h-3.5 text-[#94A3B8] group-hover:text-[#0F172A] shrink-0" />
+                                  <ArrowRight className="w-3.5 h-3.5 text-[#94A3B8] dark:text-[#64748B] group-hover:text-[#0F172A] dark:group-hover:text-[#F1F5F9] shrink-0" />
                                 </button>
                               ))}
                             </div>
@@ -1544,20 +1544,20 @@ export const LocalAnalystDrawer: React.FC<LocalAnalystDrawerProps> = ({
 
                       {/* Optional Enhanced Local AI commentary */}
                       {turn.llmCommentary && (
-                        <div className="p-3 rounded-md bg-[#F8FAFC] border border-[#E2E8F0] space-y-1">
-                          <div className="text-[10.5px] font-semibold uppercase tracking-[0.04em] text-[#065F46]">
+                        <div className="p-3 rounded-md bg-[#F8FAFC] dark:bg-[#0F172A] border border-[#E2E8F0] dark:border-[#1E293B] space-y-1">
+                          <div className="text-[10.5px] font-semibold uppercase tracking-[0.04em] text-[#065F46] dark:text-[#34D399]">
                             {da
                               ? `Opsummering via ${turn.llmModelName ?? 'Lokal AI'}`
                               : `Summary via ${turn.llmModelName ?? 'Local AI'}`}
                           </div>
-                          <div className="text-[12px] text-[#0F172A] whitespace-pre-line leading-relaxed">
+                          <div className="text-[12px] text-[#0F172A] dark:text-[#F1F5F9] whitespace-pre-line leading-relaxed">
                             {turn.llmCommentary}
                           </div>
                         </div>
                       )}
 
                       {turn.llmNote && (
-                        <div className="text-[11px] text-[#475569] bg-[#F8FAFC] border border-[#E2E8F0] rounded-md px-3 py-2 leading-relaxed">
+                        <div className="text-[11px] text-[#475569] dark:text-[#94A3B8] bg-[#F8FAFC] dark:bg-[#0F172A] border border-[#E2E8F0] dark:border-[#1E293B] rounded-md px-3 py-2 leading-relaxed">
                           {turn.llmNote}
                         </div>
                       )}
@@ -1568,20 +1568,20 @@ export const LocalAnalystDrawer: React.FC<LocalAnalystDrawerProps> = ({
                           {turn.analysis.keyMetrics.map((m, i) => (
                             <div
                               key={i}
-                              className="px-3 py-2 rounded-md bg-[#F8FAFC] border border-[#E2E8F0]"
+                              className="px-3 py-2 rounded-md bg-[#F8FAFC] dark:bg-[#0F172A] border border-[#E2E8F0] dark:border-[#1E293B]"
                             >
-                              <div className="text-[11px] text-[#64748B] truncate">
+                              <div className="text-[11px] text-[#64748B] dark:text-[#94A3B8] truncate">
                                 {m.label}
                               </div>
                               <div
                                 className={`text-[13px] font-semibold tabular mt-0.5 ${
                                   m.tone === 'positive'
-                                    ? 'text-[#059669]'
+                                    ? 'text-[#059669] dark:text-[#34D399]'
                                     : m.tone === 'negative'
-                                    ? 'text-[#BE123C]'
+                                    ? 'text-[#BE123C] dark:text-[#FB7185]'
                                     : m.tone === 'warning'
-                                    ? 'text-[#B45309]'
-                                    : 'text-[#0F172A]'
+                                    ? 'text-[#B45309] dark:text-[#FBBF24]'
+                                    : 'text-[#0F172A] dark:text-[#F1F5F9]'
                                 }`}
                               >
                                 {m.value}
@@ -1595,19 +1595,19 @@ export const LocalAnalystDrawer: React.FC<LocalAnalystDrawerProps> = ({
                       {turn.analysis.proposals.length > 0 && (
                         <div className="space-y-2">
                           <div className="flex items-center justify-between text-[11px]">
-                            <span className="font-semibold uppercase tracking-[0.04em] text-[#475569]">
+                            <span className="font-semibold uppercase tracking-[0.04em] text-[#475569] dark:text-[#94A3B8]">
                               {da
                                 ? `Konkrete forslag (${turn.selectedIds.length}/${turn.analysis.proposals.length} valgt)`
                                 : `Ranked Adjustments (${turn.selectedIds.length}/${turn.analysis.proposals.length} selected)`}
                             </span>
                             {selectedMonthlyTotal > 0 && (
-                              <span className="font-semibold text-[#059669] tabular">
+                              <span className="font-semibold text-[#059669] dark:text-[#34D399] tabular">
                                 +{fmt(selectedMonthlyTotal)}/{da ? 'md.' : 'mo'}
                               </span>
                             )}
                           </div>
 
-                          <div className="divide-y divide-[#E2E8F0] border border-[#E2E8F0] rounded-md bg-[#FFFFFF]">
+                          <div className="divide-y divide-[#E2E8F0] dark:divide-[#1E293B] border border-[#E2E8F0] dark:border-[#1E293B] rounded-md bg-[#FFFFFF] dark:bg-[#111827]">
                             {turn.analysis.proposals.map((prop) => {
                               const checked = turn.selectedIds.includes(prop.id);
                               const isReserveTopup = prop.kind === 'vat_reserve_topup';
@@ -1615,7 +1615,7 @@ export const LocalAnalystDrawer: React.FC<LocalAnalystDrawerProps> = ({
                                 <label
                                   key={prop.id}
                                   className={`flex items-start gap-2.5 p-3 cursor-pointer transition-colors ${
-                                    checked ? 'bg-[#FFFFFF]' : 'bg-[#F8FAFC]/60 opacity-65'
+                                    checked ? 'bg-[#FFFFFF] dark:bg-[#111827]' : 'bg-[#F8FAFC]/60 dark:bg-[#0F172A]/60 opacity-65'
                                   }`}
                                 >
                                   <input
@@ -1625,39 +1625,39 @@ export const LocalAnalystDrawer: React.FC<LocalAnalystDrawerProps> = ({
                                     onChange={() =>
                                       toggleProposalSelection(turn.id, prop.id)
                                     }
-                                    className="mt-0.5 h-3.5 w-3.5 rounded border-[#CBD5E1] accent-[#0F172A]"
+                                    className="mt-0.5 h-3.5 w-3.5 rounded border-[#CBD5E1] dark:border-[#334155] accent-[#0F172A] dark:accent-[#93A8E8]"
                                   />
                                   <div className="flex-1 min-w-0">
                                     <div className="flex items-baseline justify-between gap-2">
-                                      <span className="text-[12px] font-semibold text-[#0F172A] leading-snug">
+                                      <span className="text-[12px] font-semibold text-[#0F172A] dark:text-[#F1F5F9] leading-snug">
                                         {prop.title}
                                       </span>
                                       {!isReserveTopup && prop.monthlyImpactDkk > 0 ? (
-                                        <span className="text-[12px] font-semibold text-[#059669] tabular whitespace-nowrap">
+                                        <span className="text-[12px] font-semibold text-[#059669] dark:text-[#34D399] tabular whitespace-nowrap">
                                           +{fmt(prop.monthlyImpactDkk)}/{da ? 'md.' : 'mo'}
                                         </span>
                                       ) : isReserveTopup ? (
-                                        <span className="text-[11px] font-medium text-[#4338CA] tabular whitespace-nowrap">
+                                        <span className="text-[11px] font-medium text-[#4338CA] dark:text-[#93A8E8] tabular whitespace-nowrap">
                                           → {fmt(prop.proposedMonthlyDkk)}
                                         </span>
                                       ) : null}
                                     </div>
 
                                     <dl className="mt-2 space-y-1 text-[11px] leading-relaxed">
-                                      <div className="text-[#475569]">
-                                        <dt className="inline font-semibold text-[#334155]">
+                                      <div className="text-[#475569] dark:text-[#94A3B8]">
+                                        <dt className="inline font-semibold text-[#334155] dark:text-[#CBD5E1]">
                                           {da ? 'Grundlag:' : 'Basis:'}{' '}
                                         </dt>
                                         <dd className="inline">{prop.basis || prop.rationale}</dd>
                                       </div>
-                                      <div className="text-[#0F172A] tabular">
-                                        <dt className="inline font-semibold text-[#334155]">
+                                      <div className="text-[#0F172A] dark:text-[#F1F5F9] tabular">
+                                        <dt className="inline font-semibold text-[#334155] dark:text-[#CBD5E1]">
                                           {da ? 'Beregning:' : 'Calculation:'}{' '}
                                         </dt>
                                         <dd className="inline">
                                           <span>{prop.calculation}</span>
                                           {prop.annualImpactDkk > 0 && (
-                                            <span className="text-[#059669] font-medium">
+                                            <span className="text-[#059669] dark:text-[#34D399] font-medium">
                                               {' '}
                                               · {da ? 'Årseffekt' : 'Annual'}:{' '}
                                               {fmt(prop.annualImpactDkk, 0, true)}
@@ -1666,8 +1666,8 @@ export const LocalAnalystDrawer: React.FC<LocalAnalystDrawerProps> = ({
                                         </dd>
                                       </div>
                                       {prop.nextStep && (
-                                        <div className="text-[#475569]">
-                                          <dt className="inline font-semibold text-[#334155]">
+                                        <div className="text-[#475569] dark:text-[#94A3B8]">
+                                          <dt className="inline font-semibold text-[#334155] dark:text-[#CBD5E1]">
                                             {da ? 'Konkret næste skridt:' : 'Concrete next step:'}{' '}
                                           </dt>
                                           <dd className="inline">{prop.nextStep}</dd>
@@ -1685,9 +1685,9 @@ export const LocalAnalystDrawer: React.FC<LocalAnalystDrawerProps> = ({
                             <button
                               type="button"
                               onClick={() => toggleSimulationPreview(turn.id)}
-                              className="inline-flex items-center gap-1.5 text-[11px] font-medium text-[#475569] hover:text-[#0F172A] transition-colors"
+                              className="inline-flex items-center gap-1.5 text-[11px] font-medium text-[#475569] dark:text-[#94A3B8] hover:text-[#0F172A] dark:hover:text-[#F1F5F9] transition-colors"
                             >
-                              <SlidersHorizontal className="w-3.5 h-3.5 text-[#4338CA]" />
+                              <SlidersHorizontal className="w-3.5 h-3.5 text-[#4338CA] dark:text-[#93A8E8]" />
                               <span>
                                 {turn.showSimulation
                                   ? da
@@ -1700,7 +1700,7 @@ export const LocalAnalystDrawer: React.FC<LocalAnalystDrawerProps> = ({
                             </button>
 
                             {turn.applied && (
-                              <span className="inline-flex items-center gap-1 text-[11px] font-medium text-[#059669]">
+                              <span className="inline-flex items-center gap-1 text-[11px] font-medium text-[#059669] dark:text-[#34D399]">
                                 <Check className="w-3.5 h-3.5" />
                                 {da ? 'Anvendt i budgettet' : 'Applied to budget'}
                               </span>
@@ -1709,9 +1709,9 @@ export const LocalAnalystDrawer: React.FC<LocalAnalystDrawerProps> = ({
 
                           {/* Live Non-Destructive Before / After What-If Simulation Preview */}
                           {simulation && (
-                            <div className="mt-1.5 rounded-md border border-[#CBD5E1] bg-[#F8FAFC] overflow-hidden">
-                              <div className="px-3 py-2 border-b border-[#E2E8F0] bg-[#FFFFFF] flex items-center justify-between gap-2">
-                                <span className="text-[11px] font-semibold text-[#0F172A]">
+                            <div className="mt-1.5 rounded-md border border-[#CBD5E1] dark:border-[#334155] bg-[#F8FAFC] dark:bg-[#0F172A] overflow-hidden">
+                              <div className="px-3 py-2 border-b border-[#E2E8F0] dark:border-[#1E293B] bg-[#FFFFFF] dark:bg-[#111827] flex items-center justify-between gap-2">
+                                <span className="text-[11px] font-semibold text-[#0F172A] dark:text-[#F1F5F9]">
                                   {turn.applied
                                     ? da
                                       ? 'Anvendt effekt i budgettet'
@@ -1721,7 +1721,7 @@ export const LocalAnalystDrawer: React.FC<LocalAnalystDrawerProps> = ({
                                     : 'What-if preview (no changes saved yet)'}
                                 </span>
                                 {simulation.monthlySavingsDkk > 0 && (
-                                  <span className="text-[11px] font-semibold text-[#059669] tabular whitespace-nowrap">
+                                  <span className="text-[11px] font-semibold text-[#059669] dark:text-[#34D399] tabular whitespace-nowrap">
                                     {fmt(simulation.monthlySavingsDkk, 0, true)}/
                                     {da ? 'md.' : 'mo'}
                                   </span>
@@ -1730,7 +1730,7 @@ export const LocalAnalystDrawer: React.FC<LocalAnalystDrawerProps> = ({
 
                               <table className="w-full text-[11px]">
                                 <thead>
-                                  <tr className="border-b border-[#E2E8F0] text-[#64748B]">
+                                  <tr className="border-b border-[#E2E8F0] dark:border-[#1E293B] text-[#64748B] dark:text-[#94A3B8]">
                                     <th className="py-1.5 px-3 text-left font-medium">
                                       {da ? 'Nøgletal' : 'Metric'}
                                     </th>
@@ -1745,24 +1745,24 @@ export const LocalAnalystDrawer: React.FC<LocalAnalystDrawerProps> = ({
                                     </th>
                                   </tr>
                                 </thead>
-                                <tbody className="divide-y divide-[#E2E8F0] bg-[#FFFFFF]">
+                                <tbody className="divide-y divide-[#E2E8F0] dark:divide-[#1E293B] bg-[#FFFFFF] dark:bg-[#111827]">
                                   <tr>
-                                    <td className="py-1.5 px-3 text-[#475569]">
+                                    <td className="py-1.5 px-3 text-[#475569] dark:text-[#94A3B8]">
                                       {da ? 'Månedlig balance (gns.)' : 'Monthly balance (avg.)'}
                                     </td>
-                                    <td className="py-1.5 px-2 text-right tabular text-[#475569]">
+                                    <td className="py-1.5 px-2 text-right tabular text-[#475569] dark:text-[#94A3B8]">
                                       {fmt(simulation.before.avgMonthlyBalanceDkk)}
                                     </td>
-                                    <td className="py-1.5 px-2 text-right tabular font-semibold text-[#0F172A]">
+                                    <td className="py-1.5 px-2 text-right tabular font-semibold text-[#0F172A] dark:text-[#F1F5F9]">
                                       {fmt(simulation.after.avgMonthlyBalanceDkk)}
                                     </td>
                                     <td
                                       className={`py-1.5 px-3 text-right tabular font-medium ${
                                         simulation.avgMonthlyBalanceDeltaDkk > 0
-                                          ? 'text-[#059669]'
+                                          ? 'text-[#059669] dark:text-[#34D399]'
                                           : simulation.avgMonthlyBalanceDeltaDkk < 0
-                                          ? 'text-[#BE123C]'
-                                          : 'text-[#64748B]'
+                                          ? 'text-[#BE123C] dark:text-[#FB7185]'
+                                          : 'text-[#64748B] dark:text-[#94A3B8]'
                                       }`}
                                     >
                                       {fmt(simulation.avgMonthlyBalanceDeltaDkk, 0, true)}
@@ -1770,22 +1770,22 @@ export const LocalAnalystDrawer: React.FC<LocalAnalystDrawerProps> = ({
                                   </tr>
 
                                   <tr>
-                                    <td className="py-1.5 px-3 text-[#475569]">
+                                    <td className="py-1.5 px-3 text-[#475569] dark:text-[#94A3B8]">
                                       {da ? 'Slutsaldo (Dec)' : 'Year-end balance (Dec)'}
                                     </td>
-                                    <td className="py-1.5 px-2 text-right tabular text-[#475569]">
+                                    <td className="py-1.5 px-2 text-right tabular text-[#475569] dark:text-[#94A3B8]">
                                       {fmt(simulation.before.yearEndBalanceDkk)}
                                     </td>
-                                    <td className="py-1.5 px-2 text-right tabular font-semibold text-[#0F172A]">
+                                    <td className="py-1.5 px-2 text-right tabular font-semibold text-[#0F172A] dark:text-[#F1F5F9]">
                                       {fmt(simulation.after.yearEndBalanceDkk)}
                                     </td>
                                     <td
                                       className={`py-1.5 px-3 text-right tabular font-medium ${
                                         simulation.yearEndDeltaDkk > 0
-                                          ? 'text-[#059669]'
+                                          ? 'text-[#059669] dark:text-[#34D399]'
                                           : simulation.yearEndDeltaDkk < 0
-                                          ? 'text-[#BE123C]'
-                                          : 'text-[#64748B]'
+                                          ? 'text-[#BE123C] dark:text-[#FB7185]'
+                                          : 'text-[#64748B] dark:text-[#94A3B8]'
                                       }`}
                                     >
                                       {fmt(simulation.yearEndDeltaDkk, 0, true)}
@@ -1793,24 +1793,24 @@ export const LocalAnalystDrawer: React.FC<LocalAnalystDrawerProps> = ({
                                   </tr>
 
                                   <tr>
-                                    <td className="py-1.5 px-3 text-[#475569]">
+                                    <td className="py-1.5 px-3 text-[#475569] dark:text-[#94A3B8]">
                                       {da
                                         ? 'Foreslået månedlig overførsel'
                                         : 'Suggested monthly transfer'}
                                     </td>
-                                    <td className="py-1.5 px-2 text-right tabular text-[#475569]">
+                                    <td className="py-1.5 px-2 text-right tabular text-[#475569] dark:text-[#94A3B8]">
                                       {fmt(simulation.before.suggestedMonthlyTransferDkk)}
                                     </td>
-                                    <td className="py-1.5 px-2 text-right tabular font-semibold text-[#0F172A]">
+                                    <td className="py-1.5 px-2 text-right tabular font-semibold text-[#0F172A] dark:text-[#F1F5F9]">
                                       {fmt(simulation.after.suggestedMonthlyTransferDkk)}
                                     </td>
                                     <td
                                       className={`py-1.5 px-3 text-right tabular font-medium ${
                                         simulation.transferDeltaDkk < 0
-                                          ? 'text-[#059669]'
+                                          ? 'text-[#059669] dark:text-[#34D399]'
                                           : simulation.transferDeltaDkk > 0
-                                          ? 'text-[#B45309]'
-                                          : 'text-[#64748B]'
+                                          ? 'text-[#B45309] dark:text-[#FBBF24]'
+                                          : 'text-[#64748B] dark:text-[#94A3B8]'
                                       }`}
                                     >
                                       {fmt(simulation.transferDeltaDkk, 0, true)}
@@ -1818,24 +1818,24 @@ export const LocalAnalystDrawer: React.FC<LocalAnalystDrawerProps> = ({
                                   </tr>
 
                                   <tr>
-                                    <td className="py-1.5 px-3 text-[#475569]">
+                                    <td className="py-1.5 px-3 text-[#475569] dark:text-[#94A3B8]">
                                       {da ? 'Laveste måned' : 'Lowest month'}
                                     </td>
-                                    <td className="py-1.5 px-2 text-right tabular text-[#475569]">
+                                    <td className="py-1.5 px-2 text-right tabular text-[#475569] dark:text-[#94A3B8]">
                                       {monthShort[simulation.before.lowestMonthIndex]} ·{' '}
                                       {fmt(simulation.before.minBalanceDkk)}
                                     </td>
-                                    <td className="py-1.5 px-2 text-right tabular font-semibold text-[#0F172A]">
+                                    <td className="py-1.5 px-2 text-right tabular font-semibold text-[#0F172A] dark:text-[#F1F5F9]">
                                       {monthShort[simulation.after.lowestMonthIndex]} ·{' '}
                                       {fmt(simulation.after.minBalanceDkk)}
                                     </td>
                                     <td
                                       className={`py-1.5 px-3 text-right tabular font-medium ${
                                         simulation.minBalanceDeltaDkk > 0
-                                          ? 'text-[#059669]'
+                                          ? 'text-[#059669] dark:text-[#34D399]'
                                           : simulation.minBalanceDeltaDkk < 0
-                                          ? 'text-[#BE123C]'
-                                          : 'text-[#64748B]'
+                                          ? 'text-[#BE123C] dark:text-[#FB7185]'
+                                          : 'text-[#64748B] dark:text-[#94A3B8]'
                                       }`}
                                     >
                                       {fmt(simulation.minBalanceDeltaDkk, 0, true)}
@@ -1844,24 +1844,24 @@ export const LocalAnalystDrawer: React.FC<LocalAnalystDrawerProps> = ({
 
                                   {hasVatProposal && (
                                     <tr>
-                                      <td className="py-1.5 px-3 text-[#475569]">
+                                      <td className="py-1.5 px-3 text-[#475569] dark:text-[#94A3B8]">
                                         {da ? 'Momskonto dækning' : 'VAT Reserve'}
                                       </td>
-                                      <td className="py-1.5 px-2 text-right tabular text-[#475569]">
+                                      <td className="py-1.5 px-2 text-right tabular text-[#475569] dark:text-[#94A3B8]">
                                         {formatPercent(
                                           simulation.before.vatCoveragePct,
                                           0,
                                           language
                                         )}
                                       </td>
-                                      <td className="py-1.5 px-2 text-right tabular font-semibold text-[#059669]">
+                                      <td className="py-1.5 px-2 text-right tabular font-semibold text-[#059669] dark:text-[#34D399]">
                                         {formatPercent(
                                           simulation.after.vatCoveragePct,
                                           0,
                                           language
                                         )}
                                       </td>
-                                      <td className="py-1.5 px-3 text-right tabular font-medium text-[#4338CA]">
+                                      <td className="py-1.5 px-3 text-right tabular font-medium text-[#4338CA] dark:text-[#93A8E8]">
                                         {fmt(
                                           simulation.after.vatReserveAllocatedDkk -
                                             simulation.before.vatReserveAllocatedDkk,
@@ -1875,8 +1875,8 @@ export const LocalAnalystDrawer: React.FC<LocalAnalystDrawerProps> = ({
                               </table>
 
                               {/* Action Bar: Anvend forslag / Nulstil */}
-                              <div className="px-3 py-2.5 bg-[#F8FAFC] border-t border-[#E2E8F0] flex flex-wrap items-center justify-between gap-2">
-                                <span className="text-[11px] text-[#64748B] tabular">
+                              <div className="px-3 py-2.5 bg-[#F8FAFC] dark:bg-[#0F172A] border-t border-[#E2E8F0] dark:border-[#1E293B] flex flex-wrap items-center justify-between gap-2">
+                                <span className="text-[11px] text-[#64748B] dark:text-[#94A3B8] tabular">
                                   {da
                                     ? `${simulation.selectedCount} valgte justeringer · ${simulation.after.deficitMonthsCount} mdr. i underskud`
                                     : `${simulation.selectedCount} selected changes · ${simulation.after.deficitMonthsCount} deficit months`}
@@ -1890,7 +1890,7 @@ export const LocalAnalystDrawer: React.FC<LocalAnalystDrawerProps> = ({
                                         : turn.analysis.proposals.length === 0
                                     }
                                     onClick={() => handleResetTurn(turn)}
-                                    className="h-7 px-2.5 inline-flex items-center gap-1 rounded border border-[#CBD5E1] bg-[#FFFFFF] text-[11px] font-medium text-[#475569] hover:text-[#0F172A] hover:bg-[#F1F5F9] disabled:opacity-40 transition-colors whitespace-nowrap"
+                                    className="h-7 px-2.5 inline-flex items-center gap-1 rounded border border-[#CBD5E1] dark:border-[#334155] bg-[#FFFFFF] dark:bg-[#111827] text-[11px] font-medium text-[#475569] dark:text-[#94A3B8] hover:text-[#0F172A] dark:hover:text-[#F1F5F9] hover:bg-[#F1F5F9] dark:hover:bg-[#1E293B] disabled:opacity-40 transition-colors whitespace-nowrap"
                                   >
                                     <RotateCcw className="w-3 h-3" />
                                     <span>{da ? 'Nulstil' : 'Reset'}</span>
@@ -1900,7 +1900,7 @@ export const LocalAnalystDrawer: React.FC<LocalAnalystDrawerProps> = ({
                                     type="button"
                                     disabled={turn.applied || selectedProposals.length === 0}
                                     onClick={() => handleApplyTurnProposals(turn)}
-                                    className="h-7 px-3 inline-flex items-center gap-1.5 rounded bg-[#0F172A] text-[11px] font-medium text-[#FFFFFF] hover:bg-[#1E293B] disabled:opacity-45 transition-colors whitespace-nowrap"
+                                    className="h-7 px-3 inline-flex items-center gap-1.5 rounded bg-[#0F172A] dark:bg-[#F1F5F9] dark:text-[#0B1120] text-[11px] font-medium text-[#FFFFFF] hover:bg-[#1E293B] dark:hover:bg-[#E2E8F0] disabled:opacity-45 transition-colors whitespace-nowrap"
                                   >
                                     {turn.applied ? (
                                       <>
@@ -1928,8 +1928,8 @@ export const LocalAnalystDrawer: React.FC<LocalAnalystDrawerProps> = ({
               })}
 
               {isAnalyzing && (
-                <div className="bg-[#FFFFFF] border border-[#E2E8F0] rounded-lg px-4 py-3 text-[12px] text-[#475569] flex items-center gap-2">
-                  <ShieldCheck className="w-3.5 h-3.5 text-[#059669]" />
+                <div className="bg-[#FFFFFF] dark:bg-[#111827] border border-[#E2E8F0] dark:border-[#1E293B] rounded-lg px-4 py-3 text-[12px] text-[#475569] dark:text-[#94A3B8] flex items-center gap-2">
+                  <ShieldCheck className="w-3.5 h-3.5 text-[#059669] dark:text-[#34D399]" />
                   <span>
                     {activeLlmName
                       ? da
@@ -1951,7 +1951,7 @@ export const LocalAnalystDrawer: React.FC<LocalAnalystDrawerProps> = ({
                 e.preventDefault();
                 runPrompt(inputText);
               }}
-              className="px-4 py-3 bg-[#FFFFFF] border-t border-[#E2E8F0] shrink-0"
+              className="px-4 py-3 bg-[#FFFFFF] dark:bg-[#111827] border-t border-[#E2E8F0] dark:border-[#1E293B] shrink-0"
             >
               {/* Unambiguous Two-Option Mode Selector Pill Group */}
               <div className="mb-2.5 space-y-1.5">
@@ -1959,7 +1959,7 @@ export const LocalAnalystDrawer: React.FC<LocalAnalystDrawerProps> = ({
                   <div
                     role="group"
                     aria-label={da ? 'Vælg assistent' : 'Select assistant'}
-                    className="inline-flex flex-wrap items-center p-0.5 rounded-md bg-[#F8FAFC] border border-[#E2E8F0] gap-0.5 max-w-full"
+                    className="inline-flex flex-wrap items-center p-0.5 rounded-md bg-[#F8FAFC] dark:bg-[#0F172A] border border-[#E2E8F0] dark:border-[#1E293B] gap-0.5 max-w-full"
                   >
                     <button
                       type="button"
@@ -1967,8 +1967,8 @@ export const LocalAnalystDrawer: React.FC<LocalAnalystDrawerProps> = ({
                       onClick={handleSelectBuiltInFromComposer}
                       className={`h-7 px-2.5 inline-flex items-center gap-1.5 rounded text-[11.5px] font-medium transition-colors whitespace-nowrap ${
                         !activeLlmName
-                          ? 'bg-[#FFFFFF] text-[#0F172A] border border-[#CBD5E1]'
-                          : 'text-[#64748B] hover:text-[#0F172A] border border-transparent'
+                          ? 'bg-[#FFFFFF] dark:bg-[#111827] text-[#0F172A] dark:text-[#F1F5F9] border border-[#CBD5E1] dark:border-[#334155]'
+                          : 'text-[#64748B] dark:text-[#94A3B8] hover:text-[#0F172A] dark:hover:text-[#F1F5F9] border border-transparent'
                       }`}
                     >
                       <span>
@@ -1985,13 +1985,13 @@ export const LocalAnalystDrawer: React.FC<LocalAnalystDrawerProps> = ({
                       onClick={handleSelectLocalModelFromComposer}
                       className={`h-7 px-2.5 inline-flex items-center gap-1.5 rounded text-[11.5px] font-medium transition-colors whitespace-nowrap disabled:opacity-55 ${
                         engineMode === 'webllm' && loadedWebLlmMeta
-                          ? 'bg-[#ECFDF5] text-[#065F46] border border-[#A7F3D0]'
-                          : 'text-[#475569] hover:text-[#0F172A] border border-transparent'
+                          ? 'bg-[#ECFDF5] dark:bg-[#052E23]/60 text-[#065F46] dark:text-[#34D399] border border-[#A7F3D0] dark:border-[#14533E]'
+                          : 'text-[#475569] dark:text-[#94A3B8] hover:text-[#0F172A] dark:hover:text-[#F1F5F9] border border-transparent'
                       }`}
                     >
                       <span>{selectedWebLlmMeta.shortName}</span>
                       {webLlmLoading ? (
-                        <span className="text-[10px] text-[#475569] tabular">
+                        <span className="text-[10px] text-[#475569] dark:text-[#94A3B8] tabular">
                           {webLlmProgress
                             ? `${Math.round(webLlmProgress.progress * 100)}%`
                             : '…'}
@@ -2000,14 +2000,14 @@ export const LocalAnalystDrawer: React.FC<LocalAnalystDrawerProps> = ({
                         <span
                           className={`inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-medium leading-none ${
                             engineMode === 'webllm' && loadedWebLlmMeta
-                              ? 'bg-[#FFFFFF] text-[#065F46] border border-[#A7F3D0]'
-                              : 'bg-[#ECFDF5] text-[#065F46] border border-[#A7F3D0]'
+                              ? 'bg-[#FFFFFF] dark:bg-[#111827] text-[#065F46] dark:text-[#34D399] border border-[#A7F3D0] dark:border-[#14533E]'
+                              : 'bg-[#ECFDF5] dark:bg-[#052E23]/60 text-[#065F46] dark:text-[#34D399] border border-[#A7F3D0] dark:border-[#14533E]'
                           }`}
                         >
                           {da ? 'Hentet' : 'Cached'}
                         </span>
                       ) : (
-                        <span className="inline-flex items-center px-1.5 py-0.5 rounded bg-[#FFFFFF] border border-[#E2E8F0] text-[10px] font-medium text-[#64748B] leading-none">
+                        <span className="inline-flex items-center px-1.5 py-0.5 rounded bg-[#FFFFFF] dark:bg-[#111827] border border-[#E2E8F0] dark:border-[#1E293B] text-[10px] font-medium text-[#64748B] dark:text-[#94A3B8] leading-none">
                           {da ? 'Ikke hentet' : 'Not downloaded'}
                         </span>
                       )}
@@ -2020,8 +2020,8 @@ export const LocalAnalystDrawer: React.FC<LocalAnalystDrawerProps> = ({
                         onClick={handleSelectOllamaFromComposer}
                         className={`h-7 px-2.5 inline-flex items-center gap-1.5 rounded text-[11.5px] font-medium transition-colors whitespace-nowrap max-w-[185px] ${
                           engineMode === 'ollama'
-                            ? 'bg-[#ECFDF5] text-[#065F46] border border-[#A7F3D0]'
-                            : 'text-[#475569] hover:text-[#0F172A] border border-transparent'
+                            ? 'bg-[#ECFDF5] dark:bg-[#052E23]/60 text-[#065F46] dark:text-[#34D399] border border-[#A7F3D0] dark:border-[#14533E]'
+                            : 'text-[#475569] dark:text-[#94A3B8] hover:text-[#0F172A] dark:hover:text-[#F1F5F9] border border-transparent'
                         }`}
                       >
                         <Server className="w-3 h-3 shrink-0" />
@@ -2033,7 +2033,7 @@ export const LocalAnalystDrawer: React.FC<LocalAnalystDrawerProps> = ({
                   <button
                     type="button"
                     onClick={() => setSettingsOpen(true)}
-                    className="inline-flex items-center gap-1 text-[11px] font-medium text-[#64748B] hover:text-[#0F172A] transition-colors whitespace-nowrap"
+                    className="inline-flex items-center gap-1 text-[11px] font-medium text-[#64748B] dark:text-[#94A3B8] hover:text-[#0F172A] dark:hover:text-[#F1F5F9] transition-colors whitespace-nowrap"
                   >
                     <Settings className="w-3 h-3 shrink-0" />
                     <span>{da ? 'AI-indstillinger' : 'AI Settings'}</span>
@@ -2042,10 +2042,10 @@ export const LocalAnalystDrawer: React.FC<LocalAnalystDrawerProps> = ({
 
                 {/* Crystal-clear Target Indicator before hitting "Analysér" */}
                 <div className="flex flex-wrap items-center justify-between gap-2 text-[11px]">
-                  <span className="text-[#64748B]">
+                  <span className="text-[#64748B] dark:text-[#94A3B8]">
                     {da ? 'Sender til:' : 'Sending to:'}{' '}
                     {activeLlmName ? (
-                      <strong className="font-semibold text-[#065F46]">
+                      <strong className="font-semibold text-[#065F46] dark:text-[#34D399]">
                         {engineMode === 'ollama'
                           ? da
                             ? `Ollama · ${ollamaModel} (Lokal)`
@@ -2053,7 +2053,7 @@ export const LocalAnalystDrawer: React.FC<LocalAnalystDrawerProps> = ({
                           : `${activeLlmName} (${da ? 'Hentet lokalt' : 'Cached locally'})`}
                       </strong>
                     ) : (
-                      <strong className="font-semibold text-[#0F172A]">
+                      <strong className="font-semibold text-[#0F172A] dark:text-[#F1F5F9]">
                         {da ? 'Indbygget beregning' : 'Built-in calculation'}
                       </strong>
                     )}
@@ -2062,8 +2062,8 @@ export const LocalAnalystDrawer: React.FC<LocalAnalystDrawerProps> = ({
 
                 {/* Calm inline download prompt if user selects Gemma 4 E2B before downloading */}
                 {composerDownloadNudge && !isSelectedModelDownloaded && (
-                  <div className="px-2.5 py-2 rounded-md bg-[#F8FAFC] border border-[#E2E8F0] flex flex-wrap items-center justify-between gap-2 text-[11px]">
-                    <span className="text-[#475569]">
+                  <div className="px-2.5 py-2 rounded-md bg-[#F8FAFC] dark:bg-[#0F172A] border border-[#E2E8F0] dark:border-[#1E293B] flex flex-wrap items-center justify-between gap-2 text-[11px]">
+                    <span className="text-[#475569] dark:text-[#94A3B8]">
                       {da
                         ? `${selectedWebLlmMeta.shortName} (${selectedModelSizeLabel}) er ikke hentet endnu.`
                         : `${selectedWebLlmMeta.shortName} (${selectedModelSizeLabel}) is not downloaded yet.`}
@@ -2074,7 +2074,7 @@ export const LocalAnalystDrawer: React.FC<LocalAnalystDrawerProps> = ({
                         setComposerDownloadNudge(false);
                         setSettingsOpen(true);
                       }}
-                      className="inline-flex items-center gap-1 font-medium text-[#0F172A] hover:text-[#3A4C86] transition-colors whitespace-nowrap"
+                      className="inline-flex items-center gap-1 font-medium text-[#0F172A] dark:text-[#F1F5F9] hover:text-[#3A4C86] dark:hover:text-[#B5C6F5] transition-colors whitespace-nowrap"
                     >
                       <span>
                         {da ? 'Hent i AI-indstillinger' : 'Download in AI Settings'}
@@ -2109,19 +2109,19 @@ export const LocalAnalystDrawer: React.FC<LocalAnalystDrawerProps> = ({
                       ? `Skriv et spørgsmål eller sparemål (f.eks. "Spar ${currency === 'DKK' ? '3.500 kr.' : '€450'}/md.")...`
                       : `Ask a budget question or savings goal (e.g. "Save ${currency === 'DKK' ? '3,500 kr.' : '€450'}/mo")...`
                   }
-                  className="flex-1 min-w-0 min-h-[36px] max-h-36 py-2 px-3 rounded-md bg-[#F8FAFC] border border-[#CBD5E1] text-[12px] leading-[1.45] text-[#0F172A] placeholder:text-[#94A3B8] resize-none overflow-y-auto focus:bg-[#FFFFFF] focus:outline-none focus:border-[#4338CA]"
+                  className="flex-1 min-w-0 min-h-[36px] max-h-36 py-2 px-3 rounded-md bg-[#F8FAFC] dark:bg-[#0F172A] border border-[#CBD5E1] dark:border-[#334155] text-[12px] leading-[1.45] text-[#0F172A] dark:text-[#F1F5F9] placeholder:text-[#94A3B8] dark:placeholder:text-[#64748B] resize-none overflow-y-auto focus:bg-[#FFFFFF] dark:focus:bg-[#111827] focus:outline-none focus:border-[#4338CA] dark:focus:border-[#93A8E8]"
                 />
                 <button
                   type="submit"
                   disabled={!inputText.trim() || isAnalyzing}
                   aria-label={da ? 'Send analyse' : 'Run analysis'}
-                  className="h-9 px-3.5 inline-flex items-center gap-1.5 rounded-md bg-[#0F172A] text-[12px] font-medium text-[#FFFFFF] hover:bg-[#1E293B] disabled:opacity-40 transition-colors whitespace-nowrap shrink-0"
+                  className="h-9 px-3.5 inline-flex items-center gap-1.5 rounded-md bg-[#0F172A] dark:bg-[#F1F5F9] dark:text-[#0B1120] text-[12px] font-medium text-[#FFFFFF] hover:bg-[#1E293B] dark:hover:bg-[#E2E8F0] disabled:opacity-40 transition-colors whitespace-nowrap shrink-0"
                 >
                   <Send className="w-3.5 h-3.5" />
                   <span>{da ? 'Analysér' : 'Analyze'}</span>
                 </button>
               </div>
-              <p className="mt-2 text-[10.5px] text-[#64748B] leading-snug">
+              <p className="mt-2 text-[10.5px] text-[#64748B] dark:text-[#94A3B8] leading-snug">
                 {da
                   ? 'Beregninger og simuleringer er planlægningshjælp — ikke formel finansiel, skatte- eller revisionsrådgivning.'
                   : 'Calculations and simulations are planning aids, not formal financial, tax, or accounting advice.'}

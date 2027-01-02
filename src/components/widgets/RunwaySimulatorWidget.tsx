@@ -59,10 +59,10 @@ export const RunwaySimulatorWidget: React.FC<RunwaySimulatorWidgetProps> = ({
     <div className="flex flex-col gap-4">
       <div className="flex items-baseline justify-between gap-2">
         <div>
-          <div className="text-[12px] text-[#64748B]">
+          <div className="text-[12px] text-[#64748B] dark:text-[#94A3B8]">
             {da ? 'Forventet netto runway' : 'Projected Net Runway'}
           </div>
-          <div className="mt-1 text-[22px] font-semibold tracking-[-0.02em] text-[#0F172A] tabular">
+          <div className="mt-1 text-[22px] font-semibold tracking-[-0.02em] text-[#0F172A] dark:text-[#F1F5F9] tabular">
             {simulatedRunway === null
               ? da
                 ? 'Cashflow-positiv'
@@ -72,7 +72,7 @@ export const RunwaySimulatorWidget: React.FC<RunwaySimulatorWidgetProps> = ({
         </div>
 
         <div className="text-right text-[12px] tabular">
-          <div className="text-[#64748B]">
+          <div className="text-[#64748B] dark:text-[#94A3B8]">
             {da ? 'Likvid beholdning' : 'Liquid Cash'}
           </div>
           {editingCash ? (
@@ -89,12 +89,12 @@ export const RunwaySimulatorWidget: React.FC<RunwaySimulatorWidgetProps> = ({
                 onChange={(e) => setCashInput(e.target.value)}
                 onBlur={commitCashEdit}
                 autoFocus
-                className="w-28 h-6 px-1.5 text-[12px] text-right bg-[#FFFFFF] border border-[#4338CA] rounded tabular"
+                className="w-28 h-6 px-1.5 text-[12px] text-right bg-[#FFFFFF] dark:bg-[#111827] border border-[#4338CA] dark:border-[#93A8E8] rounded tabular"
               />
               <button
                 type="submit"
                 aria-label={da ? 'Gem beholdning' : 'Save cash balance'}
-                className="text-[#059669]"
+                className="text-[#059669] dark:text-[#34D399]"
               >
                 <Check className="w-3.5 h-3.5" />
               </button>
@@ -103,18 +103,18 @@ export const RunwaySimulatorWidget: React.FC<RunwaySimulatorWidgetProps> = ({
             <button
               type="button"
               onClick={startCashEdit}
-              className="group inline-flex items-center gap-1 font-semibold text-[#0F172A] hover:text-[#4338CA] mt-0.5"
+              className="group inline-flex items-center gap-1 font-semibold text-[#0F172A] dark:text-[#F1F5F9] hover:text-[#4338CA] dark:hover:text-[#B5C6F5] mt-0.5"
             >
               <span>{formatMoney(workspace.cashBalanceDkk, currency, { eurRate })}</span>
-              <Pencil className="no-print w-3 h-3 text-[#64748B] opacity-0 group-hover:opacity-100 transition-opacity" />
+              <Pencil className="no-print w-3 h-3 text-[#64748B] dark:text-[#94A3B8] opacity-0 group-hover:opacity-100 transition-opacity" />
             </button>
           )}
         </div>
       </div>
 
       {/* Interactive Local Stress-Test Controls */}
-      <div className="no-print flex flex-col gap-3 py-3 border-y border-[#E2E8F0]">
-        <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-medium text-[#64748B]">
+      <div className="no-print flex flex-col gap-3 py-3 border-y border-[#E2E8F0] dark:border-[#1E293B]">
+        <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-medium text-[#64748B] dark:text-[#94A3B8]">
           <span>
             {da ? 'Lokal scenariesimulering' : 'Local Scenario Stress-Test'}
           </span>
@@ -126,7 +126,7 @@ export const RunwaySimulatorWidget: React.FC<RunwaySimulatorWidgetProps> = ({
                   setRevenueDeltaPct(0);
                   setOpexDeltaPct(0);
                 }}
-                className="inline-flex items-center gap-1 text-[#4338CA] hover:text-[#312E81]"
+                className="inline-flex items-center gap-1 text-[#4338CA] dark:text-[#93A8E8] hover:text-[#312E81] dark:hover:text-[#B5C6F5]"
               >
                 <RotateCcw className="w-3 h-3" />
                 <span>{da ? 'Nulstil' : 'Reset'}</span>
@@ -137,11 +137,11 @@ export const RunwaySimulatorWidget: React.FC<RunwaySimulatorWidgetProps> = ({
                 type="button"
                 onClick={onOpenAssistant}
                 title={t(language, 'assistantLocalHint')}
-                className="h-6 px-2 inline-flex items-center gap-1 rounded border border-[#CBD5E1] bg-[#F8FAFC] text-[11px] font-medium text-[#0F172A] hover:bg-[#F1F5F9] transition-colors whitespace-nowrap"
+                className="h-6 px-2 inline-flex items-center gap-1 rounded border border-[#CBD5E1] dark:border-[#334155] bg-[#F8FAFC] dark:bg-[#0F172A] text-[11px] font-medium text-[#0F172A] dark:text-[#F1F5F9] hover:bg-[#F1F5F9] dark:hover:bg-[#1E293B] transition-colors whitespace-nowrap"
               >
-                <Compass className="w-3 h-3 text-[#4338CA]" />
+                <Compass className="w-3 h-3 text-[#4338CA] dark:text-[#93A8E8]" />
                 <span>{t(language, 'assistantButton')}</span>
-                <span className="text-[10px] font-normal text-[#64748B]">
+                <span className="text-[10px] font-normal text-[#64748B] dark:text-[#94A3B8]">
                   · {da ? 'Lokal' : 'Local'}
                 </span>
               </button>
@@ -151,10 +151,10 @@ export const RunwaySimulatorWidget: React.FC<RunwaySimulatorWidgetProps> = ({
 
         <div>
           <div className="flex items-center justify-between text-[12px] mb-1">
-            <label htmlFor="sim-rev" className="text-[#475569]">
+            <label htmlFor="sim-rev" className="text-[#475569] dark:text-[#94A3B8]">
               {da ? 'Indtægtsjustering' : 'Revenue adjustment'}
             </label>
-            <span className="tabular font-medium text-[#0F172A]">
+            <span className="tabular font-medium text-[#0F172A] dark:text-[#F1F5F9]">
               {revenueDeltaPct > 0 ? `+${revenueDeltaPct}%` : `${revenueDeltaPct}%`}
             </span>
           </div>
@@ -166,16 +166,16 @@ export const RunwaySimulatorWidget: React.FC<RunwaySimulatorWidgetProps> = ({
             step={5}
             value={revenueDeltaPct}
             onChange={(e) => setRevenueDeltaPct(Number(e.target.value))}
-            className="w-full accent-[#0F172A] h-1.5 bg-[#E2E8F0] rounded-lg cursor-pointer"
+            className="w-full accent-[#0F172A] dark:accent-[#93A8E8] h-1.5 bg-[#E2E8F0] dark:bg-[#1E293B] rounded-lg cursor-pointer"
           />
         </div>
 
         <div>
           <div className="flex items-center justify-between text-[12px] mb-1">
-            <label htmlFor="sim-opex" className="text-[#475569]">
+            <label htmlFor="sim-opex" className="text-[#475569] dark:text-[#94A3B8]">
               {da ? 'Udgiftsjustering' : 'Total burn adjustment'}
             </label>
-            <span className="tabular font-medium text-[#0F172A]">
+            <span className="tabular font-medium text-[#0F172A] dark:text-[#F1F5F9]">
               {opexDeltaPct > 0 ? `+${opexDeltaPct}%` : `${opexDeltaPct}%`}
             </span>
           </div>
@@ -187,36 +187,36 @@ export const RunwaySimulatorWidget: React.FC<RunwaySimulatorWidgetProps> = ({
             step={5}
             value={opexDeltaPct}
             onChange={(e) => setOpexDeltaPct(Number(e.target.value))}
-            className="w-full accent-[#0F172A] h-1.5 bg-[#E2E8F0] rounded-lg cursor-pointer"
+            className="w-full accent-[#0F172A] dark:accent-[#93A8E8] h-1.5 bg-[#E2E8F0] dark:bg-[#1E293B] rounded-lg cursor-pointer"
           />
         </div>
       </div>
 
       {/* Resulting Monthly Metrics */}
-      <dl className="divide-y divide-[#F1F5F9] text-[12px]">
+      <dl className="divide-y divide-[#F1F5F9] dark:divide-[#1E293B] text-[12px]">
         <div className="py-1.5 flex items-center justify-between">
-          <dt className="text-[#475569]">
+          <dt className="text-[#475569] dark:text-[#94A3B8]">
             {da ? 'Månedlig indtægt' : 'Monthly Revenue'}
           </dt>
-          <dd className="tabular font-medium text-[#0F172A]">
+          <dd className="tabular font-medium text-[#0F172A] dark:text-[#F1F5F9]">
             {formatMoney(simulatedIncomeDkk, currency, { eurRate })}
           </dd>
         </div>
         <div className="py-1.5 flex items-center justify-between">
-          <dt className="text-[#475569]">
+          <dt className="text-[#475569] dark:text-[#94A3B8]">
             {da ? 'Månedlig udgift' : 'Monthly Outflow'}
           </dt>
-          <dd className="tabular font-medium text-[#0F172A]">
+          <dd className="tabular font-medium text-[#0F172A] dark:text-[#F1F5F9]">
             {formatMoney(simulatedOutflowDkk, currency, { eurRate })}
           </dd>
         </div>
         <div className="py-1.5 flex items-center justify-between">
-          <dt className="text-[#475569]">
+          <dt className="text-[#475569] dark:text-[#94A3B8]">
             {da ? 'Netto månedligt cashflow' : 'Net Monthly Cashflow'}
           </dt>
           <dd
             className={`tabular font-semibold ${
-              simulatedNetFlowDkk >= 0 ? 'text-[#059669]' : 'text-[#BE123C]'
+              simulatedNetFlowDkk >= 0 ? 'text-[#059669] dark:text-[#34D399]' : 'text-[#BE123C] dark:text-[#FB7185]'
             }`}
           >
             {formatMoney(simulatedNetFlowDkk, currency, { eurRate, signed: true })}

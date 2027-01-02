@@ -542,7 +542,7 @@ export const BudgetBuilderFlow: React.FC<BudgetBuilderFlowProps> = ({
     {
       id: 3,
       shortTitle: t(language, 'builderStep3Short'),
-      accentBar: 'bg-[#172A3A]',
+      accentBar: 'bg-[#172A3A] dark:bg-[#F1F5F9] dark:text-[#0B1120]',
       metaText:
         summary.deficitMonthsCount > 0
           ? da
@@ -562,30 +562,30 @@ export const BudgetBuilderFlow: React.FC<BudgetBuilderFlowProps> = ({
       {/* Modular Budget-Module Navigation Header with persistent ← Tilbage */}
       <nav
         aria-label={da ? 'Budgetbygger moduler' : 'Budget builder modules'}
-        className="bg-[#FFFFFF] border border-[#E2E8F0] rounded-xl overflow-hidden"
+        className="bg-[#FFFFFF] dark:bg-[#111827] border border-[#E2E8F0] dark:border-[#1E293B] rounded-xl overflow-hidden"
       >
-        <div className="px-4 sm:px-5 py-3 border-b border-[#EDF1F5] flex flex-wrap items-center justify-between gap-3">
+        <div className="px-4 sm:px-5 py-3 border-b border-[#EDF1F5] dark:border-[#1E293B] flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-3 min-w-0">
             <button
               type="button"
               onClick={handleGoBack}
-              className="h-8 px-3 inline-flex items-center gap-1.5 rounded-md border border-[#CBD5E1] bg-[#FFFFFF] text-[12px] font-medium text-[#334155] hover:text-[#0F172A] hover:bg-[#F8FAFC] transition-colors whitespace-nowrap shrink-0"
+              className="h-8 px-3 inline-flex items-center gap-1.5 rounded-md border border-[#CBD5E1] dark:border-[#334155] bg-[#FFFFFF] dark:bg-[#111827] text-[12px] font-medium text-[#334155] dark:text-[#CBD5E1] hover:text-[#0F172A] dark:hover:text-[#F1F5F9] hover:bg-[#F8FAFC] dark:hover:bg-[#1E293B]/70 transition-colors whitespace-nowrap shrink-0"
             >
-              <ArrowLeft className="w-3.5 h-3.5 text-[#475569] shrink-0" />
+              <ArrowLeft className="w-3.5 h-3.5 text-[#475569] dark:text-[#94A3B8] shrink-0" />
               <span>{t(language, 'builderBack')}</span>
             </button>
 
-            <span aria-hidden="true" className="h-4 w-px bg-[#E2E8F0] shrink-0" />
+            <span aria-hidden="true" className="h-4 w-px bg-[#E2E8F0] dark:bg-[#1E293B] shrink-0" />
 
-            <div className="flex items-center gap-1.5 text-[12px] text-[#475569] min-w-0">
-              <Blocks className="w-3.5 h-3.5 text-[#172A3A] shrink-0" />
-              <span className="font-medium text-[#0F172A] truncate">
+            <div className="flex items-center gap-1.5 text-[12px] text-[#475569] dark:text-[#94A3B8] min-w-0">
+              <Blocks className="w-3.5 h-3.5 text-[#172A3A] dark:text-[#F1F5F9] shrink-0" />
+              <span className="font-medium text-[#0F172A] dark:text-[#F1F5F9] truncate">
                 {workspace.workspaceName}
               </span>
-              <span aria-hidden="true" className="text-[#CBD5E1] hidden sm:inline">
+              <span aria-hidden="true" className="text-[#CBD5E1] dark:text-[#334155] hidden sm:inline">
                 ·
               </span>
-              <span className="text-[#64748B] hidden sm:inline whitespace-nowrap">
+              <span className="text-[#64748B] dark:text-[#94A3B8] hidden sm:inline whitespace-nowrap">
                 {da ? 'Byg ét modul ad gangen' : 'Build one module at a time'}
               </span>
             </div>
@@ -597,15 +597,15 @@ export const BudgetBuilderFlow: React.FC<BudgetBuilderFlowProps> = ({
               if (step === 1) commitOpeningBalance();
               onFinishToFullWorkspace();
             }}
-            className="h-8 px-3 inline-flex items-center gap-1.5 rounded-md border border-[#E2E8F0] bg-[#F8FAFC] text-[12px] font-medium text-[#334155] hover:text-[#0F172A] hover:bg-[#EDF1F5] transition-colors whitespace-nowrap shrink-0"
+            className="h-8 px-3 inline-flex items-center gap-1.5 rounded-md border border-[#E2E8F0] dark:border-[#1E293B] bg-[#F8FAFC] dark:bg-[#0F172A] text-[12px] font-medium text-[#334155] dark:text-[#CBD5E1] hover:text-[#0F172A] dark:hover:text-[#F1F5F9] hover:bg-[#EDF1F5] dark:hover:bg-[#1E293B] transition-colors whitespace-nowrap shrink-0"
           >
-            <LayoutGrid className="w-3.5 h-3.5 text-[#64748B] shrink-0" />
+            <LayoutGrid className="w-3.5 h-3.5 text-[#64748B] dark:text-[#94A3B8] shrink-0" />
             <span>{t(language, 'fullOverviewBtn')}</span>
           </button>
         </div>
 
         {/* 3 Connected Budget Modules Progress Strip */}
-        <div className="p-3 sm:px-5 sm:py-3.5 bg-[#F8FAFC] grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+        <div className="p-3 sm:px-5 sm:py-3.5 bg-[#F8FAFC] dark:bg-[#0F172A] grid grid-cols-1 sm:grid-cols-3 gap-2.5">
           {blockSteps.map((s) => {
             const isActive = step === s.id;
             const isCompleted = step > s.id;
@@ -620,30 +620,30 @@ export const BudgetBuilderFlow: React.FC<BudgetBuilderFlowProps> = ({
                 aria-current={isActive ? 'step' : undefined}
                 className={`text-left rounded-lg border overflow-hidden transition-colors ${
                   isActive
-                    ? 'bg-[#FFFFFF] border-[#172A3A]'
-                    : 'bg-[#FFFFFF] border-[#E2E8F0] hover:border-[#CBD5E1]'
+                    ? 'bg-[#FFFFFF] dark:bg-[#111827] border-[#172A3A] dark:border-[#94A3B8]'
+                    : 'bg-[#FFFFFF] dark:bg-[#111827] border-[#E2E8F0] dark:border-[#1E293B] hover:border-[#CBD5E1] dark:hover:border-[#475569]'
                 }`}
               >
                 <div
                   className={`h-[3px] w-full ${
-                    isActive || isCompleted ? s.accentBar : 'bg-[#E2E8F0]'
+                    isActive || isCompleted ? s.accentBar : 'bg-[#E2E8F0] dark:bg-[#1E293B]'
                   }`}
                 />
                 <div className="px-3.5 py-2.5 flex items-center justify-between gap-2">
                   <div className="min-w-0">
                     <div
                       className={`text-[12.5px] font-semibold truncate ${
-                        isActive ? 'text-[#0F172A]' : 'text-[#334155]'
+                        isActive ? 'text-[#0F172A] dark:text-[#F1F5F9]' : 'text-[#334155] dark:text-[#CBD5E1]'
                       }`}
                     >
                       {s.shortTitle}
                     </div>
-                    <div className="mt-0.5 text-[11px] text-[#64748B] truncate tabular">
+                    <div className="mt-0.5 text-[11px] text-[#64748B] dark:text-[#94A3B8] truncate tabular">
                       {s.metaText}
                     </div>
                   </div>
                   {isCompleted && (
-                    <span className="w-5 h-5 rounded-md bg-[#ECFDF5] border border-[#A7F3D0] text-[#157A5B] inline-flex items-center justify-center shrink-0">
+                    <span className="w-5 h-5 rounded-md bg-[#ECFDF5] dark:bg-[#052E23]/60 border border-[#A7F3D0] dark:border-[#14533E] text-[#157A5B] dark:text-[#34D399] inline-flex items-center justify-center shrink-0">
                       <Check className="w-3 h-3" />
                     </span>
                   )}
@@ -656,16 +656,16 @@ export const BudgetBuilderFlow: React.FC<BudgetBuilderFlowProps> = ({
 
       {/* STEP 1 — Indtægtsmodul */}
       {step === 1 && (
-        <section className="bg-[#FFFFFF] border border-[#E2E8F0] rounded-xl overflow-hidden">
+        <section className="bg-[#FFFFFF] dark:bg-[#111827] border border-[#E2E8F0] dark:border-[#1E293B] rounded-xl overflow-hidden">
           <div className="h-[3px] w-full bg-[#157A5B]" />
-          <div className="px-6 sm:px-8 pt-6 pb-5 border-b border-[#EDF1F5]">
-            <div className="text-[12px] font-medium text-[#157A5B]">
+          <div className="px-6 sm:px-8 pt-6 pb-5 border-b border-[#EDF1F5] dark:border-[#1E293B]">
+            <div className="text-[12px] font-medium text-[#157A5B] dark:text-[#34D399]">
               {da ? 'Budgetmodul 1 af 3 · Indtægtsmodul' : 'Budget module 1 of 3 · Income module'}
             </div>
-            <h1 className="mt-1.5 text-[21px] sm:text-[24px] font-semibold tracking-[-0.02em] text-[#0F172A]">
+            <h1 className="mt-1.5 text-[21px] sm:text-[24px] font-semibold tracking-[-0.02em] text-[#0F172A] dark:text-[#F1F5F9]">
               {t(language, 'builderStep1Title')}
             </h1>
-            <p className="mt-1 text-[13.5px] text-[#475569] leading-relaxed max-w-[620px]">
+            <p className="mt-1 text-[13.5px] text-[#475569] dark:text-[#94A3B8] leading-relaxed max-w-[620px]">
               {t(language, 'builderStep1Subtitle')}
             </p>
           </div>
@@ -673,7 +673,7 @@ export const BudgetBuilderFlow: React.FC<BudgetBuilderFlowProps> = ({
           <div className="px-6 sm:px-8 py-6 flex flex-col gap-6">
             {/* Quick Income Presets */}
             <div>
-              <div className="text-[12px] font-medium text-[#475569] mb-2">
+              <div className="text-[12px] font-medium text-[#475569] dark:text-[#94A3B8] mb-2">
                 {da
                   ? 'Vælg hurtigt (eller skriv din egen nedenfor)'
                   : 'Quick pick (or enter your own below)'}
@@ -689,8 +689,8 @@ export const BudgetBuilderFlow: React.FC<BudgetBuilderFlowProps> = ({
                       onClick={() => handleSelectIncomePreset(preset)}
                       className={`h-8 px-3 rounded-md border text-[12.5px] font-medium transition-colors whitespace-nowrap ${
                         selected
-                          ? 'border-[#157A5B] bg-[#ECFDF5] text-[#0F172A]'
-                          : 'border-[#E2E8F0] bg-[#FFFFFF] text-[#334155] hover:border-[#CBD5E1] hover:bg-[#F8FAFC]'
+                          ? 'border-[#157A5B] dark:border-[#34D399] bg-[#ECFDF5] dark:bg-[#052E23]/60 text-[#0F172A] dark:text-[#F1F5F9]'
+                          : 'border-[#E2E8F0] dark:border-[#1E293B] bg-[#FFFFFF] dark:bg-[#111827] text-[#334155] dark:text-[#CBD5E1] hover:border-[#CBD5E1] dark:hover:border-[#475569] hover:bg-[#F8FAFC] dark:hover:bg-[#1E293B]/70'
                       }`}
                     >
                       {label}
@@ -703,14 +703,14 @@ export const BudgetBuilderFlow: React.FC<BudgetBuilderFlowProps> = ({
             {/* Focused Add/Edit Income Form */}
             <form onSubmit={handleAddIncome} className="flex flex-col gap-3.5">
               {editingIncId && (
-                <div className="px-3.5 py-2 rounded-md bg-[#F8FAFC] border border-[#CBD5E1] flex items-center justify-between gap-2 text-[12px]">
-                  <span className="font-medium text-[#0F172A]">
+                <div className="px-3.5 py-2 rounded-md bg-[#F8FAFC] dark:bg-[#0F172A] border border-[#CBD5E1] dark:border-[#334155] flex items-center justify-between gap-2 text-[12px]">
+                  <span className="font-medium text-[#0F172A] dark:text-[#F1F5F9]">
                     {da ? `Retter indtægt: ${incTitle}` : `Editing income: ${incTitle}`}
                   </span>
                   <button
                     type="button"
                     onClick={resetIncomeForm}
-                    className="inline-flex items-center gap-1 text-[#475569] hover:text-[#0F172A] font-medium whitespace-nowrap"
+                    className="inline-flex items-center gap-1 text-[#475569] dark:text-[#94A3B8] hover:text-[#0F172A] dark:hover:text-[#F1F5F9] font-medium whitespace-nowrap"
                   >
                     <X className="w-3.5 h-3.5" />
                     <span>{da ? 'Annullér rettelse' : 'Cancel edit'}</span>
@@ -722,7 +722,7 @@ export const BudgetBuilderFlow: React.FC<BudgetBuilderFlowProps> = ({
                 <div className="sm:col-span-5">
                   <label
                     htmlFor="builder-inc-title"
-                    className="block text-[12px] font-medium text-[#475569] mb-1"
+                    className="block text-[12px] font-medium text-[#475569] dark:text-[#94A3B8] mb-1"
                   >
                     {da ? 'Hvor kommer pengene fra?' : 'Income source'}
                   </label>
@@ -737,14 +737,14 @@ export const BudgetBuilderFlow: React.FC<BudgetBuilderFlowProps> = ({
                     placeholder={
                       da ? 'f.eks. Løn efter skat, SU, Pension' : 'e.g. Net salary, Student grant'
                     }
-                    className="w-full h-10 px-3 text-[13.5px] bg-[#FFFFFF] border border-[#CBD5E1] rounded-md text-[#0F172A] placeholder:text-[#94A3B8]"
+                    className="w-full h-10 px-3 text-[13.5px] bg-[#FFFFFF] dark:bg-[#111827] border border-[#CBD5E1] dark:border-[#334155] rounded-md text-[#0F172A] dark:text-[#F1F5F9] placeholder:text-[#94A3B8] dark:placeholder:text-[#64748B]"
                   />
                 </div>
 
                 <div className="sm:col-span-3">
                   <label
                     htmlFor="builder-inc-amount"
-                    className="block text-[12px] font-medium text-[#475569] mb-1"
+                    className="block text-[12px] font-medium text-[#475569] dark:text-[#94A3B8] mb-1"
                   >
                     {da
                       ? `Beløb (${currency === 'DKK' ? 'kr.' : 'EUR'})`
@@ -761,22 +761,22 @@ export const BudgetBuilderFlow: React.FC<BudgetBuilderFlowProps> = ({
                       setIncError(null);
                     }}
                     placeholder={da ? 'f.eks. 18500' : 'e.g. 2500'}
-                    className="w-full h-10 px-3 text-[13.5px] bg-[#FFFFFF] border border-[#CBD5E1] rounded-md text-[#0F172A] placeholder:text-[#94A3B8] tabular"
+                    className="w-full h-10 px-3 text-[13.5px] bg-[#FFFFFF] dark:bg-[#111827] border border-[#CBD5E1] dark:border-[#334155] rounded-md text-[#0F172A] dark:text-[#F1F5F9] placeholder:text-[#94A3B8] dark:placeholder:text-[#64748B] tabular"
                   />
                 </div>
 
                 <div className="sm:col-span-4 flex flex-col">
-                  <span className="text-[12px] font-medium text-[#475569] mb-1">
+                  <span className="text-[12px] font-medium text-[#475569] dark:text-[#94A3B8] mb-1">
                     {da ? 'Hvor ofte?' : 'How often?'}
                   </span>
-                  <div className="inline-flex items-center p-0.5 bg-[#F1F5F9] border border-[#E2E8F0] rounded-md h-10">
+                  <div className="inline-flex items-center p-0.5 bg-[#F1F5F9] dark:bg-[#1E293B] border border-[#E2E8F0] dark:border-[#1E293B] rounded-md h-10">
                     <button
                       type="button"
                       onClick={() => setIncFreq('monthly')}
                       className={`flex-1 h-full px-2.5 rounded text-[12px] font-medium transition-colors whitespace-nowrap ${
                         incFreq === 'monthly'
-                          ? 'bg-[#FFFFFF] text-[#0F172A] border border-[#CBD5E1]'
-                          : 'text-[#64748B] hover:text-[#0F172A] border border-transparent'
+                          ? 'bg-[#FFFFFF] dark:bg-[#111827] text-[#0F172A] dark:text-[#F1F5F9] border border-[#CBD5E1] dark:border-[#334155]'
+                          : 'text-[#64748B] dark:text-[#94A3B8] hover:text-[#0F172A] dark:hover:text-[#F1F5F9] border border-transparent'
                       }`}
                     >
                       {da ? 'Hver måned' : 'Every month'}
@@ -786,8 +786,8 @@ export const BudgetBuilderFlow: React.FC<BudgetBuilderFlowProps> = ({
                       onClick={() => setIncFreq('custom_months')}
                       className={`flex-1 h-full px-2.5 rounded text-[12px] font-medium transition-colors whitespace-nowrap ${
                         incFreq === 'custom_months'
-                          ? 'bg-[#FFFFFF] text-[#0F172A] border border-[#CBD5E1]'
-                          : 'text-[#64748B] hover:text-[#0F172A] border border-transparent'
+                          ? 'bg-[#FFFFFF] dark:bg-[#111827] text-[#0F172A] dark:text-[#F1F5F9] border border-[#CBD5E1] dark:border-[#334155]'
+                          : 'text-[#64748B] dark:text-[#94A3B8] hover:text-[#0F172A] dark:hover:text-[#F1F5F9] border border-transparent'
                       }`}
                     >
                       {da ? 'Valgte måneder' : 'Specific months'}
@@ -797,9 +797,9 @@ export const BudgetBuilderFlow: React.FC<BudgetBuilderFlowProps> = ({
               </div>
 
               {incFreq === 'custom_months' && (
-                <div className="p-3.5 rounded-md bg-[#F8FAFC] border border-[#E2E8F0]">
+                <div className="p-3.5 rounded-md bg-[#F8FAFC] dark:bg-[#0F172A] border border-[#E2E8F0] dark:border-[#1E293B]">
                   <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
-                    <span className="text-[12px] font-medium text-[#475569]">
+                    <span className="text-[12px] font-medium text-[#475569] dark:text-[#94A3B8]">
                       {da
                         ? 'Vælg hvilke måneder indtægten kommer'
                         : 'Choose which months this income arrives'}
@@ -807,7 +807,7 @@ export const BudgetBuilderFlow: React.FC<BudgetBuilderFlowProps> = ({
                     <button
                       type="button"
                       onClick={() => setIncSelectedMonths(new Array<boolean>(12).fill(true))}
-                      className="text-[11.5px] font-medium text-[#3A4C86] hover:underline"
+                      className="text-[11.5px] font-medium text-[#3A4C86] dark:text-[#93A8E8] hover:underline"
                     >
                       {da ? 'Vælg alle 12' : 'Select all 12'}
                     </button>
@@ -826,8 +826,8 @@ export const BudgetBuilderFlow: React.FC<BudgetBuilderFlowProps> = ({
                           }
                           className={`h-8 rounded border text-[11.5px] font-medium transition-colors ${
                             active
-                              ? 'bg-[#172A3A] border-[#172A3A] text-[#FFFFFF]'
-                              : 'bg-[#FFFFFF] border-[#E2E8F0] text-[#64748B] hover:border-[#CBD5E1]'
+                              ? 'bg-[#172A3A] dark:bg-[#F1F5F9] dark:text-[#0B1120] border-[#172A3A] dark:border-[#94A3B8] text-[#FFFFFF]'
+                              : 'bg-[#FFFFFF] dark:bg-[#111827] border-[#E2E8F0] dark:border-[#1E293B] text-[#64748B] dark:text-[#94A3B8] hover:border-[#CBD5E1] dark:hover:border-[#475569]'
                           }`}
                         >
                           {label}
@@ -839,7 +839,7 @@ export const BudgetBuilderFlow: React.FC<BudgetBuilderFlowProps> = ({
               )}
 
               {incError && (
-                <p className="text-[12px] text-[#B42840]" role="alert">
+                <p className="text-[12px] text-[#B42840] dark:text-[#FB7185]" role="alert">
                   {incError}
                 </p>
               )}
@@ -847,7 +847,7 @@ export const BudgetBuilderFlow: React.FC<BudgetBuilderFlowProps> = ({
               <div className="flex flex-wrap items-center gap-2">
                 <button
                   type="submit"
-                  className="h-9 px-4 inline-flex items-center gap-1.5 rounded-md border border-emerald-200 bg-emerald-50 text-[12.5px] font-medium text-emerald-800 hover:bg-emerald-100 hover:border-emerald-300 transition-colors whitespace-nowrap"
+                  className="h-9 px-4 inline-flex items-center gap-1.5 rounded-md border border-emerald-200 dark:border-[#14533E] bg-emerald-50 dark:bg-[#052E23]/70 text-[12.5px] font-medium text-emerald-800 dark:text-[#34D399] hover:bg-emerald-100 dark:hover:bg-[#0B3D2E] hover:border-emerald-300 dark:hover:border-[#1F6E54] transition-colors whitespace-nowrap"
                 >
                   {editingIncId ? (
                     <Check className="w-3.5 h-3.5 text-emerald-700" />
@@ -869,7 +869,7 @@ export const BudgetBuilderFlow: React.FC<BudgetBuilderFlowProps> = ({
                   <button
                     type="button"
                     onClick={resetIncomeForm}
-                    className="h-9 px-3 rounded-md border border-[#E2E8F0] bg-[#FFFFFF] text-[12px] font-medium text-[#475569] hover:text-[#0F172A] hover:bg-[#F8FAFC] whitespace-nowrap"
+                    className="h-9 px-3 rounded-md border border-[#E2E8F0] dark:border-[#1E293B] bg-[#FFFFFF] dark:bg-[#111827] text-[12px] font-medium text-[#475569] dark:text-[#94A3B8] hover:text-[#0F172A] dark:hover:text-[#F1F5F9] hover:bg-[#F8FAFC] dark:hover:bg-[#1E293B]/70 whitespace-nowrap"
                   >
                     {t(language, 'cancel')}
                   </button>
@@ -879,26 +879,26 @@ export const BudgetBuilderFlow: React.FC<BudgetBuilderFlowProps> = ({
 
             {/* Added Incomes List */}
             {incomeItems.length > 0 && (
-              <div className="pt-5 border-t border-[#EDF1F5]">
+              <div className="pt-5 border-t border-[#EDF1F5] dark:border-[#1E293B]">
                 <div className="flex flex-wrap items-baseline justify-between gap-2 mb-3">
-                  <h2 className="text-[13px] font-semibold text-[#0F172A]">
+                  <h2 className="text-[13px] font-semibold text-[#0F172A] dark:text-[#F1F5F9]">
                     {da ? 'Dine indtægter' : 'Your income'}
                   </h2>
-                  <div className="text-[13px] text-[#475569] tabular">
+                  <div className="text-[13px] text-[#475569] dark:text-[#94A3B8] tabular">
                     {da ? 'Gennemsnit pr. måned:' : 'Monthly average:'}{' '}
-                    <strong className="font-semibold text-[#157A5B]">
+                    <strong className="font-semibold text-[#157A5B] dark:text-[#34D399]">
                       {fmt(avgMonthlyIncomeDkk)}/{da ? 'md.' : 'mo'}
                     </strong>
-                    <span className="mx-1.5 text-[#CBD5E1]" aria-hidden="true">
+                    <span className="mx-1.5 text-[#CBD5E1] dark:text-[#334155]" aria-hidden="true">
                       ·
                     </span>
-                    <span className="text-[#64748B]">
+                    <span className="text-[#64748B] dark:text-[#94A3B8]">
                       {fmt(summary.totalIncomeDkk)}/{da ? 'år' : 'yr'}
                     </span>
                   </div>
                 </div>
 
-                <div className="divide-y divide-[#EDF1F5] border-t border-b border-[#EDF1F5]">
+                <div className="divide-y divide-[#EDF1F5] dark:divide-[#1E293B] border-t border-b border-[#EDF1F5] dark:border-[#1E293B]">
                   {incomeItems.map((item) => {
                     const vals = getLineItemMonthlyValues(item, basis);
                     const avgPerMonth = vals.annualTotal / 12;
@@ -907,24 +907,24 @@ export const BudgetBuilderFlow: React.FC<BudgetBuilderFlowProps> = ({
                       <div
                         key={item.id}
                         className={`py-2.5 flex items-center justify-between gap-3 text-[13px] ${
-                          isEditing ? 'bg-[#F8FAFC] -mx-2 px-2 rounded' : ''
+                          isEditing ? 'bg-[#F8FAFC] dark:bg-[#0F172A] -mx-2 px-2 rounded' : ''
                         }`}
                       >
                         <div className="min-w-0">
-                          <div className="font-medium text-[#0F172A] truncate">
+                          <div className="font-medium text-[#0F172A] dark:text-[#F1F5F9] truncate">
                             {item.title}
                           </div>
-                          <div className="text-[11.5px] text-[#64748B]">
+                          <div className="text-[11.5px] text-[#64748B] dark:text-[#94A3B8]">
                             {describeFrequency(item)}
                           </div>
                         </div>
 
                         <div className="flex items-center gap-2 shrink-0 tabular">
                           <div className="text-right mr-1">
-                            <div className="font-semibold text-[#157A5B]">
+                            <div className="font-semibold text-[#157A5B] dark:text-[#34D399]">
                               {fmt(avgPerMonth)}/{da ? 'md.' : 'mo'}
                             </div>
-                            <div className="text-[11px] text-[#64748B]">
+                            <div className="text-[11px] text-[#64748B] dark:text-[#94A3B8]">
                               {fmt(vals.annualTotal)}/{da ? 'år' : 'yr'}
                             </div>
                           </div>
@@ -933,7 +933,7 @@ export const BudgetBuilderFlow: React.FC<BudgetBuilderFlowProps> = ({
                             onClick={() => handleStartEditIncome(item)}
                             aria-label={`${da ? 'Redigér' : 'Edit'} ${item.title}`}
                             title={da ? 'Ret indtægt' : 'Edit income'}
-                            className="w-8 h-8 inline-flex items-center justify-center rounded text-[#64748B] hover:text-[#0F172A] hover:bg-[#F1F5F9] transition-colors"
+                            className="w-8 h-8 inline-flex items-center justify-center rounded text-[#64748B] dark:text-[#94A3B8] hover:text-[#0F172A] dark:hover:text-[#F1F5F9] hover:bg-[#F1F5F9] dark:hover:bg-[#1E293B] transition-colors"
                           >
                             <Pencil className="w-3.5 h-3.5" />
                           </button>
@@ -944,7 +944,7 @@ export const BudgetBuilderFlow: React.FC<BudgetBuilderFlowProps> = ({
                               onDeleteAnnualItem(item.id);
                             }}
                             aria-label={`${da ? 'Fjern' : 'Remove'} ${item.title}`}
-                            className="w-8 h-8 inline-flex items-center justify-center rounded text-[#94A3B8] hover:text-[#B42840] hover:bg-[#FDF2F4] transition-colors"
+                            className="w-8 h-8 inline-flex items-center justify-center rounded text-[#94A3B8] dark:text-[#64748B] hover:text-[#B42840] dark:hover:text-[#FDA4AF] hover:bg-[#FDF2F4] dark:hover:bg-[#4C1423]/70 transition-colors"
                           >
                             <Trash2 className="w-3.5 h-3.5" />
                           </button>
@@ -957,26 +957,26 @@ export const BudgetBuilderFlow: React.FC<BudgetBuilderFlowProps> = ({
             )}
 
             {/* Current Budget Account Balance (- Deficit / + Surplus) */}
-            <div className="pt-5 border-t border-[#EDF1F5]">
-              <div className="p-4 rounded-lg bg-[#F8FAFC] border border-[#E2E8F0] flex flex-col gap-3">
+            <div className="pt-5 border-t border-[#EDF1F5] dark:border-[#1E293B]">
+              <div className="p-4 rounded-lg bg-[#F8FAFC] dark:bg-[#0F172A] border border-[#E2E8F0] dark:border-[#1E293B] flex flex-col gap-3">
                 <div className="flex flex-wrap items-start justify-between gap-2">
                   <div className="max-w-[540px]">
                     <label
                       htmlFor="builder-opening-balance"
-                      className="block text-[13.5px] font-semibold text-[#0F172A]"
+                      className="block text-[13.5px] font-semibold text-[#0F172A] dark:text-[#F1F5F9]"
                     >
                       {da
                         ? 'Nuværende saldo på budgetkonto (overskud eller underskud)'
                         : 'Current budget account balance (surplus or deficit)'}
                     </label>
-                    <p className="mt-0.5 text-[12px] text-[#64748B] leading-relaxed">
+                    <p className="mt-0.5 text-[12px] text-[#64748B] dark:text-[#94A3B8] leading-relaxed">
                       {da
                         ? 'Skriv både plus (+) eller minus (−), f.eks. −2.500 kr. Et negativt beløb starter kontoen i underskud, mens et positivt beløb giver en startbuffer fra dag ét.'
                         : 'Enter either a positive (+) or negative (−) balance, e.g. −2,500. A negative balance starts the account in deficit, while a positive balance gives a starting cushion from day one.'}
                     </p>
                   </div>
                   {openingSavedFlash && (
-                    <span className="text-[12px] font-medium text-[#157A5B] inline-flex items-center gap-1 whitespace-nowrap">
+                    <span className="text-[12px] font-medium text-[#157A5B] dark:text-[#34D399] inline-flex items-center gap-1 whitespace-nowrap">
                       <Check className="w-3.5 h-3.5" />
                       {da ? 'Gemt i Startsaldo' : 'Saved to Starting balance'}
                     </span>
@@ -1008,11 +1008,11 @@ export const BudgetBuilderFlow: React.FC<BudgetBuilderFlowProps> = ({
           </div>
 
           {/* Step 1 Footer — Always includes clear ← Tilbage */}
-          <div className="px-6 sm:px-8 py-4 bg-[#F8FAFC] border-t border-[#E2E8F0] flex flex-wrap items-center justify-between gap-3">
+          <div className="px-6 sm:px-8 py-4 bg-[#F8FAFC] dark:bg-[#0F172A] border-t border-[#E2E8F0] dark:border-[#1E293B] flex flex-wrap items-center justify-between gap-3">
             <button
               type="button"
               onClick={handleGoBack}
-              className="h-10 px-4 inline-flex items-center gap-1.5 rounded-md border border-[#CBD5E1] bg-[#FFFFFF] text-[13px] font-medium text-[#334155] hover:text-[#0F172A] hover:bg-[#F1F5F9] transition-colors whitespace-nowrap"
+              className="h-10 px-4 inline-flex items-center gap-1.5 rounded-md border border-[#CBD5E1] dark:border-[#334155] bg-[#FFFFFF] dark:bg-[#111827] text-[13px] font-medium text-[#334155] dark:text-[#CBD5E1] hover:text-[#0F172A] dark:hover:text-[#F1F5F9] hover:bg-[#F1F5F9] dark:hover:bg-[#1E293B] transition-colors whitespace-nowrap"
             >
               <ArrowLeft className="w-4 h-4 shrink-0" />
               <span>{resolvedStep1BackLabel}</span>
@@ -1021,9 +1021,9 @@ export const BudgetBuilderFlow: React.FC<BudgetBuilderFlowProps> = ({
             <div className="flex flex-wrap items-center gap-3">
               {incomeItems.length > 0 ? (
                 <>
-                  <span className="text-[12.5px] text-[#475569] tabular hidden sm:inline">
+                  <span className="text-[12.5px] text-[#475569] dark:text-[#94A3B8] tabular hidden sm:inline">
                     {da ? 'Indtægt klar:' : 'Income ready:'}{' '}
-                    <strong className="font-semibold text-[#157A5B]">
+                    <strong className="font-semibold text-[#157A5B] dark:text-[#34D399]">
                       {fmt(avgMonthlyIncomeDkk)}/{da ? 'md.' : 'mo'}
                     </strong>
                   </span>
@@ -1033,7 +1033,7 @@ export const BudgetBuilderFlow: React.FC<BudgetBuilderFlowProps> = ({
                       commitOpeningBalance();
                       onChangeStep(2);
                     }}
-                    className="h-10 px-5 inline-flex items-center gap-2 rounded-md bg-[#172A3A] text-[13px] font-medium text-[#FFFFFF] hover:bg-[#223B50] transition-colors whitespace-nowrap"
+                    className="h-10 px-5 inline-flex items-center gap-2 rounded-md bg-[#172A3A] dark:bg-[#F1F5F9] dark:text-[#0B1120] text-[13px] font-medium text-[#FFFFFF] hover:bg-[#223B50] dark:hover:bg-[#E2E8F0] transition-colors whitespace-nowrap"
                   >
                     <span>{t(language, 'builderNextToExpenses')}</span>
                     <ArrowRight className="w-4 h-4 shrink-0" />
@@ -1046,7 +1046,7 @@ export const BudgetBuilderFlow: React.FC<BudgetBuilderFlowProps> = ({
                     commitOpeningBalance();
                     onChangeStep(2);
                   }}
-                  className="h-10 px-4 inline-flex items-center gap-1.5 rounded-md border border-[#CBD5E1] bg-[#FFFFFF] text-[12.5px] font-medium text-[#334155] hover:text-[#0F172A] hover:bg-[#F1F5F9] transition-colors whitespace-nowrap"
+                  className="h-10 px-4 inline-flex items-center gap-1.5 rounded-md border border-[#CBD5E1] dark:border-[#334155] bg-[#FFFFFF] dark:bg-[#111827] text-[12.5px] font-medium text-[#334155] dark:text-[#CBD5E1] hover:text-[#0F172A] dark:hover:text-[#F1F5F9] hover:bg-[#F1F5F9] dark:hover:bg-[#1E293B] transition-colors whitespace-nowrap"
                 >
                   <span>
                     {da ? 'Fortsæt uden indtægt (kun udgiftskonto)' : 'Continue without income'}
@@ -1061,40 +1061,40 @@ export const BudgetBuilderFlow: React.FC<BudgetBuilderFlowProps> = ({
 
       {/* STEP 2 — 12-Måneders Udgiftsmodul */}
       {step === 2 && (
-        <section className="bg-[#FFFFFF] border border-[#E2E8F0] rounded-xl overflow-hidden">
+        <section className="bg-[#FFFFFF] dark:bg-[#111827] border border-[#E2E8F0] dark:border-[#1E293B] rounded-xl overflow-hidden">
           <div className="h-[3px] w-full bg-[#B42840]" />
-          <div className="px-6 sm:px-8 pt-6 pb-5 border-b border-[#EDF1F5] flex flex-wrap items-start justify-between gap-4">
+          <div className="px-6 sm:px-8 pt-6 pb-5 border-b border-[#EDF1F5] dark:border-[#1E293B] flex flex-wrap items-start justify-between gap-4">
             <div className="max-w-[540px]">
-              <div className="text-[12px] font-medium text-[#B42840]">
+              <div className="text-[12px] font-medium text-[#B42840] dark:text-[#FB7185]">
                 {da ? 'Budgetmodul 2 af 3 · Udgiftsmodul' : 'Budget module 2 of 3 · Expenses module'}
               </div>
-              <h1 className="mt-1.5 text-[21px] sm:text-[24px] font-semibold tracking-[-0.02em] text-[#0F172A]">
+              <h1 className="mt-1.5 text-[21px] sm:text-[24px] font-semibold tracking-[-0.02em] text-[#0F172A] dark:text-[#F1F5F9]">
                 {t(language, 'builderStep2Title')}
               </h1>
-              <p className="mt-1 text-[13.5px] text-[#475569] leading-relaxed">
+              <p className="mt-1 text-[13.5px] text-[#475569] dark:text-[#94A3B8] leading-relaxed">
                 {t(language, 'builderStep2Subtitle')}
               </p>
             </div>
 
             {/* Live plain-language summary */}
-            <div className="px-4 py-3 rounded-lg bg-[#F8FAFC] border border-[#E2E8F0] min-w-[260px]">
-              <div className="text-[11.5px] font-medium text-[#64748B]">
+            <div className="px-4 py-3 rounded-lg bg-[#F8FAFC] dark:bg-[#0F172A] border border-[#E2E8F0] dark:border-[#1E293B] min-w-[260px]">
+              <div className="text-[11.5px] font-medium text-[#64748B] dark:text-[#94A3B8]">
                 {t(language, 'plainLeftAfterFixedLabel')}
               </div>
               <div
                 className={`mt-0.5 text-[20px] font-semibold tracking-[-0.02em] tabular ${
-                  avgMonthlyLeftoverDkk >= 0 ? 'text-[#157A5B]' : 'text-[#B42840]'
+                  avgMonthlyLeftoverDkk >= 0 ? 'text-[#157A5B] dark:text-[#34D399]' : 'text-[#B42840] dark:text-[#FB7185]'
                 }`}
               >
                 {fmt(avgMonthlyLeftoverDkk)}/{da ? 'md.' : 'mo'}
               </div>
-              <div className="mt-1 text-[11px] text-[#64748B] tabular">
+              <div className="mt-1 text-[11px] text-[#64748B] dark:text-[#94A3B8] tabular">
                 {da ? 'Indtægt' : 'Income'}:{' '}
-                <span className="text-[#157A5B] font-medium">
+                <span className="text-[#157A5B] dark:text-[#34D399] font-medium">
                   {fmt(avgMonthlyIncomeDkk, { decimals: 0 })}
                 </span>{' '}
                 · {da ? 'Udgifter' : 'Expenses'}:{' '}
-                <span className="text-[#B42840] font-medium">
+                <span className="text-[#B42840] dark:text-[#FB7185] font-medium">
                   {fmt(avgMonthlyExpenseDkk, { decimals: 0 })}
                 </span>
               </div>
@@ -1104,7 +1104,7 @@ export const BudgetBuilderFlow: React.FC<BudgetBuilderFlowProps> = ({
           <div className="px-6 sm:px-8 py-6 flex flex-col gap-6">
             {/* Quick Beginner Expense Presets */}
             <div>
-              <div className="text-[12px] font-medium text-[#475569] mb-2">
+              <div className="text-[12px] font-medium text-[#475569] dark:text-[#94A3B8] mb-2">
                 {da
                   ? 'Klik på en typisk udgift — eller indtast din egen'
                   : 'Click a common expense — or type your own'}
@@ -1123,10 +1123,10 @@ export const BudgetBuilderFlow: React.FC<BudgetBuilderFlowProps> = ({
                       onClick={() => handleSelectExpensePreset(preset)}
                       className={`h-8 px-3 rounded-md border text-[12.5px] font-medium inline-flex items-center gap-1.5 transition-colors whitespace-nowrap ${
                         selected
-                          ? 'border-[#B42840] bg-[#FFF1F2] text-[#0F172A]'
+                          ? 'border-[#B42840] dark:border-[#FB7185] bg-[#FFF1F2] dark:bg-[#3B111C]/55 text-[#0F172A] dark:text-[#F1F5F9]'
                           : alreadyAdded
-                          ? 'border-[#D1FAE5] bg-[#ECFDF5] text-[#157A5B]'
-                          : 'border-[#E2E8F0] bg-[#FFFFFF] text-[#334155] hover:border-[#CBD5E1] hover:bg-[#F8FAFC]'
+                          ? 'border-[#D1FAE5] dark:border-[#14533E] bg-[#ECFDF5] dark:bg-[#052E23]/60 text-[#157A5B] dark:text-[#34D399]'
+                          : 'border-[#E2E8F0] dark:border-[#1E293B] bg-[#FFFFFF] dark:bg-[#111827] text-[#334155] dark:text-[#CBD5E1] hover:border-[#CBD5E1] dark:hover:border-[#475569] hover:bg-[#F8FAFC] dark:hover:bg-[#1E293B]/70'
                       }`}
                     >
                       {alreadyAdded && <Check className="w-3 h-3 shrink-0" />}
@@ -1140,14 +1140,14 @@ export const BudgetBuilderFlow: React.FC<BudgetBuilderFlowProps> = ({
             {/* Add / Edit Expense Form */}
             <form onSubmit={handleAddExpense} className="flex flex-col gap-3.5">
               {editingExpId && (
-                <div className="px-3.5 py-2 rounded-md bg-[#F8FAFC] border border-[#CBD5E1] flex items-center justify-between gap-2 text-[12px]">
-                  <span className="font-medium text-[#0F172A]">
+                <div className="px-3.5 py-2 rounded-md bg-[#F8FAFC] dark:bg-[#0F172A] border border-[#CBD5E1] dark:border-[#334155] flex items-center justify-between gap-2 text-[12px]">
+                  <span className="font-medium text-[#0F172A] dark:text-[#F1F5F9]">
                     {da ? `Retter udgift: ${expTitle}` : `Editing expense: ${expTitle}`}
                   </span>
                   <button
                     type="button"
                     onClick={resetExpenseForm}
-                    className="inline-flex items-center gap-1 text-[#475569] hover:text-[#0F172A] font-medium whitespace-nowrap"
+                    className="inline-flex items-center gap-1 text-[#475569] dark:text-[#94A3B8] hover:text-[#0F172A] dark:hover:text-[#F1F5F9] font-medium whitespace-nowrap"
                   >
                     <X className="w-3.5 h-3.5" />
                     <span>{da ? 'Annullér rettelse' : 'Cancel edit'}</span>
@@ -1159,7 +1159,7 @@ export const BudgetBuilderFlow: React.FC<BudgetBuilderFlowProps> = ({
                 <div className="sm:col-span-4">
                   <label
                     htmlFor="builder-exp-title"
-                    className="block text-[12px] font-medium text-[#475569] mb-1"
+                    className="block text-[12px] font-medium text-[#475569] dark:text-[#94A3B8] mb-1"
                   >
                     {da ? 'Udgift' : 'Expense'}
                   </label>
@@ -1172,14 +1172,14 @@ export const BudgetBuilderFlow: React.FC<BudgetBuilderFlowProps> = ({
                       setExpError(null);
                     }}
                     placeholder={da ? 'f.eks. Husleje / Bolig' : 'e.g. Rent / Housing'}
-                    className="w-full h-10 px-3 text-[13.5px] bg-[#FFFFFF] border border-[#CBD5E1] rounded-md text-[#0F172A] placeholder:text-[#94A3B8]"
+                    className="w-full h-10 px-3 text-[13.5px] bg-[#FFFFFF] dark:bg-[#111827] border border-[#CBD5E1] dark:border-[#334155] rounded-md text-[#0F172A] dark:text-[#F1F5F9] placeholder:text-[#94A3B8] dark:placeholder:text-[#64748B]"
                   />
                 </div>
 
                 <div className="sm:col-span-3">
                   <label
                     htmlFor="builder-exp-amount"
-                    className="block text-[12px] font-medium text-[#475569] mb-1"
+                    className="block text-[12px] font-medium text-[#475569] dark:text-[#94A3B8] mb-1"
                   >
                     {expFreq === 'monthly'
                       ? da
@@ -1200,15 +1200,15 @@ export const BudgetBuilderFlow: React.FC<BudgetBuilderFlowProps> = ({
                       setExpError(null);
                     }}
                     placeholder={da ? 'f.eks. 6500' : 'e.g. 900'}
-                    className="w-full h-10 px-3 text-[13.5px] bg-[#FFFFFF] border border-[#CBD5E1] rounded-md text-[#0F172A] placeholder:text-[#94A3B8] tabular"
+                    className="w-full h-10 px-3 text-[13.5px] bg-[#FFFFFF] dark:bg-[#111827] border border-[#CBD5E1] dark:border-[#334155] rounded-md text-[#0F172A] dark:text-[#F1F5F9] placeholder:text-[#94A3B8] dark:placeholder:text-[#64748B] tabular"
                   />
                 </div>
 
                 <div className="sm:col-span-5 flex flex-col">
-                  <span className="text-[12px] font-medium text-[#475569] mb-1">
+                  <span className="text-[12px] font-medium text-[#475569] dark:text-[#94A3B8] mb-1">
                     {da ? 'Hvor ofte betales den?' : 'Payment frequency'}
                   </span>
-                  <div className="inline-flex items-center p-0.5 bg-[#F1F5F9] border border-[#E2E8F0] rounded-md h-10">
+                  <div className="inline-flex items-center p-0.5 bg-[#F1F5F9] dark:bg-[#1E293B] border border-[#E2E8F0] dark:border-[#1E293B] rounded-md h-10">
                     {(
                       [
                         { id: 'monthly', da: 'Hver md.', en: 'Monthly' },
@@ -1223,8 +1223,8 @@ export const BudgetBuilderFlow: React.FC<BudgetBuilderFlowProps> = ({
                         onClick={() => handleSelectExpenseFreq(opt.id)}
                         className={`flex-1 h-full px-2 rounded text-[11.5px] font-medium transition-colors whitespace-nowrap ${
                           expFreq === opt.id
-                            ? 'bg-[#FFFFFF] text-[#0F172A] border border-[#CBD5E1]'
-                            : 'text-[#64748B] hover:text-[#0F172A] border border-transparent'
+                            ? 'bg-[#FFFFFF] dark:bg-[#111827] text-[#0F172A] dark:text-[#F1F5F9] border border-[#CBD5E1] dark:border-[#334155]'
+                            : 'text-[#64748B] dark:text-[#94A3B8] hover:text-[#0F172A] dark:hover:text-[#F1F5F9] border border-transparent'
                         }`}
                       >
                         {da ? opt.da : opt.en}
@@ -1235,8 +1235,8 @@ export const BudgetBuilderFlow: React.FC<BudgetBuilderFlowProps> = ({
               </div>
 
               {expFreq === 'custom_months' && (
-                <div className="p-3.5 rounded-md bg-[#F8FAFC] border border-[#E2E8F0]">
-                  <div className="text-[12px] font-medium text-[#475569] mb-2">
+                <div className="p-3.5 rounded-md bg-[#F8FAFC] dark:bg-[#0F172A] border border-[#E2E8F0] dark:border-[#1E293B]">
+                  <div className="text-[12px] font-medium text-[#475569] dark:text-[#94A3B8] mb-2">
                     {da
                       ? 'Vælg hvilke måneder regningen betales'
                       : 'Select the months this bill is paid'}
@@ -1255,8 +1255,8 @@ export const BudgetBuilderFlow: React.FC<BudgetBuilderFlowProps> = ({
                           }
                           className={`h-8 rounded border text-[11.5px] font-medium transition-colors ${
                             active
-                              ? 'bg-[#172A3A] border-[#172A3A] text-[#FFFFFF]'
-                              : 'bg-[#FFFFFF] border-[#E2E8F0] text-[#64748B] hover:border-[#CBD5E1]'
+                              ? 'bg-[#172A3A] dark:bg-[#F1F5F9] dark:text-[#0B1120] border-[#172A3A] dark:border-[#94A3B8] text-[#FFFFFF]'
+                              : 'bg-[#FFFFFF] dark:bg-[#111827] border-[#E2E8F0] dark:border-[#1E293B] text-[#64748B] dark:text-[#94A3B8] hover:border-[#CBD5E1] dark:hover:border-[#475569]'
                           }`}
                         >
                           {label}
@@ -1268,7 +1268,7 @@ export const BudgetBuilderFlow: React.FC<BudgetBuilderFlowProps> = ({
               )}
 
               {expError && (
-                <p className="text-[12px] text-[#B42840]" role="alert">
+                <p className="text-[12px] text-[#B42840] dark:text-[#FB7185]" role="alert">
                   {expError}
                 </p>
               )}
@@ -1276,7 +1276,7 @@ export const BudgetBuilderFlow: React.FC<BudgetBuilderFlowProps> = ({
               <div className="flex flex-wrap items-center gap-2">
                 <button
                   type="submit"
-                  className="h-9 px-4 inline-flex items-center gap-1.5 rounded-md border border-rose-200 bg-rose-50 text-[12.5px] font-medium text-rose-800 hover:bg-rose-100 hover:border-rose-300 transition-colors whitespace-nowrap"
+                  className="h-9 px-4 inline-flex items-center gap-1.5 rounded-md border border-rose-200 dark:border-[#6B1D30] bg-rose-50 dark:bg-[#3B111C]/70 text-[12.5px] font-medium text-rose-800 dark:text-[#FB7185] hover:bg-rose-100 dark:hover:bg-[#4C1423] hover:border-rose-300 dark:hover:border-[#88243D] transition-colors whitespace-nowrap"
                 >
                   {editingExpId ? (
                     <Check className="w-3.5 h-3.5 text-rose-700" />
@@ -1298,7 +1298,7 @@ export const BudgetBuilderFlow: React.FC<BudgetBuilderFlowProps> = ({
                   <button
                     type="button"
                     onClick={resetExpenseForm}
-                    className="h-9 px-3 rounded-md border border-[#E2E8F0] bg-[#FFFFFF] text-[12px] font-medium text-[#475569] hover:text-[#0F172A] hover:bg-[#F8FAFC] whitespace-nowrap"
+                    className="h-9 px-3 rounded-md border border-[#E2E8F0] dark:border-[#1E293B] bg-[#FFFFFF] dark:bg-[#111827] text-[12px] font-medium text-[#475569] dark:text-[#94A3B8] hover:text-[#0F172A] dark:hover:text-[#F1F5F9] hover:bg-[#F8FAFC] dark:hover:bg-[#1E293B]/70 whitespace-nowrap"
                   >
                     {t(language, 'cancel')}
                   </button>
@@ -1308,19 +1308,19 @@ export const BudgetBuilderFlow: React.FC<BudgetBuilderFlowProps> = ({
 
             {/* Added Expenses List */}
             {expenseItems.length > 0 && (
-              <div className="pt-5 border-t border-[#EDF1F5]">
+              <div className="pt-5 border-t border-[#EDF1F5] dark:border-[#1E293B]">
                 <div className="flex flex-wrap items-baseline justify-between gap-2 mb-3">
-                  <h2 className="text-[13px] font-semibold text-[#0F172A]">
+                  <h2 className="text-[13px] font-semibold text-[#0F172A] dark:text-[#F1F5F9]">
                     {da
                       ? `Dine udgifter (${expenseItems.length})`
                       : `Your expenses (${expenseItems.length})`}
                   </h2>
-                  <div className="text-[12.5px] text-[#64748B] tabular">
+                  <div className="text-[12.5px] text-[#64748B] dark:text-[#94A3B8] tabular">
                     {da ? 'Samlet pr. måned i snit:' : 'Monthly average:'}{' '}
-                    <strong className="font-semibold text-[#B42840]">
+                    <strong className="font-semibold text-[#B42840] dark:text-[#FB7185]">
                       {fmt(avgMonthlyExpenseDkk)}/{da ? 'md.' : 'mo'}
                     </strong>
-                    <span className="mx-1.5 text-[#CBD5E1]" aria-hidden="true">
+                    <span className="mx-1.5 text-[#CBD5E1] dark:text-[#334155]" aria-hidden="true">
                       ·
                     </span>
                     <span>
@@ -1329,7 +1329,7 @@ export const BudgetBuilderFlow: React.FC<BudgetBuilderFlowProps> = ({
                   </div>
                 </div>
 
-                <div className="divide-y divide-[#EDF1F5] border-t border-b border-[#EDF1F5]">
+                <div className="divide-y divide-[#EDF1F5] dark:divide-[#1E293B] border-t border-b border-[#EDF1F5] dark:border-[#1E293B]">
                   {expenseItems.map((item) => {
                     const vals = getLineItemMonthlyValues(item, basis);
                     const avgPerMonth = vals.annualTotal / 12;
@@ -1338,24 +1338,24 @@ export const BudgetBuilderFlow: React.FC<BudgetBuilderFlowProps> = ({
                       <div
                         key={item.id}
                         className={`py-2.5 flex items-center justify-between gap-3 text-[13px] ${
-                          isEditing ? 'bg-[#F8FAFC] -mx-2 px-2 rounded' : ''
+                          isEditing ? 'bg-[#F8FAFC] dark:bg-[#0F172A] -mx-2 px-2 rounded' : ''
                         }`}
                       >
                         <div className="min-w-0">
-                          <div className="font-medium text-[#0F172A] truncate">
+                          <div className="font-medium text-[#0F172A] dark:text-[#F1F5F9] truncate">
                             {item.title}
                           </div>
-                          <div className="text-[11.5px] text-[#64748B]">
+                          <div className="text-[11.5px] text-[#64748B] dark:text-[#94A3B8]">
                             {describeFrequency(item)}
                           </div>
                         </div>
 
                         <div className="flex items-center gap-2 shrink-0 tabular">
                           <div className="text-right mr-1">
-                            <div className="font-semibold text-[#B42840]">
+                            <div className="font-semibold text-[#B42840] dark:text-[#FB7185]">
                               {fmt(avgPerMonth)}/{da ? 'md.' : 'mo'}
                             </div>
-                            <div className="text-[11px] text-[#64748B]">
+                            <div className="text-[11px] text-[#64748B] dark:text-[#94A3B8]">
                               {fmt(vals.annualTotal)}/{da ? 'år' : 'yr'}
                             </div>
                           </div>
@@ -1364,7 +1364,7 @@ export const BudgetBuilderFlow: React.FC<BudgetBuilderFlowProps> = ({
                             onClick={() => handleStartEditExpense(item)}
                             aria-label={`${da ? 'Redigér' : 'Edit'} ${item.title}`}
                             title={da ? 'Ret udgift' : 'Edit expense'}
-                            className="w-8 h-8 inline-flex items-center justify-center rounded text-[#64748B] hover:text-[#0F172A] hover:bg-[#F1F5F9] transition-colors"
+                            className="w-8 h-8 inline-flex items-center justify-center rounded text-[#64748B] dark:text-[#94A3B8] hover:text-[#0F172A] dark:hover:text-[#F1F5F9] hover:bg-[#F1F5F9] dark:hover:bg-[#1E293B] transition-colors"
                           >
                             <Pencil className="w-3.5 h-3.5" />
                           </button>
@@ -1375,7 +1375,7 @@ export const BudgetBuilderFlow: React.FC<BudgetBuilderFlowProps> = ({
                               onDeleteAnnualItem(item.id);
                             }}
                             aria-label={`${da ? 'Fjern' : 'Remove'} ${item.title}`}
-                            className="w-8 h-8 inline-flex items-center justify-center rounded text-[#94A3B8] hover:text-[#B42840] hover:bg-[#FDF2F4] transition-colors"
+                            className="w-8 h-8 inline-flex items-center justify-center rounded text-[#94A3B8] dark:text-[#64748B] hover:text-[#B42840] dark:hover:text-[#FDA4AF] hover:bg-[#FDF2F4] dark:hover:bg-[#4C1423]/70 transition-colors"
                           >
                             <Trash2 className="w-3.5 h-3.5" />
                           </button>
@@ -1388,21 +1388,21 @@ export const BudgetBuilderFlow: React.FC<BudgetBuilderFlowProps> = ({
             )}
 
             {/* Simplified 12-Month Preview (Synced live with 12-Month Matrix engine) */}
-            <div className="pt-5 border-t border-[#EDF1F5]">
+            <div className="pt-5 border-t border-[#EDF1F5] dark:border-[#1E293B]">
               <div className="flex flex-wrap items-baseline justify-between gap-2 mb-3">
                 <div>
-                  <h2 className="text-[13px] font-semibold text-[#0F172A]">
+                  <h2 className="text-[13px] font-semibold text-[#0F172A] dark:text-[#F1F5F9]">
                     {da
                       ? 'Forhåndsvisning af 12-måneders budgetmatricen'
                       : 'Live 12-month budget matrix preview'}
                   </h2>
-                  <p className="text-[11.5px] text-[#64748B] mt-0.5">
+                  <p className="text-[11.5px] text-[#64748B] dark:text-[#94A3B8] mt-0.5">
                     {da
                       ? 'Opdateres i realtid — måneder under 0,00 kr. i slutsaldo markeres med blød rosa.'
                       : 'Updates in real time — months dipping below 0.00 are highlighted in soft rose.'}
                   </p>
                 </div>
-                <span className="text-[11px] text-[#64748B]">
+                <span className="text-[11px] text-[#64748B] dark:text-[#94A3B8]">
                   {da
                     ? 'Udgift · Tilbage i md. · Slutsaldo'
                     : 'Expense · Month net · Month-end'}
@@ -1437,21 +1437,21 @@ export const BudgetBuilderFlow: React.FC<BudgetBuilderFlowProps> = ({
                         )}: ${fmt(mRow.saldoIAltDkk)}`}
                         className={`rounded-md border overflow-hidden text-center ${
                           endNegative
-                            ? 'border-[#FECDD3] bg-[#FFF1F2]/70'
-                            : 'border-[#E2E8F0] bg-[#F8FAFC]'
+                            ? 'border-[#FECDD3] dark:border-[#6B1D30] bg-[#FFF1F2]/70 dark:bg-[#3B111C]/45'
+                            : 'border-[#E2E8F0] dark:border-[#1E293B] bg-[#F8FAFC] dark:bg-[#0F172A]'
                         }`}
                       >
                         <div className={`h-[3px] w-full ${barColor}`} />
                         <div className="px-1 py-2">
-                          <div className="text-[10.5px] font-semibold text-[#475569]">
+                          <div className="text-[10.5px] font-semibold text-[#475569] dark:text-[#94A3B8]">
                             {monthShorts[mRow.monthIndex]}
                           </div>
-                          <div className="mt-1 text-[11px] font-medium text-[#0F172A] tabular">
+                          <div className="mt-1 text-[11px] font-medium text-[#0F172A] dark:text-[#F1F5F9] tabular">
                             {formatCompactStrip(mRow.budgetExpenseDkk, currency, eurRate)}
                           </div>
                           <div
                             className={`mt-0.5 text-[10px] tabular ${
-                              monthNet < 0 ? 'text-[#B42840]' : 'text-[#157A5B]'
+                              monthNet < 0 ? 'text-[#B42840] dark:text-[#FB7185]' : 'text-[#157A5B] dark:text-[#34D399]'
                             }`}
                           >
                             {monthNet >= 0 ? '+' : ''}
@@ -1460,8 +1460,8 @@ export const BudgetBuilderFlow: React.FC<BudgetBuilderFlowProps> = ({
                           <div
                             className={`mt-1 pt-1 border-t text-[10px] font-semibold tabular ${
                               endNegative
-                                ? 'border-[#FECDD3] text-[#B42840]'
-                                : 'border-[#E2E8F0] text-[#334155]'
+                                ? 'border-[#FECDD3] dark:border-[#6B1D30] text-[#B42840] dark:text-[#FB7185]'
+                                : 'border-[#E2E8F0] dark:border-[#1E293B] text-[#334155] dark:text-[#CBD5E1]'
                             }`}
                           >
                             {formatCompactStrip(mRow.saldoIAltDkk, currency, eurRate)}
@@ -1476,24 +1476,24 @@ export const BudgetBuilderFlow: React.FC<BudgetBuilderFlowProps> = ({
           </div>
 
           {/* Step 2 Footer */}
-          <div className="px-6 sm:px-8 py-4 bg-[#F8FAFC] border-t border-[#E2E8F0] flex flex-wrap items-center justify-between gap-3">
+          <div className="px-6 sm:px-8 py-4 bg-[#F8FAFC] dark:bg-[#0F172A] border-t border-[#E2E8F0] dark:border-[#1E293B] flex flex-wrap items-center justify-between gap-3">
             <button
               type="button"
               onClick={() => onChangeStep(1)}
-              className="h-10 px-4 inline-flex items-center gap-1.5 rounded-md border border-[#CBD5E1] bg-[#FFFFFF] text-[13px] font-medium text-[#334155] hover:text-[#0F172A] hover:bg-[#F1F5F9] transition-colors whitespace-nowrap"
+              className="h-10 px-4 inline-flex items-center gap-1.5 rounded-md border border-[#CBD5E1] dark:border-[#334155] bg-[#FFFFFF] dark:bg-[#111827] text-[13px] font-medium text-[#334155] dark:text-[#CBD5E1] hover:text-[#0F172A] dark:hover:text-[#F1F5F9] hover:bg-[#F1F5F9] dark:hover:bg-[#1E293B] transition-colors whitespace-nowrap"
             >
               <ArrowLeft className="w-4 h-4 shrink-0" />
               <span>{t(language, 'builderBack')}</span>
             </button>
 
             <div className="flex flex-wrap items-center gap-3">
-              <span className="text-[12.5px] text-[#475569] tabular hidden sm:inline">
+              <span className="text-[12.5px] text-[#475569] dark:text-[#94A3B8] tabular hidden sm:inline">
                 {t(language, 'plainLeftAfterFixedLabel')}:{' '}
                 <strong
                   className={
                     avgMonthlyLeftoverDkk >= 0
-                      ? 'font-semibold text-[#157A5B]'
-                      : 'font-semibold text-[#B42840]'
+                      ? 'font-semibold text-[#157A5B] dark:text-[#34D399]'
+                      : 'font-semibold text-[#B42840] dark:text-[#FB7185]'
                   }
                 >
                   {fmt(avgMonthlyLeftoverDkk)}/{da ? 'md.' : 'mo'}
@@ -1502,7 +1502,7 @@ export const BudgetBuilderFlow: React.FC<BudgetBuilderFlowProps> = ({
               <button
                 type="button"
                 onClick={() => onChangeStep(3)}
-                className="h-10 px-5 inline-flex items-center gap-2 rounded-md bg-[#172A3A] text-[13px] font-medium text-[#FFFFFF] hover:bg-[#223B50] transition-colors whitespace-nowrap"
+                className="h-10 px-5 inline-flex items-center gap-2 rounded-md bg-[#172A3A] dark:bg-[#F1F5F9] dark:text-[#0B1120] text-[13px] font-medium text-[#FFFFFF] hover:bg-[#223B50] dark:hover:bg-[#E2E8F0] transition-colors whitespace-nowrap"
               >
                 <span>{t(language, 'builderNextToBalance')}</span>
                 <ArrowRight className="w-4 h-4 shrink-0" />
@@ -1516,19 +1516,19 @@ export const BudgetBuilderFlow: React.FC<BudgetBuilderFlowProps> = ({
       {step === 3 && (
         <div className="flex flex-col gap-5">
           {/* Saldo- & Overførselsmodul */}
-          <section className="bg-[#FFFFFF] border border-[#E2E8F0] rounded-xl overflow-hidden">
-            <div className="h-[3px] w-full bg-[#172A3A]" />
-            <div className="px-6 sm:px-8 pt-6 pb-5 border-b border-[#EDF1F5] flex flex-wrap items-start justify-between gap-4">
+          <section className="bg-[#FFFFFF] dark:bg-[#111827] border border-[#E2E8F0] dark:border-[#1E293B] rounded-xl overflow-hidden">
+            <div className="h-[3px] w-full bg-[#172A3A] dark:bg-[#F1F5F9] dark:text-[#0B1120]" />
+            <div className="px-6 sm:px-8 pt-6 pb-5 border-b border-[#EDF1F5] dark:border-[#1E293B] flex flex-wrap items-start justify-between gap-4">
               <div className="max-w-[600px]">
-                <div className="text-[12px] font-medium text-[#475569]">
+                <div className="text-[12px] font-medium text-[#475569] dark:text-[#94A3B8]">
                   {da
                     ? 'Budgetmodul 3 af 3 · Saldo- & Overførselsmodul'
                     : 'Budget module 3 of 3 · Balance & Transfer module'}
                 </div>
-                <h1 className="mt-1.5 text-[21px] sm:text-[24px] font-semibold tracking-[-0.02em] text-[#0F172A]">
+                <h1 className="mt-1.5 text-[21px] sm:text-[24px] font-semibold tracking-[-0.02em] text-[#0F172A] dark:text-[#F1F5F9]">
                   {t(language, 'builderStep3Title')}
                 </h1>
-                <p className="mt-1 text-[13.5px] text-[#475569] leading-relaxed">
+                <p className="mt-1 text-[13.5px] text-[#475569] dark:text-[#94A3B8] leading-relaxed">
                   {t(language, 'builderStep3Subtitle')}
                 </p>
               </div>
@@ -1536,8 +1536,8 @@ export const BudgetBuilderFlow: React.FC<BudgetBuilderFlowProps> = ({
               <div
                 className={`px-4 py-2.5 rounded-lg border text-[12.5px] flex items-center gap-2.5 ${
                   summary.deficitMonthsCount > 0 || summary.intraMonthMinBalanceDkk < 0
-                    ? 'bg-[#FFF1F2] border-[#FECDD3] text-[#B42840]'
-                    : 'bg-[#ECFDF5] border-[#A7F3D0] text-[#157A5B]'
+                    ? 'bg-[#FFF1F2] dark:bg-[#3B111C]/55 border-[#FECDD3] dark:border-[#6B1D30] text-[#B42840] dark:text-[#FB7185]'
+                    : 'bg-[#ECFDF5] dark:bg-[#052E23]/60 border-[#A7F3D0] dark:border-[#14533E] text-[#157A5B] dark:text-[#34D399]'
                 }`}
               >
                 {summary.deficitMonthsCount > 0 || summary.intraMonthMinBalanceDkk < 0 ? (
@@ -1587,17 +1587,17 @@ export const BudgetBuilderFlow: React.FC<BudgetBuilderFlowProps> = ({
           </section>
 
           {/* Optional Modular Savings Module ("Opsparingsmodul") */}
-          <section className="bg-[#FFFFFF] border border-[#E2E8F0] rounded-xl overflow-hidden">
+          <section className="bg-[#FFFFFF] dark:bg-[#111827] border border-[#E2E8F0] dark:border-[#1E293B] rounded-xl overflow-hidden">
             <div className="h-[3px] w-full bg-[#1A6B62]" />
-            <div className="px-6 sm:px-8 py-5 border-b border-[#EDF1F5] flex flex-wrap items-start justify-between gap-3">
+            <div className="px-6 sm:px-8 py-5 border-b border-[#EDF1F5] dark:border-[#1E293B] flex flex-wrap items-start justify-between gap-3">
               <div>
-                <div className="text-[11.5px] font-medium text-[#1A6B62]">
+                <div className="text-[11.5px] font-medium text-[#1A6B62] dark:text-[#34D399]">
                   {da ? 'Valgfrit budgetmodul · Opsparingsmodul' : 'Optional module · Savings module'}
                 </div>
-                <h2 className="mt-0.5 text-[16px] font-semibold tracking-[-0.015em] text-[#0F172A]">
+                <h2 className="mt-0.5 text-[16px] font-semibold tracking-[-0.015em] text-[#0F172A] dark:text-[#F1F5F9]">
                   {da ? 'Vil du også tilføje et opsparingsmodul?' : 'Want to add a savings module too?'}
                 </h2>
-                <p className="mt-1 text-[13px] text-[#475569]">
+                <p className="mt-1 text-[13px] text-[#475569] dark:text-[#94A3B8]">
                   {da
                     ? 'Læg et fast beløb til side hver måned mod f.eks. nødopsparing eller ferie — eller spring det over nu.'
                     : 'Set a fixed amount aside each month for an emergency buffer or holiday — or skip for now.'}
@@ -1607,7 +1607,7 @@ export const BudgetBuilderFlow: React.FC<BudgetBuilderFlowProps> = ({
               <button
                 type="button"
                 onClick={() => setShowSavingsBlock((prev) => !prev)}
-                className="h-8 px-3 rounded-md border border-[#CBD5E1] bg-[#FFFFFF] text-[12px] font-medium text-[#334155] hover:text-[#0F172A] hover:bg-[#F8FAFC] transition-colors whitespace-nowrap shrink-0"
+                className="h-8 px-3 rounded-md border border-[#CBD5E1] dark:border-[#334155] bg-[#FFFFFF] dark:bg-[#111827] text-[12px] font-medium text-[#334155] dark:text-[#CBD5E1] hover:text-[#0F172A] dark:hover:text-[#F1F5F9] hover:bg-[#F8FAFC] dark:hover:bg-[#1E293B]/70 transition-colors whitespace-nowrap shrink-0"
               >
                 {showSavingsBlock
                   ? da
@@ -1638,11 +1638,11 @@ export const BudgetBuilderFlow: React.FC<BudgetBuilderFlowProps> = ({
                               monthlyContributionDkk: goal.monthlyDkk,
                             })
                           }
-                          className="h-8 px-3 rounded-md border border-[#E2E8F0] bg-[#F8FAFC] text-[12px] font-medium text-[#334155] hover:border-[#172A3A] hover:text-[#0F172A] inline-flex items-center gap-1.5 transition-colors whitespace-nowrap"
+                          className="h-8 px-3 rounded-md border border-[#E2E8F0] dark:border-[#1E293B] bg-[#F8FAFC] dark:bg-[#0F172A] text-[12px] font-medium text-[#334155] dark:text-[#CBD5E1] hover:border-[#172A3A] dark:hover:border-[#94A3B8] hover:text-[#0F172A] dark:hover:text-[#F1F5F9] inline-flex items-center gap-1.5 transition-colors whitespace-nowrap"
                         >
-                          <Plus className="w-3 h-3 text-[#157A5B]" />
+                          <Plus className="w-3 h-3 text-[#157A5B] dark:text-[#34D399]" />
                           <span>{name}</span>
-                          <span className="text-[#64748B] tabular">
+                          <span className="text-[#64748B] dark:text-[#94A3B8] tabular">
                             ({fmt(goal.targetDkk, { decimals: 0 })})
                           </span>
                         </button>
@@ -1664,12 +1664,12 @@ export const BudgetBuilderFlow: React.FC<BudgetBuilderFlowProps> = ({
             )}
 
             {/* Step 3 Footer with clear Back + quick edit jumps */}
-            <div className="px-6 sm:px-8 py-4 bg-[#F8FAFC] border-t border-[#E2E8F0] flex flex-wrap items-center justify-between gap-3">
+            <div className="px-6 sm:px-8 py-4 bg-[#F8FAFC] dark:bg-[#0F172A] border-t border-[#E2E8F0] dark:border-[#1E293B] flex flex-wrap items-center justify-between gap-3">
               <div className="flex flex-wrap items-center gap-2">
                 <button
                   type="button"
                   onClick={() => onChangeStep(2)}
-                  className="h-10 px-4 inline-flex items-center gap-1.5 rounded-md border border-[#CBD5E1] bg-[#FFFFFF] text-[13px] font-medium text-[#334155] hover:text-[#0F172A] hover:bg-[#F1F5F9] transition-colors whitespace-nowrap"
+                  className="h-10 px-4 inline-flex items-center gap-1.5 rounded-md border border-[#CBD5E1] dark:border-[#334155] bg-[#FFFFFF] dark:bg-[#111827] text-[13px] font-medium text-[#334155] dark:text-[#CBD5E1] hover:text-[#0F172A] dark:hover:text-[#F1F5F9] hover:bg-[#F1F5F9] dark:hover:bg-[#1E293B] transition-colors whitespace-nowrap"
                 >
                   <ArrowLeft className="w-4 h-4 shrink-0" />
                   <span>{t(language, 'builderBack')}</span>
@@ -1678,7 +1678,7 @@ export const BudgetBuilderFlow: React.FC<BudgetBuilderFlowProps> = ({
                 <button
                   type="button"
                   onClick={() => onChangeStep(1)}
-                  className="h-9 px-3 rounded-md text-[12px] font-medium text-[#475569] hover:text-[#0F172A] hover:bg-[#EDF1F5] transition-colors whitespace-nowrap"
+                  className="h-9 px-3 rounded-md text-[12px] font-medium text-[#475569] dark:text-[#94A3B8] hover:text-[#0F172A] dark:hover:text-[#F1F5F9] hover:bg-[#EDF1F5] dark:hover:bg-[#1E293B] transition-colors whitespace-nowrap"
                 >
                   {da ? 'Ret indtægter' : 'Edit income'}
                 </button>
@@ -1687,7 +1687,7 @@ export const BudgetBuilderFlow: React.FC<BudgetBuilderFlowProps> = ({
               <button
                 type="button"
                 onClick={onFinishToFullWorkspace}
-                className="h-10 px-5 inline-flex items-center gap-2 rounded-md bg-[#172A3A] text-[13px] font-medium text-[#FFFFFF] hover:bg-[#223B50] transition-colors whitespace-nowrap"
+                className="h-10 px-5 inline-flex items-center gap-2 rounded-md bg-[#172A3A] dark:bg-[#F1F5F9] dark:text-[#0B1120] text-[13px] font-medium text-[#FFFFFF] hover:bg-[#223B50] dark:hover:bg-[#E2E8F0] transition-colors whitespace-nowrap"
               >
                 <Check className="w-4 h-4 shrink-0" />
                 <span>{t(language, 'builderFinishBtn')}</span>

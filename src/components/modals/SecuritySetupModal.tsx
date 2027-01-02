@@ -413,33 +413,33 @@ export const SecuritySetupModal: React.FC<SecuritySetupModalProps> = ({
 
   return (
     <div
-      className="no-print fixed inset-0 z-[70] bg-[#0F172A]/45 flex items-center justify-center p-4"
+      className="no-print fixed inset-0 z-[70] bg-[#0F172A]/45 dark:bg-black/65 flex items-center justify-center p-4"
       role="dialog"
       aria-modal="true"
       aria-labelledby="security-setup-modal-title"
     >
-      <div className="bg-[#FFFFFF] border border-[#E2E8F0] rounded-lg w-full max-w-[490px] max-h-[90vh] flex flex-col overflow-hidden">
+      <div className="bg-[#FFFFFF] dark:bg-[#111827] border border-[#E2E8F0] dark:border-[#1E293B] rounded-lg w-full max-w-[490px] max-h-[90vh] flex flex-col overflow-hidden">
         {/* Header */}
-        <div className="px-5 py-4 border-b border-[#E2E8F0] flex items-start justify-between gap-3 shrink-0">
+        <div className="px-5 py-4 border-b border-[#E2E8F0] dark:border-[#1E293B] flex items-start justify-between gap-3 shrink-0">
           <div className="min-w-0">
             <div className="flex items-center gap-2">
               {activeAction === 'setup-totp' || activeAction === 'disable-totp' ? (
-                <Smartphone className="w-4 h-4 text-[#172A3A] shrink-0" />
+                <Smartphone className="w-4 h-4 text-[#172A3A] dark:text-[#F1F5F9] shrink-0" />
               ) : activeAction === 'view-recovery' ? (
-                <Eye className="w-4 h-4 text-[#172A3A] shrink-0" />
+                <Eye className="w-4 h-4 text-[#172A3A] dark:text-[#F1F5F9] shrink-0" />
               ) : activeAction === 'regenerate-recovery' ? (
-                <KeyRound className="w-4 h-4 text-[#172A3A] shrink-0" />
+                <KeyRound className="w-4 h-4 text-[#172A3A] dark:text-[#F1F5F9] shrink-0" />
               ) : (
-                <Lock className="w-4 h-4 text-[#172A3A] shrink-0" />
+                <Lock className="w-4 h-4 text-[#172A3A] dark:text-[#F1F5F9] shrink-0" />
               )}
               <h2
                 id="security-setup-modal-title"
-                className="text-[15px] font-semibold text-[#0F172A]"
+                className="text-[15px] font-semibold text-[#0F172A] dark:text-[#F1F5F9]"
               >
                 {titleByAction[activeAction]}
               </h2>
             </div>
-            <p className="text-[12px] text-[#64748B] mt-0.5">
+            <p className="text-[12px] text-[#64748B] dark:text-[#94A3B8] mt-0.5">
               {da
                 ? '100% lokal beskyttelse med Web Crypto API — ingen ekstern konto.'
                 : '100% local protection via Web Crypto API — no external account.'}
@@ -450,7 +450,7 @@ export const SecuritySetupModal: React.FC<SecuritySetupModalProps> = ({
               type="button"
               onClick={handleSafeClose}
               aria-label={da ? 'Luk' : 'Close'}
-              className="w-8 h-8 inline-flex items-center justify-center rounded-md text-[#64748B] hover:text-[#0F172A] hover:bg-[#F1F5F9]"
+              className="w-8 h-8 inline-flex items-center justify-center rounded-md text-[#64748B] dark:text-[#94A3B8] hover:text-[#0F172A] dark:hover:text-[#F1F5F9] hover:bg-[#F1F5F9] dark:hover:bg-[#1E293B]"
             >
               <X className="w-4 h-4" />
             </button>
@@ -461,7 +461,7 @@ export const SecuritySetupModal: React.FC<SecuritySetupModalProps> = ({
         {activeAction === 'setup-totp' && (
           <div
             aria-label={da ? 'Opsætningstrin' : 'Setup steps'}
-            className="px-5 py-2.5 bg-[#F8FAFC] border-b border-[#E2E8F0] grid grid-cols-3 gap-2 text-[11px]"
+            className="px-5 py-2.5 bg-[#F8FAFC] dark:bg-[#0F172A] border-b border-[#E2E8F0] dark:border-[#1E293B] grid grid-cols-3 gap-2 text-[11px]"
           >
             {(
               [
@@ -495,19 +495,19 @@ export const SecuritySetupModal: React.FC<SecuritySetupModalProps> = ({
                   key={step.id}
                   className={`flex items-center gap-1.5 min-w-0 ${
                     isCurrent
-                      ? 'text-[#0F172A] font-semibold'
+                      ? 'text-[#0F172A] dark:text-[#F1F5F9] font-semibold'
                       : isDone
-                      ? 'text-[#157A5B] font-medium'
-                      : 'text-[#64748B]'
+                      ? 'text-[#157A5B] dark:text-[#34D399] font-medium'
+                      : 'text-[#64748B] dark:text-[#94A3B8]'
                   }`}
                 >
                   <span
                     className={`w-4 h-4 rounded-sm inline-flex items-center justify-center text-[10px] tabular shrink-0 border ${
                       isCurrent
-                        ? 'bg-[#172A3A] border-[#172A3A] text-[#FFFFFF]'
+                        ? 'bg-[#172A3A] dark:bg-[#F1F5F9] dark:text-[#0B1120] border-[#172A3A] dark:border-[#94A3B8] text-[#FFFFFF]'
                         : isDone
-                        ? 'bg-[#FFFFFF] border-[#157A5B] text-[#157A5B]'
-                        : 'bg-[#FFFFFF] border-[#CBD5E1] text-[#64748B]'
+                        ? 'bg-[#FFFFFF] dark:bg-[#111827] border-[#157A5B] dark:border-[#34D399] text-[#157A5B] dark:text-[#34D399]'
+                        : 'bg-[#FFFFFF] dark:bg-[#111827] border-[#CBD5E1] dark:border-[#334155] text-[#64748B] dark:text-[#94A3B8]'
                     }`}
                   >
                     {isDone ? <Check className="w-2.5 h-2.5" /> : step.num}
@@ -525,8 +525,8 @@ export const SecuritySetupModal: React.FC<SecuritySetupModalProps> = ({
           {isNewlyGeneratedRevealVisible ? (
             <div className="space-y-4">
               {activeAction === 'setup-totp' && (
-                <div className="px-3 py-2 rounded-md bg-[#F8FAFC] border border-[#E2E8F0] text-[12px] text-[#0F172A] flex items-center gap-2">
-                  <ShieldCheck className="w-4 h-4 text-[#157A5B] shrink-0" />
+                <div className="px-3 py-2 rounded-md bg-[#F8FAFC] dark:bg-[#0F172A] border border-[#E2E8F0] dark:border-[#1E293B] text-[12px] text-[#0F172A] dark:text-[#F1F5F9] flex items-center gap-2">
+                  <ShieldCheck className="w-4 h-4 text-[#157A5B] dark:text-[#34D399] shrink-0" />
                   <span>
                     {da
                       ? 'Din 6-cifrede kode er bekræftet. Gem dine engangs-gendannelseskoder for at afslutte opsætningen.'
@@ -535,8 +535,8 @@ export const SecuritySetupModal: React.FC<SecuritySetupModalProps> = ({
                 </div>
               )}
 
-              <div className="p-3 rounded-md bg-[#FEF9EE] border border-[#E5CFA8] text-[12px] text-[#78350F] flex items-start gap-2.5">
-                <AlertTriangle className="w-4 h-4 text-[#A65F14] shrink-0 mt-0.5" />
+              <div className="p-3 rounded-md bg-[#FEF9EE] dark:bg-[#38230A]/55 border border-[#E5CFA8] dark:border-[#6B4214] text-[12px] text-[#78350F] dark:text-[#FBBF24] flex items-start gap-2.5">
+                <AlertTriangle className="w-4 h-4 text-[#A65F14] dark:text-[#FBBF24] shrink-0 mt-0.5" />
                 <div className="space-y-1 leading-relaxed">
                   <div className="font-semibold">
                     {da
@@ -551,16 +551,16 @@ export const SecuritySetupModal: React.FC<SecuritySetupModalProps> = ({
                 </div>
               </div>
 
-              <div className="grid grid-cols-2 gap-2 p-3 rounded-md bg-[#F8FAFC] border border-[#E2E8F0]">
+              <div className="grid grid-cols-2 gap-2 p-3 rounded-md bg-[#F8FAFC] dark:bg-[#0F172A] border border-[#E2E8F0] dark:border-[#1E293B]">
                 {generatedCodes.map((code, index) => (
                   <div
                     key={code}
-                    className="px-2.5 py-1.5 rounded bg-[#FFFFFF] border border-[#E2E8F0] flex items-center justify-between gap-2"
+                    className="px-2.5 py-1.5 rounded bg-[#FFFFFF] dark:bg-[#111827] border border-[#E2E8F0] dark:border-[#1E293B] flex items-center justify-between gap-2"
                   >
-                    <span className="text-[10.5px] text-[#64748B] tabular select-none">
+                    <span className="text-[10.5px] text-[#64748B] dark:text-[#94A3B8] tabular select-none">
                       {String(index + 1).padStart(2, '0')}.
                     </span>
-                    <span className="font-mono text-[13px] font-medium text-[#0F172A] tabular tracking-[0.06em] select-all">
+                    <span className="font-mono text-[13px] font-medium text-[#0F172A] dark:text-[#F1F5F9] tabular tracking-[0.06em] select-all">
                       {code}
                     </span>
                   </div>
@@ -571,12 +571,12 @@ export const SecuritySetupModal: React.FC<SecuritySetupModalProps> = ({
                 <button
                   type="button"
                   onClick={() => handleCopyText(generatedCodes.join('\n'), 'codes')}
-                  className="h-8 px-3 inline-flex items-center gap-1.5 rounded-md border border-[#CBD5E1] bg-[#FFFFFF] text-[12px] font-medium text-[#0F172A] hover:bg-[#F8FAFC] whitespace-nowrap"
+                  className="h-8 px-3 inline-flex items-center gap-1.5 rounded-md border border-[#CBD5E1] dark:border-[#334155] bg-[#FFFFFF] dark:bg-[#111827] text-[12px] font-medium text-[#0F172A] dark:text-[#F1F5F9] hover:bg-[#F8FAFC] dark:hover:bg-[#1E293B]/70 whitespace-nowrap"
                 >
                   {copiedCodes ? (
-                    <Check className="w-3.5 h-3.5 text-[#157A5B]" />
+                    <Check className="w-3.5 h-3.5 text-[#157A5B] dark:text-[#34D399]" />
                   ) : (
-                    <Copy className="w-3.5 h-3.5 text-[#64748B]" />
+                    <Copy className="w-3.5 h-3.5 text-[#64748B] dark:text-[#94A3B8]" />
                   )}
                   <span>
                     {copiedCodes
@@ -593,19 +593,19 @@ export const SecuritySetupModal: React.FC<SecuritySetupModalProps> = ({
                   onClick={() =>
                     triggerRecoveryCodesDownload(generatedCodes, language)
                   }
-                  className="h-8 px-3 inline-flex items-center gap-1.5 rounded-md border border-[#CBD5E1] bg-[#FFFFFF] text-[12px] font-medium text-[#0F172A] hover:bg-[#F8FAFC] whitespace-nowrap"
+                  className="h-8 px-3 inline-flex items-center gap-1.5 rounded-md border border-[#CBD5E1] dark:border-[#334155] bg-[#FFFFFF] dark:bg-[#111827] text-[12px] font-medium text-[#0F172A] dark:text-[#F1F5F9] hover:bg-[#F8FAFC] dark:hover:bg-[#1E293B]/70 whitespace-nowrap"
                 >
-                  <Download className="w-3.5 h-3.5 text-[#64748B]" />
+                  <Download className="w-3.5 h-3.5 text-[#64748B] dark:text-[#94A3B8]" />
                   <span>{da ? 'Download .txt' : 'Download .txt'}</span>
                 </button>
               </div>
 
-              <label className="flex items-start gap-2.5 p-3 rounded-md bg-[#F8FAFC] border border-[#E2E8F0] text-[12px] text-[#0F172A] cursor-pointer select-none">
+              <label className="flex items-start gap-2.5 p-3 rounded-md bg-[#F8FAFC] dark:bg-[#0F172A] border border-[#E2E8F0] dark:border-[#1E293B] text-[12px] text-[#0F172A] dark:text-[#F1F5F9] cursor-pointer select-none">
                 <input
                   type="checkbox"
                   checked={savedCodesConfirmed}
                   onChange={(e) => setSavedCodesConfirmed(e.target.checked)}
-                  className="mt-0.5 rounded border-[#CBD5E1] accent-[#172A3A]"
+                  className="mt-0.5 rounded border-[#CBD5E1] dark:border-[#334155] accent-[#172A3A] dark:accent-[#93A8E8]"
                 />
                 <span className="font-medium">
                   {da
@@ -614,8 +614,8 @@ export const SecuritySetupModal: React.FC<SecuritySetupModalProps> = ({
                 </span>
               </label>
 
-              <div className="pt-2 border-t border-[#E2E8F0] flex items-center justify-between gap-3">
-                <span className="text-[11px] text-[#64748B]">
+              <div className="pt-2 border-t border-[#E2E8F0] dark:border-[#1E293B] flex items-center justify-between gap-3">
+                <span className="text-[11px] text-[#64748B] dark:text-[#94A3B8]">
                   {da
                     ? 'Kan også vises eller fornyes senere under Indstillinger → Sikkerhed.'
                     : 'Can also be viewed or regenerated later in Settings → Security.'}
@@ -624,7 +624,7 @@ export const SecuritySetupModal: React.FC<SecuritySetupModalProps> = ({
                   type="button"
                   disabled={!savedCodesConfirmed}
                   onClick={handleCompleteRecoveryReveal}
-                  className="h-9 px-4 rounded-md bg-[#172A3A] text-[#FFFFFF] text-[12.5px] font-medium hover:bg-[#223B50] disabled:opacity-45 transition-colors whitespace-nowrap shrink-0"
+                  className="h-9 px-4 rounded-md bg-[#172A3A] dark:bg-[#F1F5F9] dark:text-[#0B1120] text-[#FFFFFF] text-[12.5px] font-medium hover:bg-[#223B50] dark:hover:bg-[#E2E8F0] disabled:opacity-45 transition-colors whitespace-nowrap shrink-0"
                 >
                   {activeAction === 'setup-totp'
                     ? da
@@ -639,8 +639,8 @@ export const SecuritySetupModal: React.FC<SecuritySetupModalProps> = ({
           ) : isExistingRecoveryViewVisible && viewedRecoveryState ? (
             /* Viewed Existing Recovery Codes (from Indstillinger -> Sikkerhed) */
             <div className="space-y-4">
-              <div className="p-3 rounded-md bg-[#FEF9EE] border border-[#E5CFA8] text-[12px] text-[#78350F] flex items-start gap-2.5">
-                <AlertTriangle className="w-4 h-4 text-[#A65F14] shrink-0 mt-0.5" />
+              <div className="p-3 rounded-md bg-[#FEF9EE] dark:bg-[#38230A]/55 border border-[#E5CFA8] dark:border-[#6B4214] text-[12px] text-[#78350F] dark:text-[#FBBF24] flex items-start gap-2.5">
+                <AlertTriangle className="w-4 h-4 text-[#A65F14] dark:text-[#FBBF24] shrink-0 mt-0.5" />
                 <div className="space-y-1 leading-relaxed">
                   <div className="font-semibold">
                     {da
@@ -656,7 +656,7 @@ export const SecuritySetupModal: React.FC<SecuritySetupModalProps> = ({
               </div>
 
               {!viewedRecoveryState.hasEncryptedBackup ? (
-                <div className="p-3.5 rounded-md bg-[#F8FAFC] border border-[#E2E8F0] space-y-2.5 text-[12px] text-[#334155]">
+                <div className="p-3.5 rounded-md bg-[#F8FAFC] dark:bg-[#0F172A] border border-[#E2E8F0] dark:border-[#1E293B] space-y-2.5 text-[12px] text-[#334155] dark:text-[#CBD5E1]">
                   <p className="leading-relaxed">
                     {da
                       ? 'Dine eksisterende gendannelseskoder blev oprettet i en ældre version, hvor kun engangs-hashes blev gemt lokalt. Opret et nyt sæt på 8 krypterede koder for at kunne vise og gemme dem her.'
@@ -665,7 +665,7 @@ export const SecuritySetupModal: React.FC<SecuritySetupModalProps> = ({
                   <button
                     type="button"
                     onClick={() => resetModalFields('regenerate-recovery')}
-                    className="h-8 px-3 inline-flex items-center gap-1.5 rounded-md bg-[#172A3A] text-[#FFFFFF] text-[12px] font-medium hover:bg-[#223B50]"
+                    className="h-8 px-3 inline-flex items-center gap-1.5 rounded-md bg-[#172A3A] dark:bg-[#F1F5F9] dark:text-[#0B1120] text-[#FFFFFF] text-[12px] font-medium hover:bg-[#223B50] dark:hover:bg-[#E2E8F0]"
                   >
                     <RefreshCw className="w-3.5 h-3.5" />
                     <span>
@@ -676,38 +676,38 @@ export const SecuritySetupModal: React.FC<SecuritySetupModalProps> = ({
               ) : (
                 <>
                   <div className="flex items-center justify-between gap-2 text-[12px]">
-                    <span className="font-medium text-[#0F172A]">
+                    <span className="font-medium text-[#0F172A] dark:text-[#F1F5F9]">
                       {da ? 'Dine engangs-gendannelseskoder' : 'Your one-time recovery codes'}
                     </span>
-                    <span className="text-[#475569] tabular">
+                    <span className="text-[#475569] dark:text-[#94A3B8] tabular">
                       {viewedRecoveryState.unusedCodes.length}{' '}
                       {da ? 'af' : 'of'} {viewedRecoveryState.entries.length}{' '}
                       {da ? 'ubrugte' : 'unused'}
                     </span>
                   </div>
 
-                  <div className="grid grid-cols-2 gap-2 p-3 rounded-md bg-[#F8FAFC] border border-[#E2E8F0]">
+                  <div className="grid grid-cols-2 gap-2 p-3 rounded-md bg-[#F8FAFC] dark:bg-[#0F172A] border border-[#E2E8F0] dark:border-[#1E293B]">
                     {viewedRecoveryState.entries.map((entry, index) => (
                       <div
                         key={`${entry.code}-${index}`}
                         className={`px-2.5 py-1.5 rounded border flex items-center justify-between gap-2 ${
                           entry.used
-                            ? 'bg-[#F8FAFC] border-[#E2E8F0] text-[#94A3B8]'
-                            : 'bg-[#FFFFFF] border-[#E2E8F0] text-[#0F172A]'
+                            ? 'bg-[#F8FAFC] dark:bg-[#0F172A] border-[#E2E8F0] dark:border-[#1E293B] text-[#94A3B8] dark:text-[#64748B]'
+                            : 'bg-[#FFFFFF] dark:bg-[#111827] border-[#E2E8F0] dark:border-[#1E293B] text-[#0F172A] dark:text-[#F1F5F9]'
                         }`}
                       >
-                        <span className="text-[10.5px] text-[#64748B] tabular select-none">
+                        <span className="text-[10.5px] text-[#64748B] dark:text-[#94A3B8] tabular select-none">
                           {String(index + 1).padStart(2, '0')}.
                         </span>
                         <span
                           className={`font-mono text-[13px] font-medium tabular tracking-[0.06em] ${
-                            entry.used ? 'line-through text-[#94A3B8]' : 'select-all'
+                            entry.used ? 'line-through text-[#94A3B8] dark:text-[#64748B]' : 'select-all'
                           }`}
                         >
                           {entry.code}
                         </span>
                         {entry.used && (
-                          <span className="text-[10px] text-[#94A3B8] shrink-0">
+                          <span className="text-[10px] text-[#94A3B8] dark:text-[#64748B] shrink-0">
                             {da ? 'Brugt' : 'Used'}
                           </span>
                         )}
@@ -726,12 +726,12 @@ export const SecuritySetupModal: React.FC<SecuritySetupModalProps> = ({
                             'codes'
                           )
                         }
-                        className="h-8 px-3 inline-flex items-center gap-1.5 rounded-md border border-[#CBD5E1] bg-[#FFFFFF] text-[12px] font-medium text-[#0F172A] hover:bg-[#F8FAFC] disabled:opacity-45 whitespace-nowrap"
+                        className="h-8 px-3 inline-flex items-center gap-1.5 rounded-md border border-[#CBD5E1] dark:border-[#334155] bg-[#FFFFFF] dark:bg-[#111827] text-[12px] font-medium text-[#0F172A] dark:text-[#F1F5F9] hover:bg-[#F8FAFC] dark:hover:bg-[#1E293B]/70 disabled:opacity-45 whitespace-nowrap"
                       >
                         {copiedCodes ? (
-                          <Check className="w-3.5 h-3.5 text-[#157A5B]" />
+                          <Check className="w-3.5 h-3.5 text-[#157A5B] dark:text-[#34D399]" />
                         ) : (
-                          <Copy className="w-3.5 h-3.5 text-[#64748B]" />
+                          <Copy className="w-3.5 h-3.5 text-[#64748B] dark:text-[#94A3B8]" />
                         )}
                         <span>
                           {copiedCodes
@@ -752,9 +752,9 @@ export const SecuritySetupModal: React.FC<SecuritySetupModalProps> = ({
                             language
                           )
                         }
-                        className="h-8 px-3 inline-flex items-center gap-1.5 rounded-md border border-[#CBD5E1] bg-[#FFFFFF] text-[12px] font-medium text-[#0F172A] hover:bg-[#F8FAFC] disabled:opacity-45 whitespace-nowrap"
+                        className="h-8 px-3 inline-flex items-center gap-1.5 rounded-md border border-[#CBD5E1] dark:border-[#334155] bg-[#FFFFFF] dark:bg-[#111827] text-[12px] font-medium text-[#0F172A] dark:text-[#F1F5F9] hover:bg-[#F8FAFC] dark:hover:bg-[#1E293B]/70 disabled:opacity-45 whitespace-nowrap"
                       >
-                        <Download className="w-3.5 h-3.5 text-[#64748B]" />
+                        <Download className="w-3.5 h-3.5 text-[#64748B] dark:text-[#94A3B8]" />
                         <span>{da ? 'Download .txt' : 'Download .txt'}</span>
                       </button>
                     </div>
@@ -762,20 +762,20 @@ export const SecuritySetupModal: React.FC<SecuritySetupModalProps> = ({
                     <button
                       type="button"
                       onClick={() => resetModalFields('regenerate-recovery')}
-                      className="h-8 px-2.5 inline-flex items-center gap-1.5 rounded-md border border-[#E2E8F0] bg-[#F8FAFC] text-[11.5px] font-medium text-[#334155] hover:text-[#0F172A] hover:bg-[#FFFFFF] whitespace-nowrap"
+                      className="h-8 px-2.5 inline-flex items-center gap-1.5 rounded-md border border-[#E2E8F0] dark:border-[#1E293B] bg-[#F8FAFC] dark:bg-[#0F172A] text-[11.5px] font-medium text-[#334155] dark:text-[#CBD5E1] hover:text-[#0F172A] dark:hover:text-[#F1F5F9] hover:bg-[#FFFFFF] dark:hover:bg-[#1E293B] whitespace-nowrap"
                     >
-                      <RefreshCw className="w-3 h-3 text-[#64748B]" />
+                      <RefreshCw className="w-3 h-3 text-[#64748B] dark:text-[#94A3B8]" />
                       <span>{da ? 'Opret nye koder' : 'Regenerate codes'}</span>
                     </button>
                   </div>
                 </>
               )}
 
-              <div className="pt-2 border-t border-[#E2E8F0] flex justify-end">
+              <div className="pt-2 border-t border-[#E2E8F0] dark:border-[#1E293B] flex justify-end">
                 <button
                   type="button"
                   onClick={handleSafeClose}
-                  className="h-9 px-4 rounded-md bg-[#172A3A] text-[#FFFFFF] text-[12.5px] font-medium hover:bg-[#223B50] transition-colors"
+                  className="h-9 px-4 rounded-md bg-[#172A3A] dark:bg-[#F1F5F9] dark:text-[#0B1120] text-[#FFFFFF] text-[12.5px] font-medium hover:bg-[#223B50] dark:hover:bg-[#E2E8F0] transition-colors"
                 >
                   {da ? 'Luk og skjul koder' : 'Close and hide codes'}
                 </button>
@@ -784,7 +784,7 @@ export const SecuritySetupModal: React.FC<SecuritySetupModalProps> = ({
           ) : activeAction === 'setup-totp' && totpStage === 'confirm-passcode' ? (
             /* TOTP Stage 1: Confirm current passcode */
             <form onSubmit={handleTotpConfirmPasscode} className="space-y-4">
-              <p className="text-[12.5px] text-[#475569] leading-relaxed">
+              <p className="text-[12.5px] text-[#475569] dark:text-[#94A3B8] leading-relaxed">
                 {da
                   ? 'Bekræft din nuværende app-adgangskode for at oprette en krypteret 2FA-nøgle til din egen authenticator-app (fx Google Authenticator, 1Password eller Apple Passwords).'
                   : 'Confirm your current app passcode to generate an encrypted 2FA key for your own authenticator app (e.g. Google Authenticator, 1Password, or Apple Passwords).'}
@@ -794,7 +794,7 @@ export const SecuritySetupModal: React.FC<SecuritySetupModalProps> = ({
                 <div>
                   <label
                     htmlFor="totp-account-label"
-                    className="block text-[11.5px] font-medium text-[#334155] mb-1"
+                    className="block text-[11.5px] font-medium text-[#334155] dark:text-[#CBD5E1] mb-1"
                   >
                     {da
                       ? 'Navn i authenticator-app (valgfrit)'
@@ -806,14 +806,14 @@ export const SecuritySetupModal: React.FC<SecuritySetupModalProps> = ({
                     value={accountLabel}
                     onChange={(e) => setAccountLabel(e.target.value)}
                     placeholder={da ? 'fx Min MacBook' : 'e.g. My Laptop'}
-                    className="w-full h-9 px-3 rounded-md border border-[#CBD5E1] bg-[#FFFFFF] text-[13px] text-[#0F172A]"
+                    className="w-full h-9 px-3 rounded-md border border-[#CBD5E1] dark:border-[#334155] bg-[#FFFFFF] dark:bg-[#111827] text-[13px] text-[#0F172A] dark:text-[#F1F5F9]"
                   />
                 </div>
 
                 <div>
                   <label
                     htmlFor="totp-confirm-pw"
-                    className="block text-[11.5px] font-medium text-[#334155] mb-1"
+                    className="block text-[11.5px] font-medium text-[#334155] dark:text-[#CBD5E1] mb-1"
                   >
                     {da ? 'Nuværende app-adgangskode' : 'Current app passcode'}
                   </label>
@@ -825,7 +825,7 @@ export const SecuritySetupModal: React.FC<SecuritySetupModalProps> = ({
                     autoFocus
                     autoComplete="current-password"
                     placeholder={da ? 'Indtast app-adgangskode' : 'Enter app passcode'}
-                    className="w-full h-9 px-3 rounded-md border border-[#CBD5E1] bg-[#FFFFFF] text-[13px] text-[#0F172A]"
+                    className="w-full h-9 px-3 rounded-md border border-[#CBD5E1] dark:border-[#334155] bg-[#FFFFFF] dark:bg-[#111827] text-[13px] text-[#0F172A] dark:text-[#F1F5F9]"
                     required
                   />
                 </div>
@@ -834,7 +834,7 @@ export const SecuritySetupModal: React.FC<SecuritySetupModalProps> = ({
               {error && (
                 <div
                   role="alert"
-                  className="px-3 py-2 rounded-md bg-[#FFF1F2] border border-[#FECDD3] text-[12px] text-[#B42840]"
+                  className="px-3 py-2 rounded-md bg-[#FFF1F2] dark:bg-[#3B111C]/55 border border-[#FECDD3] dark:border-[#6B1D30] text-[12px] text-[#B42840] dark:text-[#FB7185]"
                 >
                   {error}
                 </div>
@@ -844,14 +844,14 @@ export const SecuritySetupModal: React.FC<SecuritySetupModalProps> = ({
                 <button
                   type="button"
                   onClick={handleSafeClose}
-                  className="h-8 px-3 rounded-md border border-[#CBD5E1] bg-[#FFFFFF] text-[12px] font-medium text-[#475569] hover:text-[#0F172A]"
+                  className="h-8 px-3 rounded-md border border-[#CBD5E1] dark:border-[#334155] bg-[#FFFFFF] dark:bg-[#111827] text-[12px] font-medium text-[#475569] dark:text-[#94A3B8] hover:text-[#0F172A] dark:hover:text-[#F1F5F9]"
                 >
                   {da ? 'Annullér' : 'Cancel'}
                 </button>
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="h-8 px-3.5 rounded-md bg-[#172A3A] text-[#FFFFFF] text-[12px] font-medium hover:bg-[#223B50] disabled:opacity-50 whitespace-nowrap"
+                  className="h-8 px-3.5 rounded-md bg-[#172A3A] dark:bg-[#F1F5F9] dark:text-[#0B1120] text-[#FFFFFF] text-[12px] font-medium hover:bg-[#223B50] dark:hover:bg-[#E2E8F0] disabled:opacity-50 whitespace-nowrap"
                 >
                   {submitting
                     ? da
@@ -867,13 +867,13 @@ export const SecuritySetupModal: React.FC<SecuritySetupModalProps> = ({
             /* TOTP Stage 2: Local QR code + manual key + 6-digit verification */
             <form onSubmit={handleTotpVerifyAndActivate} className="space-y-4">
               <div className="space-y-3">
-                <p className="text-[12.5px] text-[#475569] leading-relaxed">
+                <p className="text-[12.5px] text-[#475569] dark:text-[#94A3B8] leading-relaxed">
                   {da
                     ? '1. Scan QR-koden nedenfor i din authenticator-app (Google Authenticator, 1Password, Apple Passwords m.fl.) — eller indtast opsætningsnøglen manuelt.'
                     : '1. Scan the QR code below in your authenticator app (Google Authenticator, 1Password, Apple Passwords, etc.) — or enter the setup key manually.'}
                 </p>
 
-                <div className="p-4 rounded-lg bg-[#F8FAFC] border border-[#E2E8F0] flex flex-col items-center gap-3">
+                <div className="p-4 rounded-lg bg-[#F8FAFC] dark:bg-[#0F172A] border border-[#E2E8F0] dark:border-[#1E293B] flex flex-col items-center gap-3">
                   {qrDataUrl ? (
                     <img
                       src={qrDataUrl}
@@ -884,34 +884,34 @@ export const SecuritySetupModal: React.FC<SecuritySetupModalProps> = ({
                       }
                       width={184}
                       height={184}
-                      className="rounded border border-[#E2E8F0] bg-[#FFFFFF] p-1.5"
+                      className="rounded border border-[#E2E8F0] dark:border-[#1E293B] bg-[#FFFFFF] dark:bg-[#111827] p-1.5"
                     />
                   ) : (
-                    <div className="w-[184px] h-[184px] rounded border border-[#E2E8F0] bg-[#FFFFFF] flex items-center justify-center text-[11.5px] text-[#64748B]">
+                    <div className="w-[184px] h-[184px] rounded border border-[#E2E8F0] dark:border-[#1E293B] bg-[#FFFFFF] dark:bg-[#111827] flex items-center justify-center text-[11.5px] text-[#64748B] dark:text-[#94A3B8]">
                       {da ? 'Genererer QR-kode lokalt...' : 'Generating QR code locally...'}
                     </div>
                   )}
 
                   <div className="w-full space-y-1">
-                    <div className="text-[11px] font-medium text-[#64748B] text-center">
+                    <div className="text-[11px] font-medium text-[#64748B] dark:text-[#94A3B8] text-center">
                       {da
                         ? 'Manuel opsætningsnøgle (TOTP / SHA-1 · 30 sek.)'
                         : 'Manual setup key (TOTP / SHA-1 · 30s)'}
                     </div>
                     <div className="flex items-center gap-1.5">
-                      <code className="flex-1 px-2.5 py-1.5 rounded border border-[#E2E8F0] bg-[#FFFFFF] font-mono text-[11.5px] text-[#0F172A] text-center select-all break-all tabular">
+                      <code className="flex-1 px-2.5 py-1.5 rounded border border-[#E2E8F0] dark:border-[#1E293B] bg-[#FFFFFF] dark:bg-[#111827] font-mono text-[11.5px] text-[#0F172A] dark:text-[#F1F5F9] text-center select-all break-all tabular">
                         {formatTotpSecretForDisplay(pendingSecret)}
                       </code>
                       <button
                         type="button"
                         onClick={() => handleCopyText(pendingSecret, 'secret')}
                         title={da ? 'Kopiér opsætningsnøgle' : 'Copy setup key'}
-                        className="h-8 px-2.5 inline-flex items-center gap-1 rounded border border-[#CBD5E1] bg-[#FFFFFF] text-[11.5px] font-medium text-[#334155] hover:text-[#0F172A] shrink-0"
+                        className="h-8 px-2.5 inline-flex items-center gap-1 rounded border border-[#CBD5E1] dark:border-[#334155] bg-[#FFFFFF] dark:bg-[#111827] text-[11.5px] font-medium text-[#334155] dark:text-[#CBD5E1] hover:text-[#0F172A] dark:hover:text-[#F1F5F9] shrink-0"
                       >
                         {copiedSecret ? (
-                          <Check className="w-3.5 h-3.5 text-[#157A5B]" />
+                          <Check className="w-3.5 h-3.5 text-[#157A5B] dark:text-[#34D399]" />
                         ) : (
-                          <Copy className="w-3.5 h-3.5 text-[#64748B]" />
+                          <Copy className="w-3.5 h-3.5 text-[#64748B] dark:text-[#94A3B8]" />
                         )}
                         <span>
                           {copiedSecret
@@ -930,7 +930,7 @@ export const SecuritySetupModal: React.FC<SecuritySetupModalProps> = ({
                 <div>
                   <label
                     htmlFor="totp-verify-code"
-                    className="block text-[12px] font-medium text-[#334155] mb-1"
+                    className="block text-[12px] font-medium text-[#334155] dark:text-[#CBD5E1] mb-1"
                   >
                     {da
                       ? '2. Indtast den 6-cifrede kode fra din authenticator-app'
@@ -948,10 +948,10 @@ export const SecuritySetupModal: React.FC<SecuritySetupModalProps> = ({
                     autoFocus
                     autoComplete="one-time-code"
                     placeholder="000000"
-                    className="w-full h-10 px-3 rounded-md border border-[#CBD5E1] bg-[#FFFFFF] font-mono text-[18px] tabular tracking-[0.25em] text-center text-[#0F172A]"
+                    className="w-full h-10 px-3 rounded-md border border-[#CBD5E1] dark:border-[#334155] bg-[#FFFFFF] dark:bg-[#111827] font-mono text-[18px] tabular tracking-[0.25em] text-center text-[#0F172A] dark:text-[#F1F5F9]"
                     required
                   />
-                  <p className="text-[11px] text-[#64748B] mt-1.5">
+                  <p className="text-[11px] text-[#64748B] dark:text-[#94A3B8] mt-1.5">
                     {da
                       ? 'I næste trin vises dine 8 engangs-gendannelseskoder, som skal gemmes sikkert.'
                       : 'In the next step, your 8 one-time recovery codes will be shown to save safely.'}
@@ -962,7 +962,7 @@ export const SecuritySetupModal: React.FC<SecuritySetupModalProps> = ({
               {error && (
                 <div
                   role="alert"
-                  className="px-3 py-2 rounded-md bg-[#FFF1F2] border border-[#FECDD3] text-[12px] text-[#B42840]"
+                  className="px-3 py-2 rounded-md bg-[#FFF1F2] dark:bg-[#3B111C]/55 border border-[#FECDD3] dark:border-[#6B1D30] text-[12px] text-[#B42840] dark:text-[#FB7185]"
                 >
                   {error}
                 </div>
@@ -972,14 +972,14 @@ export const SecuritySetupModal: React.FC<SecuritySetupModalProps> = ({
                 <button
                   type="button"
                   onClick={handleSafeClose}
-                  className="h-8 px-3 rounded-md border border-[#CBD5E1] bg-[#FFFFFF] text-[12px] font-medium text-[#475569] hover:text-[#0F172A]"
+                  className="h-8 px-3 rounded-md border border-[#CBD5E1] dark:border-[#334155] bg-[#FFFFFF] dark:bg-[#111827] text-[12px] font-medium text-[#475569] dark:text-[#94A3B8] hover:text-[#0F172A] dark:hover:text-[#F1F5F9]"
                 >
                   {da ? 'Annullér' : 'Cancel'}
                 </button>
                 <button
                   type="submit"
                   disabled={submitting || totpCode.length !== 6}
-                  className="h-8 px-3.5 rounded-md bg-[#172A3A] text-[#FFFFFF] text-[12px] font-medium hover:bg-[#223B50] disabled:opacity-50 whitespace-nowrap"
+                  className="h-8 px-3.5 rounded-md bg-[#172A3A] dark:bg-[#F1F5F9] dark:text-[#0B1120] text-[#FFFFFF] text-[12px] font-medium hover:bg-[#223B50] dark:hover:bg-[#E2E8F0] disabled:opacity-50 whitespace-nowrap"
                 >
                   {submitting
                     ? da
@@ -994,7 +994,7 @@ export const SecuritySetupModal: React.FC<SecuritySetupModalProps> = ({
           ) : (
             /* Passcode Enable / Change / Disable + View Recovery + Regenerate Recovery + Disable TOTP */
             <form onSubmit={handlePasscodeFormSubmit} className="space-y-4">
-              <p className="text-[12.5px] text-[#475569] leading-relaxed">
+              <p className="text-[12.5px] text-[#475569] dark:text-[#94A3B8] leading-relaxed">
                 {activeAction === 'enable-passcode'
                   ? da
                     ? 'Når app-adgangskoden er aktiv, beder maybee budget om koden ved opstart før dine budgetter vises. Adgangskoden udledes med Web Crypto PBKDF2 + salt og gemmes aldrig i klartekst.'
@@ -1025,7 +1025,7 @@ export const SecuritySetupModal: React.FC<SecuritySetupModalProps> = ({
                   <div>
                     <label
                       htmlFor="sec-current-pw"
-                      className="block text-[11.5px] font-medium text-[#334155] mb-1"
+                      className="block text-[11.5px] font-medium text-[#334155] dark:text-[#CBD5E1] mb-1"
                     >
                       {da ? 'App-adgangskode' : 'App passcode'}
                     </label>
@@ -1041,7 +1041,7 @@ export const SecuritySetupModal: React.FC<SecuritySetupModalProps> = ({
                           ? 'Indtast din app-adgangskode'
                           : 'Enter your app passcode'
                       }
-                      className="w-full h-9 px-3 rounded-md border border-[#CBD5E1] bg-[#FFFFFF] text-[13px] text-[#0F172A]"
+                      className="w-full h-9 px-3 rounded-md border border-[#CBD5E1] dark:border-[#334155] bg-[#FFFFFF] dark:bg-[#111827] text-[13px] text-[#0F172A] dark:text-[#F1F5F9]"
                       required
                     />
                   </div>
@@ -1051,7 +1051,7 @@ export const SecuritySetupModal: React.FC<SecuritySetupModalProps> = ({
                   <div>
                     <label
                       htmlFor="sec-stepup-totp"
-                      className="block text-[11.5px] font-medium text-[#334155] mb-1"
+                      className="block text-[11.5px] font-medium text-[#334155] dark:text-[#CBD5E1] mb-1"
                     >
                       {da
                         ? '6-cifret kode fra din authenticator-app'
@@ -1068,7 +1068,7 @@ export const SecuritySetupModal: React.FC<SecuritySetupModalProps> = ({
                       }
                       autoComplete="one-time-code"
                       placeholder="000000"
-                      className="w-full h-10 px-3 rounded-md border border-[#CBD5E1] bg-[#FFFFFF] font-mono text-[17px] tabular tracking-[0.24em] text-center text-[#0F172A]"
+                      className="w-full h-10 px-3 rounded-md border border-[#CBD5E1] dark:border-[#334155] bg-[#FFFFFF] dark:bg-[#111827] font-mono text-[17px] tabular tracking-[0.24em] text-center text-[#0F172A] dark:text-[#F1F5F9]"
                       required
                     />
                   </div>
@@ -1080,7 +1080,7 @@ export const SecuritySetupModal: React.FC<SecuritySetupModalProps> = ({
                     <div>
                       <label
                         htmlFor="sec-new-pw"
-                        className="block text-[11.5px] font-medium text-[#334155] mb-1"
+                        className="block text-[11.5px] font-medium text-[#334155] dark:text-[#CBD5E1] mb-1"
                       >
                         {da
                           ? 'Ny app-adgangskode (min. 4 tegn)'
@@ -1094,14 +1094,14 @@ export const SecuritySetupModal: React.FC<SecuritySetupModalProps> = ({
                         autoFocus={activeAction === 'enable-passcode'}
                         autoComplete="new-password"
                         placeholder={da ? 'Indtast adgangskode' : 'Enter passcode'}
-                        className="w-full h-9 px-3 rounded-md border border-[#CBD5E1] bg-[#FFFFFF] text-[13px] text-[#0F172A]"
+                        className="w-full h-9 px-3 rounded-md border border-[#CBD5E1] dark:border-[#334155] bg-[#FFFFFF] dark:bg-[#111827] text-[13px] text-[#0F172A] dark:text-[#F1F5F9]"
                         required
                       />
                     </div>
                     <div>
                       <label
                         htmlFor="sec-confirm-pw"
-                        className="block text-[11.5px] font-medium text-[#334155] mb-1"
+                        className="block text-[11.5px] font-medium text-[#334155] dark:text-[#CBD5E1] mb-1"
                       >
                         {da ? 'Bekræft adgangskode' : 'Confirm passcode'}
                       </label>
@@ -1112,7 +1112,7 @@ export const SecuritySetupModal: React.FC<SecuritySetupModalProps> = ({
                         onChange={(e) => setConfirmPasscode(e.target.value)}
                         autoComplete="new-password"
                         placeholder={da ? 'Gentag adgangskode' : 'Re-enter passcode'}
-                        className="w-full h-9 px-3 rounded-md border border-[#CBD5E1] bg-[#FFFFFF] text-[13px] text-[#0F172A]"
+                        className="w-full h-9 px-3 rounded-md border border-[#CBD5E1] dark:border-[#334155] bg-[#FFFFFF] dark:bg-[#111827] text-[13px] text-[#0F172A] dark:text-[#F1F5F9]"
                         required
                       />
                     </div>
@@ -1123,8 +1123,8 @@ export const SecuritySetupModal: React.FC<SecuritySetupModalProps> = ({
               {(activeAction === 'enable-passcode' ||
                 activeAction === 'change-passcode' ||
                 requiresTotpStepUp) && (
-                <div className="p-2.5 rounded-md bg-[#F8FAFC] border border-[#E2E8F0] text-[11px] text-[#475569] flex items-start gap-2">
-                  <ShieldCheck className="w-3.5 h-3.5 text-[#157A5B] shrink-0 mt-0.5" />
+                <div className="p-2.5 rounded-md bg-[#F8FAFC] dark:bg-[#0F172A] border border-[#E2E8F0] dark:border-[#1E293B] text-[11px] text-[#475569] dark:text-[#94A3B8] flex items-start gap-2">
+                  <ShieldCheck className="w-3.5 h-3.5 text-[#157A5B] dark:text-[#34D399] shrink-0 mt-0.5" />
                   <span>
                     {requiresTotpStepUp
                       ? da
@@ -1140,7 +1140,7 @@ export const SecuritySetupModal: React.FC<SecuritySetupModalProps> = ({
               {error && (
                 <div
                   role="alert"
-                  className="px-3 py-2 rounded-md bg-[#FFF1F2] border border-[#FECDD3] text-[12px] text-[#B42840]"
+                  className="px-3 py-2 rounded-md bg-[#FFF1F2] dark:bg-[#3B111C]/55 border border-[#FECDD3] dark:border-[#6B1D30] text-[12px] text-[#B42840] dark:text-[#FB7185]"
                 >
                   {error}
                 </div>
@@ -1150,7 +1150,7 @@ export const SecuritySetupModal: React.FC<SecuritySetupModalProps> = ({
                 <button
                   type="button"
                   onClick={handleSafeClose}
-                  className="h-8 px-3 rounded-md border border-[#CBD5E1] bg-[#FFFFFF] text-[12px] font-medium text-[#475569] hover:text-[#0F172A]"
+                  className="h-8 px-3 rounded-md border border-[#CBD5E1] dark:border-[#334155] bg-[#FFFFFF] dark:bg-[#111827] text-[12px] font-medium text-[#475569] dark:text-[#94A3B8] hover:text-[#0F172A] dark:hover:text-[#F1F5F9]"
                 >
                   {da ? 'Annullér' : 'Cancel'}
                 </button>
@@ -1163,7 +1163,7 @@ export const SecuritySetupModal: React.FC<SecuritySetupModalProps> = ({
                     activeAction === 'disable-passcode' ||
                     activeAction === 'disable-totp'
                       ? 'bg-[#B42840] hover:bg-[#991B32]'
-                      : 'bg-[#172A3A] hover:bg-[#223B50]'
+                      : 'bg-[#172A3A] dark:bg-[#F1F5F9] dark:text-[#0B1120] hover:bg-[#223B50] dark:hover:bg-[#E2E8F0]'
                   }`}
                 >
                   {submitting

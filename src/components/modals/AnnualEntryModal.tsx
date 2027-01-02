@@ -621,35 +621,35 @@ export const AnnualEntryModal: React.FC<AnnualEntryModalProps> = ({
 
   const summaryToneClass =
     entryKind === 'income'
-      ? 'text-[#059669]'
+      ? 'text-[#059669] dark:text-[#34D399]'
       : entryKind === 'savings'
-        ? 'text-[#3A4C86]'
-        : 'text-[#0F172A]';
+        ? 'text-[#3A4C86] dark:text-[#93A8E8]'
+        : 'text-[#0F172A] dark:text-[#F1F5F9]';
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[#0F172A]/40 p-3 sm:p-4"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#0F172A]/40 dark:bg-black/60 p-3 sm:p-4"
       onClick={onClose}
     >
       <div
         role="dialog"
         aria-modal="true"
         aria-labelledby="annual-entry-modal-title"
-        className="w-full max-w-[680px] max-h-[92vh] flex flex-col bg-[#FFFFFF] border border-[#E2E8F0] rounded-lg overflow-hidden"
+        className="w-full max-w-[680px] max-h-[92vh] flex flex-col bg-[#FFFFFF] dark:bg-[#111827] border border-[#E2E8F0] dark:border-[#1E293B] rounded-lg overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
-        <div className="px-5 py-3.5 border-b border-[#E2E8F0] flex items-center justify-between shrink-0 bg-[#FFFFFF]">
+        <div className="px-5 py-3.5 border-b border-[#E2E8F0] dark:border-[#1E293B] flex items-center justify-between shrink-0 bg-[#FFFFFF] dark:bg-[#111827]">
           <div className="min-w-0">
             <h2
               id="annual-entry-modal-title"
-              className="text-[15px] font-semibold text-[#0F172A] truncate"
+              className="text-[15px] font-semibold text-[#0F172A] dark:text-[#F1F5F9] truncate"
             >
               {editingItem
                 ? t(language, 'entryModalEditTitle')
                 : t(language, 'entryModalAddTitle')}
             </h2>
-            <p className="text-[12px] text-[#64748B] mt-0.5 truncate">
+            <p className="text-[12px] text-[#64748B] dark:text-[#94A3B8] mt-0.5 truncate">
               {workspace.workspaceName} · {workspace.annualPlan.year} ·{' '}
               {da ? '12-måneders budgetpost' : '12-month budget line item'}
             </p>
@@ -658,7 +658,7 @@ export const AnnualEntryModal: React.FC<AnnualEntryModalProps> = ({
             type="button"
             onClick={onClose}
             aria-label={t(language, 'dismiss')}
-            className="h-8 w-8 inline-flex items-center justify-center rounded-md text-[#64748B] hover:text-[#0F172A] hover:bg-[#F1F5F9] shrink-0"
+            className="h-8 w-8 inline-flex items-center justify-center rounded-md text-[#64748B] dark:text-[#94A3B8] hover:text-[#0F172A] dark:hover:text-[#F1F5F9] hover:bg-[#F1F5F9] dark:hover:bg-[#1E293B] shrink-0"
           >
             <X className="w-4 h-4" />
           </button>
@@ -670,7 +670,7 @@ export const AnnualEntryModal: React.FC<AnnualEntryModalProps> = ({
             {errorMsg && (
               <div
                 role="alert"
-                className="px-3 py-2 rounded-md border border-[#FECDD3] bg-[#FFF1F2] text-[12px] text-[#BE123C]"
+                className="px-3 py-2 rounded-md border border-[#FECDD3] dark:border-[#6B1D30] bg-[#FFF1F2] dark:bg-[#3B111C]/55 text-[12px] text-[#BE123C] dark:text-[#FB7185]"
               >
                 {errorMsg}
               </div>
@@ -683,8 +683,8 @@ export const AnnualEntryModal: React.FC<AnnualEntryModalProps> = ({
                 onClick={() => handleKindChange('income')}
                 className={`h-9 rounded-md border text-[12px] font-medium transition-colors whitespace-nowrap ${
                   entryKind === 'income'
-                    ? 'border-[#A7F3D0] bg-[#ECFDF5] text-[#065F46]'
-                    : 'border-[#E2E8F0] bg-[#FFFFFF] text-[#475569] hover:bg-[#F8FAFC]'
+                    ? 'border-[#A7F3D0] dark:border-[#14533E] bg-[#ECFDF5] dark:bg-[#052E23]/60 text-[#065F46] dark:text-[#34D399]'
+                    : 'border-[#E2E8F0] dark:border-[#1E293B] bg-[#FFFFFF] dark:bg-[#111827] text-[#475569] dark:text-[#94A3B8] hover:bg-[#F8FAFC] dark:hover:bg-[#1E293B]/70'
                 }`}
               >
                 {t(language, 'txIncome')}
@@ -694,8 +694,8 @@ export const AnnualEntryModal: React.FC<AnnualEntryModalProps> = ({
                 onClick={() => handleKindChange('expense')}
                 className={`h-9 rounded-md border text-[12px] font-medium transition-colors whitespace-nowrap ${
                   entryKind === 'expense'
-                    ? 'border-[#0F172A] bg-[#F8FAFC] text-[#0F172A]'
-                    : 'border-[#E2E8F0] bg-[#FFFFFF] text-[#475569] hover:bg-[#F8FAFC]'
+                    ? 'border-[#0F172A] dark:border-[#94A3B8] bg-[#F8FAFC] dark:bg-[#0F172A] text-[#0F172A] dark:text-[#F1F5F9]'
+                    : 'border-[#E2E8F0] dark:border-[#1E293B] bg-[#FFFFFF] dark:bg-[#111827] text-[#475569] dark:text-[#94A3B8] hover:bg-[#F8FAFC] dark:hover:bg-[#1E293B]/70'
                 }`}
               >
                 {t(language, 'txExpense')}
@@ -705,8 +705,8 @@ export const AnnualEntryModal: React.FC<AnnualEntryModalProps> = ({
                 onClick={() => handleKindChange('savings')}
                 className={`h-9 rounded-md border text-[12px] font-medium transition-colors whitespace-nowrap ${
                   entryKind === 'savings'
-                    ? 'border-[#C7D2FE] bg-[#EEF2FF] text-[#3730A3]'
-                    : 'border-[#E2E8F0] bg-[#FFFFFF] text-[#475569] hover:bg-[#F8FAFC]'
+                    ? 'border-[#C7D2FE] dark:border-[#26355C] bg-[#EEF2FF] dark:bg-[#141D33] text-[#3730A3] dark:text-[#93A8E8]'
+                    : 'border-[#E2E8F0] dark:border-[#1E293B] bg-[#FFFFFF] dark:bg-[#111827] text-[#475569] dark:text-[#94A3B8] hover:bg-[#F8FAFC] dark:hover:bg-[#1E293B]/70'
                 }`}
               >
                 {t(language, 'txSavings')}
@@ -718,7 +718,7 @@ export const AnnualEntryModal: React.FC<AnnualEntryModalProps> = ({
               <div>
                 <label
                   htmlFor="annual-entry-title"
-                  className="block text-[11px] font-medium text-[#475569] mb-1"
+                  className="block text-[11px] font-medium text-[#475569] dark:text-[#94A3B8] mb-1"
                 >
                   {t(language, 'entryTitleLabel')}
                 </label>
@@ -730,14 +730,14 @@ export const AnnualEntryModal: React.FC<AnnualEntryModalProps> = ({
                   value={title}
                   onChange={(e) => setTitle(e.target.value)}
                   placeholder={t(language, 'entryTitlePlaceholder')}
-                  className="w-full h-9 px-2.5 text-[13px] bg-[#FFFFFF] border border-[#CBD5E1] rounded-md text-[#0F172A] placeholder:text-[#94A3B8] focus:outline-none focus:border-[#0F172A]"
+                  className="w-full h-9 px-2.5 text-[13px] bg-[#FFFFFF] dark:bg-[#111827] border border-[#CBD5E1] dark:border-[#334155] rounded-md text-[#0F172A] dark:text-[#F1F5F9] placeholder:text-[#94A3B8] dark:placeholder:text-[#64748B] focus:outline-none focus:border-[#0F172A] dark:focus:border-[#93A8E8]"
                 />
               </div>
 
               <div>
                 <label
                   htmlFor="annual-entry-category"
-                  className="block text-[11px] font-medium text-[#475569] mb-1"
+                  className="block text-[11px] font-medium text-[#475569] dark:text-[#94A3B8] mb-1"
                 >
                   {t(language, 'entryCategoryLabel')}
                 </label>
@@ -747,7 +747,7 @@ export const AnnualEntryModal: React.FC<AnnualEntryModalProps> = ({
                   type="text"
                   value={category}
                   onChange={(e) => setCategory(e.target.value)}
-                  className="w-full h-9 px-2.5 text-[13px] bg-[#FFFFFF] border border-[#CBD5E1] rounded-md text-[#0F172A] focus:outline-none focus:border-[#0F172A]"
+                  className="w-full h-9 px-2.5 text-[13px] bg-[#FFFFFF] dark:bg-[#111827] border border-[#CBD5E1] dark:border-[#334155] rounded-md text-[#0F172A] dark:text-[#F1F5F9] focus:outline-none focus:border-[#0F172A] dark:focus:border-[#93A8E8]"
                 />
                 <datalist id="annual-category-suggestions">
                   {categorySuggestions.map((cat) => (
@@ -758,21 +758,21 @@ export const AnnualEntryModal: React.FC<AnnualEntryModalProps> = ({
             </div>
 
             {/* 3. Range & 12-Month Amount Applicator */}
-            <div className="rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] p-3.5 space-y-3">
+            <div className="rounded-lg border border-[#E2E8F0] dark:border-[#1E293B] bg-[#F8FAFC] dark:bg-[#0F172A] p-3.5 space-y-3">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-1.5">
-                  <CalendarRange className="w-3.5 h-3.5 text-[#475569]" />
-                  <span className="text-[12px] font-semibold text-[#0F172A]">
+                  <CalendarRange className="w-3.5 h-3.5 text-[#475569] dark:text-[#94A3B8]" />
+                  <span className="text-[12px] font-semibold text-[#0F172A] dark:text-[#F1F5F9]">
                     {da ? 'Anvend på månedsinterval' : 'Apply to month range'}
                   </span>
                 </div>
                 {appliedNote ? (
-                  <span className="inline-flex items-center gap-1 text-[11px] font-medium text-[#059669] tabular">
+                  <span className="inline-flex items-center gap-1 text-[11px] font-medium text-[#059669] dark:text-[#34D399] tabular">
                     <Check className="w-3 h-3" />
                     {appliedNote}
                   </span>
                 ) : (
-                  <span className="text-[11px] text-[#64748B] tabular">
+                  <span className="text-[11px] text-[#64748B] dark:text-[#94A3B8] tabular">
                     {da
                       ? `Valgt interval: ${normalizedRangeStart + 1}. ${monthShorts[normalizedRangeStart]} – ${normalizedRangeEnd + 1}. ${monthShorts[normalizedRangeEnd]} (${rangeMonthCount} mdr.)`
                       : `Selected range: ${normalizedRangeStart + 1} ${monthShorts[normalizedRangeStart]} – ${normalizedRangeEnd + 1} ${monthShorts[normalizedRangeEnd]} (${rangeMonthCount} mo)`}
@@ -784,7 +784,7 @@ export const AnnualEntryModal: React.FC<AnnualEntryModalProps> = ({
                 <div className="sm:col-span-3">
                   <label
                     htmlFor="range-start-month"
-                    className="block text-[11px] font-medium text-[#475569] mb-1"
+                    className="block text-[11px] font-medium text-[#475569] dark:text-[#94A3B8] mb-1"
                   >
                     {da ? 'Fra måned' : 'Start month'}
                   </label>
@@ -798,7 +798,7 @@ export const AnnualEntryModal: React.FC<AnnualEntryModalProps> = ({
                         setRangeEnd(nextStart);
                       }
                     }}
-                    className="w-full h-9 px-2 text-[12px] bg-[#FFFFFF] border border-[#CBD5E1] rounded-md text-[#0F172A] tabular focus:outline-none focus:border-[#0F172A]"
+                    className="w-full h-9 px-2 text-[12px] bg-[#FFFFFF] dark:bg-[#111827] border border-[#CBD5E1] dark:border-[#334155] rounded-md text-[#0F172A] dark:text-[#F1F5F9] tabular focus:outline-none focus:border-[#0F172A] dark:focus:border-[#93A8E8]"
                   >
                     {monthShorts.map((short, idx) => (
                       <option key={short} value={idx}>
@@ -811,7 +811,7 @@ export const AnnualEntryModal: React.FC<AnnualEntryModalProps> = ({
                 <div className="sm:col-span-3">
                   <label
                     htmlFor="range-end-month"
-                    className="block text-[11px] font-medium text-[#475569] mb-1"
+                    className="block text-[11px] font-medium text-[#475569] dark:text-[#94A3B8] mb-1"
                   >
                     {da ? 'Til måned' : 'End month'}
                   </label>
@@ -825,7 +825,7 @@ export const AnnualEntryModal: React.FC<AnnualEntryModalProps> = ({
                         setRangeStart(nextEnd);
                       }
                     }}
-                    className="w-full h-9 px-2 text-[12px] bg-[#FFFFFF] border border-[#CBD5E1] rounded-md text-[#0F172A] tabular focus:outline-none focus:border-[#0F172A]"
+                    className="w-full h-9 px-2 text-[12px] bg-[#FFFFFF] dark:bg-[#111827] border border-[#CBD5E1] dark:border-[#334155] rounded-md text-[#0F172A] dark:text-[#F1F5F9] tabular focus:outline-none focus:border-[#0F172A] dark:focus:border-[#93A8E8]"
                   >
                     {monthShorts.map((short, idx) => (
                       <option key={short} value={idx}>
@@ -838,7 +838,7 @@ export const AnnualEntryModal: React.FC<AnnualEntryModalProps> = ({
                 <div className="sm:col-span-6">
                   <label
                     htmlFor="range-amount-input"
-                    className="block text-[11px] font-medium text-[#475569] mb-1"
+                    className="block text-[11px] font-medium text-[#475569] dark:text-[#94A3B8] mb-1"
                   >
                     {da ? `Beløb pr. måned (${currency})` : `Amount per month (${currency})`}
                   </label>
@@ -858,7 +858,7 @@ export const AnnualEntryModal: React.FC<AnnualEntryModalProps> = ({
                       }
                     }}
                     placeholder={currency === 'DKK' ? 'f.eks. 2.500' : 'e.g. 335'}
-                    className="w-full h-9 px-2.5 text-[13px] bg-[#FFFFFF] border border-[#CBD5E1] rounded-md text-[#0F172A] tabular placeholder:text-[#94A3B8] focus:outline-none focus:border-[#0F172A]"
+                    className="w-full h-9 px-2.5 text-[13px] bg-[#FFFFFF] dark:bg-[#111827] border border-[#CBD5E1] dark:border-[#334155] rounded-md text-[#0F172A] dark:text-[#F1F5F9] tabular placeholder:text-[#94A3B8] dark:placeholder:text-[#64748B] focus:outline-none focus:border-[#0F172A] dark:focus:border-[#93A8E8]"
                   />
                 </div>
               </div>
@@ -869,14 +869,14 @@ export const AnnualEntryModal: React.FC<AnnualEntryModalProps> = ({
                   <button
                     type="button"
                     onClick={handleApplyToRange}
-                    className="h-8 px-3 rounded-md bg-[#0F172A] text-[12px] font-medium text-[#FFFFFF] hover:bg-[#1E293B] transition-colors whitespace-nowrap"
+                    className="h-8 px-3 rounded-md bg-[#0F172A] dark:bg-[#F1F5F9] dark:text-[#0B1120] text-[12px] font-medium text-[#FFFFFF] hover:bg-[#1E293B] dark:hover:bg-[#E2E8F0] transition-colors whitespace-nowrap"
                   >
                     {da ? 'Anvend på interval' : 'Apply to range'}
                   </button>
                   <button
                     type="button"
                     onClick={handleApplyToAll12}
-                    className="h-8 px-3 rounded-md border border-[#CBD5E1] bg-[#FFFFFF] text-[12px] font-medium text-[#0F172A] hover:bg-[#F1F5F9] transition-colors whitespace-nowrap"
+                    className="h-8 px-3 rounded-md border border-[#CBD5E1] dark:border-[#334155] bg-[#FFFFFF] dark:bg-[#111827] text-[12px] font-medium text-[#0F172A] dark:text-[#F1F5F9] hover:bg-[#F1F5F9] dark:hover:bg-[#1E293B] transition-colors whitespace-nowrap"
                   >
                     {da ? 'Sæt for alle 12 mdr. (1–12)' : 'Set for all 12 mo (1–12)'}
                   </button>
@@ -892,7 +892,7 @@ export const AnnualEntryModal: React.FC<AnnualEntryModalProps> = ({
                         'last_banking_day'
                       )
                     }
-                    className="h-7 px-2 rounded border border-[#E2E8F0] bg-[#FFFFFF] text-[11px] font-medium text-[#475569] hover:text-[#0F172A] hover:border-[#CBD5E1] whitespace-nowrap"
+                    className="h-7 px-2 rounded border border-[#E2E8F0] dark:border-[#1E293B] bg-[#FFFFFF] dark:bg-[#111827] text-[11px] font-medium text-[#475569] dark:text-[#94A3B8] hover:text-[#0F172A] dark:hover:text-[#F1F5F9] hover:border-[#CBD5E1] dark:hover:border-[#475569] whitespace-nowrap"
                   >
                     {t(language, 'presetTermin')}
                   </button>
@@ -904,7 +904,7 @@ export const AnnualEntryModal: React.FC<AnnualEntryModalProps> = ({
                         da ? 'Sat kvartalsvis (Jan/Apr/Jul/Okt)' : 'Set quarterly (Jan/Apr/Jul/Oct)'
                       )
                     }
-                    className="h-7 px-2 rounded border border-[#E2E8F0] bg-[#FFFFFF] text-[11px] font-medium text-[#475569] hover:text-[#0F172A] hover:border-[#CBD5E1] whitespace-nowrap"
+                    className="h-7 px-2 rounded border border-[#E2E8F0] dark:border-[#1E293B] bg-[#FFFFFF] dark:bg-[#111827] text-[11px] font-medium text-[#475569] dark:text-[#94A3B8] hover:text-[#0F172A] dark:hover:text-[#F1F5F9] hover:border-[#CBD5E1] dark:hover:border-[#475569] whitespace-nowrap"
                   >
                     {t(language, 'presetQuarterly')}
                   </button>
@@ -916,7 +916,7 @@ export const AnnualEntryModal: React.FC<AnnualEntryModalProps> = ({
                         da ? 'Sat halvårligt (Jan/Jul)' : 'Set bi-annually (Jan/Jul)'
                       )
                     }
-                    className="h-7 px-2 rounded border border-[#E2E8F0] bg-[#FFFFFF] text-[11px] font-medium text-[#475569] hover:text-[#0F172A] hover:border-[#CBD5E1] whitespace-nowrap"
+                    className="h-7 px-2 rounded border border-[#E2E8F0] dark:border-[#1E293B] bg-[#FFFFFF] dark:bg-[#111827] text-[11px] font-medium text-[#475569] dark:text-[#94A3B8] hover:text-[#0F172A] dark:hover:text-[#F1F5F9] hover:border-[#CBD5E1] dark:hover:border-[#475569] whitespace-nowrap"
                   >
                     {t(language, 'presetBiannual')}
                   </button>
@@ -924,7 +924,7 @@ export const AnnualEntryModal: React.FC<AnnualEntryModalProps> = ({
                     type="button"
                     onClick={handleClearAllMonths}
                     title={da ? 'Nulstil alle 12 måneder' : 'Clear all 12 months'}
-                    className="h-7 px-2 inline-flex items-center gap-1 rounded border border-[#E2E8F0] bg-[#FFFFFF] text-[11px] text-[#64748B] hover:text-[#BE123C] hover:border-[#FECDD3] whitespace-nowrap"
+                    className="h-7 px-2 inline-flex items-center gap-1 rounded border border-[#E2E8F0] dark:border-[#1E293B] bg-[#FFFFFF] dark:bg-[#111827] text-[11px] text-[#64748B] dark:text-[#94A3B8] hover:text-[#BE123C] dark:hover:text-[#FDA4AF] hover:border-[#FECDD3] dark:hover:border-[#88243D] whitespace-nowrap"
                   >
                     <RotateCcw className="w-3 h-3" />
                     <span>{da ? 'Nulstil' : 'Clear'}</span>
@@ -936,10 +936,10 @@ export const AnnualEntryModal: React.FC<AnnualEntryModalProps> = ({
             {/* 4. Compact 12-Month Inline Grid (1–12 / Jan–Dec) */}
             <div className="space-y-2">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="text-[12px] font-semibold text-[#0F172A]">
+                <span className="text-[12px] font-semibold text-[#0F172A] dark:text-[#F1F5F9]">
                   {da ? 'Månedsbeløb (1–12)' : 'Monthly amounts (1–12)'}
                 </span>
-                <span className="text-[11px] text-[#64748B] tabular">
+                <span className="text-[11px] text-[#64748B] dark:text-[#94A3B8] tabular">
                   {da
                     ? `${activeMonthCount}/12 mdr. aktive · Justér enkelte måneder direkte`
                     : `${activeMonthCount}/12 mo active · Adjust individual months inline`}
@@ -956,10 +956,10 @@ export const AnnualEntryModal: React.FC<AnnualEntryModalProps> = ({
                       key={shortLabel}
                       className={`rounded-md border px-2.5 py-1.5 transition-colors ${
                         isActive
-                          ? 'border-[#CBD5E1] bg-[#FFFFFF]'
+                          ? 'border-[#CBD5E1] dark:border-[#334155] bg-[#FFFFFF] dark:bg-[#111827]'
                           : inSelectedRange
-                            ? 'border-[#E2E8F0] bg-[#F8FAFC]'
-                            : 'border-[#E2E8F0] bg-[#FAFBFD]'
+                            ? 'border-[#E2E8F0] dark:border-[#1E293B] bg-[#F8FAFC] dark:bg-[#0F172A]'
+                            : 'border-[#E2E8F0] dark:border-[#1E293B] bg-[#FAFBFD] dark:bg-[#0F172A]'
                       }`}
                     >
                       <label
@@ -968,14 +968,14 @@ export const AnnualEntryModal: React.FC<AnnualEntryModalProps> = ({
                       >
                         <span
                           className={`font-medium tabular ${
-                            isActive ? 'text-[#0F172A]' : 'text-[#64748B]'
+                            isActive ? 'text-[#0F172A] dark:text-[#F1F5F9]' : 'text-[#64748B] dark:text-[#94A3B8]'
                           }`}
                         >
                           {mIdx + 1} · {shortLabel}
                         </span>
                         {inSelectedRange && (
                           <span
-                            className="w-1.5 h-1.5 rounded-full bg-[#94A3B8]"
+                            className="w-1.5 h-1.5 rounded-full bg-[#94A3B8] dark:bg-[#475569]"
                             title={da ? 'Inden for valgt interval' : 'Within selected range'}
                           />
                         )}
@@ -989,10 +989,10 @@ export const AnnualEntryModal: React.FC<AnnualEntryModalProps> = ({
                         onBlur={() => handleMonthCellBlur(mIdx)}
                         placeholder="0"
                         aria-label={`${monthFulls[mIdx]} (${currency})`}
-                        className={`w-full h-7 px-1.5 text-right text-[12.5px] tabular rounded border border-transparent bg-transparent focus:bg-[#FFFFFF] focus:border-[#0F172A] focus:outline-none ${
+                        className={`w-full h-7 px-1.5 text-right text-[12.5px] tabular rounded border border-transparent bg-transparent focus:bg-[#FFFFFF] dark:focus:bg-[#111827] focus:border-[#0F172A] dark:focus:border-[#93A8E8] focus:outline-none ${
                           isActive
-                            ? 'font-medium text-[#0F172A]'
-                            : 'text-[#94A3B8]'
+                            ? 'font-medium text-[#0F172A] dark:text-[#F1F5F9]'
+                            : 'text-[#94A3B8] dark:text-[#64748B]'
                         }`}
                       />
                     </div>
@@ -1003,13 +1003,13 @@ export const AnnualEntryModal: React.FC<AnnualEntryModalProps> = ({
 
             {/* 5. Danish VAT & Tax Settings (Business modes only, hidden for savings) */}
             {showVatTax && entryKind !== 'savings' && (
-              <div className="pt-1 space-y-2.5 border-t border-[#E2E8F0]">
+              <div className="pt-1 space-y-2.5 border-t border-[#E2E8F0] dark:border-[#1E293B]">
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
                   <div>
-                    <span className="block text-[11px] font-medium text-[#475569] mb-1">
+                    <span className="block text-[11px] font-medium text-[#475569] dark:text-[#94A3B8] mb-1">
                       {t(language, 'txAmountInputMode')}
                     </span>
-                    <div className="grid grid-cols-2 gap-1 p-0.5 h-9 bg-[#F1F5F9] border border-[#E2E8F0] rounded-md">
+                    <div className="grid grid-cols-2 gap-1 p-0.5 h-9 bg-[#F1F5F9] dark:bg-[#1E293B] border border-[#E2E8F0] dark:border-[#1E293B] rounded-md">
                       {(['net', 'gross'] as const).map((m) => {
                         const active = amountInputMode === m;
                         return (
@@ -1019,8 +1019,8 @@ export const AnnualEntryModal: React.FC<AnnualEntryModalProps> = ({
                             onClick={() => setAmountInputMode(m)}
                             className={`text-[11px] font-medium rounded transition-colors ${
                               active
-                                ? 'bg-[#FFFFFF] text-[#0F172A] border border-[#CBD5E1]'
-                                : 'text-[#64748B] hover:text-[#0F172A] border border-transparent'
+                                ? 'bg-[#FFFFFF] dark:bg-[#111827] text-[#0F172A] dark:text-[#F1F5F9] border border-[#CBD5E1] dark:border-[#334155]'
+                                : 'text-[#64748B] dark:text-[#94A3B8] hover:text-[#0F172A] dark:hover:text-[#F1F5F9] border border-transparent'
                             }`}
                           >
                             {getAmountModeLabel(m, language)}
@@ -1033,7 +1033,7 @@ export const AnnualEntryModal: React.FC<AnnualEntryModalProps> = ({
                   <div>
                     <label
                       htmlFor="annual-entry-vat"
-                      className="block text-[11px] font-medium text-[#475569] mb-1"
+                      className="block text-[11px] font-medium text-[#475569] dark:text-[#94A3B8] mb-1"
                     >
                       {t(language, 'txVatRate')}
                     </label>
@@ -1041,7 +1041,7 @@ export const AnnualEntryModal: React.FC<AnnualEntryModalProps> = ({
                       id="annual-entry-vat"
                       value={vatRateCode}
                       onChange={(e) => setVatRateCode(e.target.value as VatRateCode)}
-                      className="w-full h-9 px-2 text-[12px] bg-[#FFFFFF] border border-[#CBD5E1] rounded-md text-[#0F172A]"
+                      className="w-full h-9 px-2 text-[12px] bg-[#FFFFFF] dark:bg-[#111827] border border-[#CBD5E1] dark:border-[#334155] rounded-md text-[#0F172A] dark:text-[#F1F5F9]"
                     >
                       {ALL_VAT_RATES.map((rate) => (
                         <option key={rate} value={rate}>
@@ -1054,7 +1054,7 @@ export const AnnualEntryModal: React.FC<AnnualEntryModalProps> = ({
                   <div>
                     <label
                       htmlFor="annual-entry-tax"
-                      className="block text-[11px] font-medium text-[#475569] mb-1"
+                      className="block text-[11px] font-medium text-[#475569] dark:text-[#94A3B8] mb-1"
                     >
                       {t(language, 'txTaxTag')}
                     </label>
@@ -1062,7 +1062,7 @@ export const AnnualEntryModal: React.FC<AnnualEntryModalProps> = ({
                       id="annual-entry-tax"
                       value={taxTag}
                       onChange={(e) => setTaxTag(e.target.value as TaxTag)}
-                      className="w-full h-9 px-2 text-[12px] bg-[#FFFFFF] border border-[#CBD5E1] rounded-md text-[#0F172A]"
+                      className="w-full h-9 px-2 text-[12px] bg-[#FFFFFF] dark:bg-[#111827] border border-[#CBD5E1] dark:border-[#334155] rounded-md text-[#0F172A] dark:text-[#F1F5F9]"
                     >
                       {ALL_TAX_TAGS.map((tag) => (
                         <option key={tag} value={tag}>
@@ -1074,29 +1074,29 @@ export const AnnualEntryModal: React.FC<AnnualEntryModalProps> = ({
                 </div>
 
                 {annualEnteredDkk > 0 && (
-                  <div className="px-3 py-2 rounded-md bg-[#F8FAFC] border border-[#E2E8F0] flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#475569]">
+                  <div className="px-3 py-2 rounded-md bg-[#F8FAFC] dark:bg-[#0F172A] border border-[#E2E8F0] dark:border-[#1E293B] flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#475569] dark:text-[#94A3B8]">
                     <div className="flex flex-wrap items-center gap-x-4 gap-y-1 tabular">
                       <span>
                         {t(language, 'txPreviewNet')}:{' '}
-                        <strong className="text-[#0F172A]">
+                        <strong className="text-[#0F172A] dark:text-[#F1F5F9]">
                           {formatMoney(annualBreakdown.netDkk, currency, { eurRate })}
                         </strong>
                       </span>
                       <span>
                         {t(language, 'txPreviewVat')}:{' '}
-                        <strong className="text-[#4338CA]">
+                        <strong className="text-[#4338CA] dark:text-[#93A8E8]">
                           {formatMoney(annualBreakdown.vatDkk, currency, { eurRate })}
                         </strong>
                       </span>
                       <span>
                         {t(language, 'txPreviewGross')}:{' '}
-                        <strong className="text-[#0F172A]">
+                        <strong className="text-[#0F172A] dark:text-[#F1F5F9]">
                           {formatMoney(annualBreakdown.grossDkk, currency, { eurRate })}
                         </strong>
                       </span>
                     </div>
                     {vatRateCode === 'reverse_charge' && (
-                      <span className="text-[#4338CA] font-medium">
+                      <span className="text-[#4338CA] dark:text-[#93A8E8] font-medium">
                         {t(language, 'txPreviewReverseNote')}
                       </span>
                     )}
@@ -1110,7 +1110,7 @@ export const AnnualEntryModal: React.FC<AnnualEntryModalProps> = ({
               <div>
                 <label
                   htmlFor="annual-entry-payment-timing"
-                  className="block text-[11px] font-medium text-[#475569] mb-1"
+                  className="block text-[11px] font-medium text-[#475569] dark:text-[#94A3B8] mb-1"
                 >
                   {t(language, 'entryPaymentTimingLabel')}
                 </label>
@@ -1118,7 +1118,7 @@ export const AnnualEntryModal: React.FC<AnnualEntryModalProps> = ({
                   id="annual-entry-payment-timing"
                   value={paymentTiming}
                   onChange={(e) => setPaymentTiming(e.target.value as PaymentTiming)}
-                  className="w-full h-9 px-2.5 text-[12px] bg-[#FFFFFF] border border-[#CBD5E1] rounded-md text-[#0F172A] focus:outline-none focus:border-[#0F172A]"
+                  className="w-full h-9 px-2.5 text-[12px] bg-[#FFFFFF] dark:bg-[#111827] border border-[#CBD5E1] dark:border-[#334155] rounded-md text-[#0F172A] dark:text-[#F1F5F9] focus:outline-none focus:border-[#0F172A] dark:focus:border-[#93A8E8]"
                 >
                   {ALL_PAYMENT_TIMINGS.map((timing) => (
                     <option key={timing} value={timing}>
@@ -1131,7 +1131,7 @@ export const AnnualEntryModal: React.FC<AnnualEntryModalProps> = ({
               <div>
                 <label
                   htmlFor="annual-entry-notes"
-                  className="block text-[11px] font-medium text-[#475569] mb-1"
+                  className="block text-[11px] font-medium text-[#475569] dark:text-[#94A3B8] mb-1"
                 >
                   {t(language, 'entryNotesLabel')}
                 </label>
@@ -1141,17 +1141,17 @@ export const AnnualEntryModal: React.FC<AnnualEntryModalProps> = ({
                   value={notes}
                   onChange={(e) => setNotes(e.target.value)}
                   placeholder={t(language, 'entryNotesPlaceholder')}
-                  className="w-full h-9 px-2.5 text-[12px] bg-[#FFFFFF] border border-[#CBD5E1] rounded-md text-[#0F172A] placeholder:text-[#94A3B8] focus:outline-none focus:border-[#0F172A]"
+                  className="w-full h-9 px-2.5 text-[12px] bg-[#FFFFFF] dark:bg-[#111827] border border-[#CBD5E1] dark:border-[#334155] rounded-md text-[#0F172A] dark:text-[#F1F5F9] placeholder:text-[#94A3B8] dark:placeholder:text-[#64748B] focus:outline-none focus:border-[#0F172A] dark:focus:border-[#93A8E8]"
                 />
               </div>
             </div>
           </div>
 
           {/* Sticky Live Summary Bar + Footer Actions */}
-          <div className="px-5 py-3.5 border-t border-[#E2E8F0] bg-[#F8FAFC] shrink-0 flex flex-wrap items-center justify-between gap-3">
+          <div className="px-5 py-3.5 border-t border-[#E2E8F0] dark:border-[#1E293B] bg-[#F8FAFC] dark:bg-[#0F172A] shrink-0 flex flex-wrap items-center justify-between gap-3">
             <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5">
               <div>
-                <div className="text-[10.5px] uppercase tracking-wide text-[#64748B] font-medium">
+                <div className="text-[10.5px] uppercase tracking-wide text-[#64748B] dark:text-[#94A3B8] font-medium">
                   {da ? 'Årligt beløb' : 'Annual total'}
                   {showVatTax && entryKind !== 'savings'
                     ? ` (${t(language, 'basisNet')})`
@@ -1163,29 +1163,29 @@ export const AnnualEntryModal: React.FC<AnnualEntryModalProps> = ({
                 </div>
               </div>
 
-              <div className="h-7 w-px bg-[#E2E8F0] hidden sm:block" />
+              <div className="h-7 w-px bg-[#E2E8F0] dark:bg-[#1E293B] hidden sm:block" />
 
               <div>
-                <div className="text-[10.5px] uppercase tracking-wide text-[#64748B] font-medium">
+                <div className="text-[10.5px] uppercase tracking-wide text-[#64748B] dark:text-[#94A3B8] font-medium">
                   {da ? 'Gns./md.' : 'Avg./mo'}
                 </div>
-                <div className="text-[14px] font-semibold tabular text-[#0F172A]">
+                <div className="text-[14px] font-semibold tabular text-[#0F172A] dark:text-[#F1F5F9]">
                   {formatMoney(avgMonthlyDisplayDkk, currency, { eurRate })}
-                  <span className="text-[11px] font-normal text-[#64748B] ml-0.5">
+                  <span className="text-[11px] font-normal text-[#64748B] dark:text-[#94A3B8] ml-0.5">
                     /{da ? 'md.' : 'mo'}
                   </span>
                 </div>
               </div>
 
-              <div className="h-7 w-px bg-[#E2E8F0] hidden sm:block" />
+              <div className="h-7 w-px bg-[#E2E8F0] dark:bg-[#1E293B] hidden sm:block" />
 
               <div>
-                <div className="text-[10.5px] uppercase tracking-wide text-[#64748B] font-medium">
+                <div className="text-[10.5px] uppercase tracking-wide text-[#64748B] dark:text-[#94A3B8] font-medium">
                   {da ? 'Aktive mdr.' : 'Active mo'}
                 </div>
-                <div className="text-[14px] font-semibold tabular text-[#0F172A]">
+                <div className="text-[14px] font-semibold tabular text-[#0F172A] dark:text-[#F1F5F9]">
                   {activeMonthCount}
-                  <span className="text-[11px] font-normal text-[#64748B]">/12</span>
+                  <span className="text-[11px] font-normal text-[#64748B] dark:text-[#94A3B8]">/12</span>
                 </div>
               </div>
             </div>
@@ -1194,14 +1194,14 @@ export const AnnualEntryModal: React.FC<AnnualEntryModalProps> = ({
               <button
                 type="button"
                 onClick={onClose}
-                className="h-9 px-3.5 inline-flex items-center gap-1.5 rounded-md border border-[#E2E8F0] bg-[#FFFFFF] text-[12px] font-medium text-[#475569] hover:text-[#0F172A] hover:bg-[#F8FAFC] whitespace-nowrap"
+                className="h-9 px-3.5 inline-flex items-center gap-1.5 rounded-md border border-[#E2E8F0] dark:border-[#1E293B] bg-[#FFFFFF] dark:bg-[#111827] text-[12px] font-medium text-[#475569] dark:text-[#94A3B8] hover:text-[#0F172A] dark:hover:text-[#F1F5F9] hover:bg-[#F8FAFC] dark:hover:bg-[#1E293B]/70 whitespace-nowrap"
               >
-                <ArrowLeft className="w-3.5 h-3.5 text-[#64748B]" />
+                <ArrowLeft className="w-3.5 h-3.5 text-[#64748B] dark:text-[#94A3B8]" />
                 <span>{t(language, 'builderBack')}</span>
               </button>
               <button
                 type="submit"
-                className="h-9 px-4 rounded-md bg-[#0F172A] text-[12px] font-medium text-[#FFFFFF] hover:bg-[#1E293B] transition-colors whitespace-nowrap"
+                className="h-9 px-4 rounded-md bg-[#0F172A] dark:bg-[#F1F5F9] dark:text-[#0B1120] text-[12px] font-medium text-[#FFFFFF] hover:bg-[#1E293B] dark:hover:bg-[#E2E8F0] transition-colors whitespace-nowrap"
               >
                 {editingItem
                   ? t(language, 'entryUpdateBtn')

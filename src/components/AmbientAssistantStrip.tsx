@@ -74,27 +74,27 @@ export const AmbientAssistantStrip: React.FC<AmbientAssistantStripProps> = ({
     return (
       <section
         aria-label={da ? 'Budgetassistent' : 'Budget Assistant'}
-        className="no-print bg-[#FFFFFF] border border-[#E2E8F0] rounded-lg px-4 py-2 mb-4 flex flex-wrap items-center justify-between gap-2"
+        className="no-print bg-[#FFFFFF] dark:bg-[#111827] border border-[#E2E8F0] dark:border-[#1E293B] rounded-lg px-4 py-2 mb-4 flex flex-wrap items-center justify-between gap-2"
       >
         <div className="flex flex-wrap items-center gap-2 min-w-0">
           <button
             type="button"
             onClick={onOpenDrawer}
-            className="inline-flex items-center gap-1.5 text-[12.5px] font-semibold text-[#0F172A] hover:text-[#3A4C86] transition-colors whitespace-nowrap"
+            className="inline-flex items-center gap-1.5 text-[12.5px] font-semibold text-[#0F172A] dark:text-[#F1F5F9] hover:text-[#3A4C86] dark:hover:text-[#B5C6F5] transition-colors whitespace-nowrap"
           >
-            <Compass className="w-3.5 h-3.5 text-[#3A4C86] shrink-0" />
+            <Compass className="w-3.5 h-3.5 text-[#3A4C86] dark:text-[#93A8E8] shrink-0" />
             <span>{da ? 'Budgetassistent' : 'Budget Assistant'}</span>
           </button>
           <span
             className={`inline-flex items-center px-1.5 py-0.5 rounded border text-[10.5px] font-medium leading-none ${
               isLlmActive
-                ? 'border-[#A7F3D0] bg-[#ECFDF5] text-[#065F46]'
-                : 'border-[#E2E8F0] bg-[#F8FAFC] text-[#475569]'
+                ? 'border-[#A7F3D0] dark:border-[#14533E] bg-[#ECFDF5] dark:bg-[#052E23]/60 text-[#065F46] dark:text-[#34D399]'
+                : 'border-[#E2E8F0] dark:border-[#1E293B] bg-[#F8FAFC] dark:bg-[#0F172A] text-[#475569] dark:text-[#94A3B8]'
             }`}
           >
             {activeModeBadge}
           </span>
-          <span className="hidden sm:inline-flex items-center gap-1 text-[11px] font-medium text-[#059669] whitespace-nowrap">
+          <span className="hidden sm:inline-flex items-center gap-1 text-[11px] font-medium text-[#059669] dark:text-[#34D399] whitespace-nowrap">
             <ShieldCheck className="w-3 h-3 shrink-0" />
             <span>{da ? 'Kører lokalt' : 'Runs locally'}</span>
           </span>
@@ -104,16 +104,16 @@ export const AmbientAssistantStrip: React.FC<AmbientAssistantStripProps> = ({
           <button
             type="button"
             onClick={onOpenDrawer}
-            className="h-7 px-2.5 inline-flex items-center gap-1 rounded-md border border-[#E2E8F0] bg-[#F8FAFC] text-[11.5px] font-medium text-[#0F172A] hover:bg-[#F1F5F9] hover:border-[#CBD5E1] transition-colors whitespace-nowrap"
+            className="h-7 px-2.5 inline-flex items-center gap-1 rounded-md border border-[#E2E8F0] dark:border-[#1E293B] bg-[#F8FAFC] dark:bg-[#0F172A] text-[11.5px] font-medium text-[#0F172A] dark:text-[#F1F5F9] hover:bg-[#F1F5F9] dark:hover:bg-[#1E293B] hover:border-[#CBD5E1] dark:hover:border-[#475569] transition-colors whitespace-nowrap"
           >
             <span>{da ? 'Åbn assistent' : 'Open assistant'}</span>
-            <ArrowRight className="w-3 h-3 text-[#64748B]" />
+            <ArrowRight className="w-3 h-3 text-[#64748B] dark:text-[#94A3B8]" />
           </button>
           <button
             type="button"
             onClick={toggleCollapsed}
             aria-expanded={false}
-            className="h-7 px-2 inline-flex items-center gap-1 rounded-md text-[11.5px] font-medium text-[#64748B] hover:text-[#0F172A] hover:bg-[#F8FAFC] transition-colors whitespace-nowrap"
+            className="h-7 px-2 inline-flex items-center gap-1 rounded-md text-[11.5px] font-medium text-[#64748B] dark:text-[#94A3B8] hover:text-[#0F172A] dark:hover:text-[#F1F5F9] hover:bg-[#F8FAFC] dark:hover:bg-[#1E293B]/70 transition-colors whitespace-nowrap"
           >
             <span>{da ? 'Udvid' : 'Expand'}</span>
             <ChevronDown className="w-3.5 h-3.5" />
@@ -126,7 +126,7 @@ export const AmbientAssistantStrip: React.FC<AmbientAssistantStripProps> = ({
   return (
     <section
       aria-label={da ? 'Budgetassistent' : 'Budget Assistant'}
-      className="no-print bg-[#FFFFFF] border border-[#E2E8F0] rounded-lg px-4 sm:px-5 py-3 mb-5"
+      className="no-print bg-[#FFFFFF] dark:bg-[#111827] border border-[#E2E8F0] dark:border-[#1E293B] rounded-lg px-4 sm:px-5 py-3 mb-5"
     >
       {/* Row 1: Quiet Identity + Active Mode Badge + Custom Question Input + Collapse Toggle */}
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
@@ -135,21 +135,21 @@ export const AmbientAssistantStrip: React.FC<AmbientAssistantStripProps> = ({
             <button
               type="button"
               onClick={onOpenDrawer}
-              className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#0F172A] hover:text-[#3A4C86] transition-colors whitespace-nowrap"
+              className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#0F172A] dark:text-[#F1F5F9] hover:text-[#3A4C86] dark:hover:text-[#B5C6F5] transition-colors whitespace-nowrap"
             >
-              <Compass className="w-3.5 h-3.5 text-[#3A4C86] shrink-0" />
+              <Compass className="w-3.5 h-3.5 text-[#3A4C86] dark:text-[#93A8E8] shrink-0" />
               <span>{da ? 'Budgetassistent' : 'Budget Assistant'}</span>
             </button>
             <span
               className={`inline-flex items-center px-1.5 py-0.5 rounded border text-[10.5px] font-medium leading-none ${
                 isLlmActive
-                  ? 'border-[#A7F3D0] bg-[#ECFDF5] text-[#065F46]'
-                  : 'border-[#E2E8F0] bg-[#F8FAFC] text-[#475569]'
+                  ? 'border-[#A7F3D0] dark:border-[#14533E] bg-[#ECFDF5] dark:bg-[#052E23]/60 text-[#065F46] dark:text-[#34D399]'
+                  : 'border-[#E2E8F0] dark:border-[#1E293B] bg-[#F8FAFC] dark:bg-[#0F172A] text-[#475569] dark:text-[#94A3B8]'
               }`}
             >
               {activeModeBadge}
             </span>
-            <span aria-hidden="true" className="text-[#CBD5E1]">
+            <span aria-hidden="true" className="text-[#CBD5E1] dark:text-[#334155]">
               ·
             </span>
             <span
@@ -158,7 +158,7 @@ export const AmbientAssistantStrip: React.FC<AmbientAssistantStripProps> = ({
                   ? 'Alle beregninger kører 100% lokalt i din browser'
                   : 'All calculations run 100% locally in your browser'
               }
-              className="inline-flex items-center gap-1 text-[11px] font-medium text-[#059669] whitespace-nowrap"
+              className="inline-flex items-center gap-1 text-[11px] font-medium text-[#059669] dark:text-[#34D399] whitespace-nowrap"
             >
               <ShieldCheck className="w-3 h-3 shrink-0" />
               <span>{da ? 'Kører lokalt' : 'Runs locally'}</span>
@@ -174,7 +174,7 @@ export const AmbientAssistantStrip: React.FC<AmbientAssistantStripProps> = ({
                 ? 'Skjul hurtiglinje (Budgetassistent er altid tilgængelig i topbaren)'
                 : 'Collapse inline bar (Budget Assistant remains in the top bar)'
             }
-            className="lg:hidden h-7 px-2 inline-flex items-center gap-1 rounded-md text-[11px] font-medium text-[#64748B] hover:text-[#0F172A] hover:bg-[#F8FAFC] transition-colors whitespace-nowrap"
+            className="lg:hidden h-7 px-2 inline-flex items-center gap-1 rounded-md text-[11px] font-medium text-[#64748B] dark:text-[#94A3B8] hover:text-[#0F172A] dark:hover:text-[#F1F5F9] hover:bg-[#F8FAFC] dark:hover:bg-[#1E293B]/70 transition-colors whitespace-nowrap"
           >
             <span>{da ? 'Skjul' : 'Hide'}</span>
             <ChevronUp className="w-3.5 h-3.5" />
@@ -200,11 +200,11 @@ export const AmbientAssistantStrip: React.FC<AmbientAssistantStripProps> = ({
                   ? `Spørg f.eks. "Hvad hvis jeg vil spare ${currency === 'DKK' ? '2.000 kr.' : '€250'}/md.?"`
                   : `Ask e.g. "What if I want to save ${currency === 'DKK' ? '2,000 kr.' : '€250'}/mo?"`
               }
-              className="flex-1 h-8 px-3 rounded-md bg-[#F8FAFC] border border-[#CBD5E1] text-[12px] text-[#0F172A] placeholder:text-[#94A3B8] focus:bg-[#FFFFFF] focus:outline-none focus:border-[#3A4C86]"
+              className="flex-1 h-8 px-3 rounded-md bg-[#F8FAFC] dark:bg-[#0F172A] border border-[#CBD5E1] dark:border-[#334155] text-[12px] text-[#0F172A] dark:text-[#F1F5F9] placeholder:text-[#94A3B8] dark:placeholder:text-[#64748B] focus:bg-[#FFFFFF] dark:focus:bg-[#111827] focus:outline-none focus:border-[#3A4C86] dark:focus:border-[#93A8E8]"
             />
             <button
               type="submit"
-              className="h-8 px-3 inline-flex items-center gap-1.5 rounded-md bg-[#0F172A] text-[12px] font-medium text-[#FFFFFF] hover:bg-[#1E293B] transition-colors whitespace-nowrap shrink-0"
+              className="h-8 px-3 inline-flex items-center gap-1.5 rounded-md bg-[#0F172A] dark:bg-[#F1F5F9] dark:text-[#0B1120] text-[12px] font-medium text-[#FFFFFF] hover:bg-[#1E293B] dark:hover:bg-[#E2E8F0] transition-colors whitespace-nowrap shrink-0"
             >
               <span>{da ? 'Spørg' : 'Ask'}</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -220,7 +220,7 @@ export const AmbientAssistantStrip: React.FC<AmbientAssistantStripProps> = ({
                 ? 'Skjul hurtiglinje (Budgetassistent er altid tilgængelig i topbaren)'
                 : 'Collapse inline bar (Budget Assistant remains in the top bar)'
             }
-            className="hidden lg:inline-flex h-8 px-2 items-center gap-1 rounded-md border border-transparent text-[11px] font-medium text-[#64748B] hover:text-[#0F172A] hover:bg-[#F8FAFC] hover:border-[#E2E8F0] transition-colors whitespace-nowrap shrink-0"
+            className="hidden lg:inline-flex h-8 px-2 items-center gap-1 rounded-md border border-transparent text-[11px] font-medium text-[#64748B] dark:text-[#94A3B8] hover:text-[#0F172A] dark:hover:text-[#F1F5F9] hover:bg-[#F8FAFC] dark:hover:bg-[#1E293B]/70 hover:border-[#E2E8F0] dark:hover:border-[#334155] transition-colors whitespace-nowrap shrink-0"
           >
             <span>{da ? 'Skjul' : 'Hide'}</span>
             <ChevronUp className="w-3.5 h-3.5" />
@@ -229,8 +229,8 @@ export const AmbientAssistantStrip: React.FC<AmbientAssistantStripProps> = ({
       </div>
 
       {/* Row 2: 3 Concise Clickable Starter Questions Tailored to Active Budget */}
-      <div className="mt-2.5 pt-2.5 border-t border-[#F1F5F9] flex flex-wrap items-center gap-2">
-        <span className="text-[11px] text-[#64748B] whitespace-nowrap mr-0.5">
+      <div className="mt-2.5 pt-2.5 border-t border-[#F1F5F9] dark:border-[#1E293B] flex flex-wrap items-center gap-2">
+        <span className="text-[11px] text-[#64748B] dark:text-[#94A3B8] whitespace-nowrap mr-0.5">
           {da ? 'Prøv:' : 'Try:'}
         </span>
         {starterPrompts.map((item) => (
@@ -238,10 +238,10 @@ export const AmbientAssistantStrip: React.FC<AmbientAssistantStripProps> = ({
             key={item.id}
             type="button"
             onClick={() => onSubmitPrompt(item.prompt)}
-            className="h-7 px-2.5 inline-flex items-center gap-1.5 rounded-md border border-[#E2E8F0] bg-[#F8FAFC] text-[12px] font-medium text-[#334155] hover:text-[#0F172A] hover:bg-[#F1F5F9] hover:border-[#CBD5E1] transition-colors whitespace-nowrap tabular"
+            className="h-7 px-2.5 inline-flex items-center gap-1.5 rounded-md border border-[#E2E8F0] dark:border-[#1E293B] bg-[#F8FAFC] dark:bg-[#0F172A] text-[12px] font-medium text-[#334155] dark:text-[#CBD5E1] hover:text-[#0F172A] dark:hover:text-[#F1F5F9] hover:bg-[#F1F5F9] dark:hover:bg-[#1E293B] hover:border-[#CBD5E1] dark:hover:border-[#475569] transition-colors whitespace-nowrap tabular"
           >
             <span>{item.label}</span>
-            <ArrowRight className="w-3 h-3 text-[#94A3B8]" />
+            <ArrowRight className="w-3 h-3 text-[#94A3B8] dark:text-[#64748B]" />
           </button>
         ))}
       </div>

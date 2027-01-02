@@ -63,24 +63,24 @@ export const SubscriptionAuditWidget: React.FC<SubscriptionAuditWidgetProps> = (
 
   return (
     <div className="flex flex-col">
-      <div className="px-5 py-3 border-b border-[#F1F5F9] flex flex-wrap items-center justify-between gap-2 text-[12px] tabular">
-        <div className="text-[#64748B]">
+      <div className="px-5 py-3 border-b border-[#F1F5F9] dark:border-[#1E293B] flex flex-wrap items-center justify-between gap-2 text-[12px] tabular">
+        <div className="text-[#64748B] dark:text-[#94A3B8]">
           {da ? 'Aktive' : 'Active'}{' '}
-          <strong className="font-semibold text-[#0F172A]">
+          <strong className="font-semibold text-[#0F172A] dark:text-[#F1F5F9]">
             {formatMoney(activeMonthlyDkk, currency, { eurRate })}
             {da ? '/md.' : '/mo'}
           </strong>
-          <span className="mx-2 text-[#CBD5E1]" aria-hidden="true">
+          <span className="mx-2 text-[#CBD5E1] dark:text-[#334155]" aria-hidden="true">
             ·
           </span>
           <span>
             {formatMoney(annualImpactDkk, currency, { eurRate })}
             {da ? '/år' : '/yr'}
           </span>
-          <span className="mx-2 text-[#CBD5E1]" aria-hidden="true">
+          <span className="mx-2 text-[#CBD5E1] dark:text-[#334155]" aria-hidden="true">
             ·
           </span>
-          <span className="text-[#157A5B]">
+          <span className="text-[#157A5B] dark:text-[#34D399]">
             {da ? 'Indgår automatisk i 12-mdr. matricen' : 'Synced to 12-mo matrix'}
           </span>
         </div>
@@ -88,7 +88,7 @@ export const SubscriptionAuditWidget: React.FC<SubscriptionAuditWidgetProps> = (
         <button
           type="button"
           onClick={() => setAdding((v) => !v)}
-          className="no-print inline-flex items-center gap-1 font-medium text-[#4338CA] hover:text-[#312E81] transition-colors whitespace-nowrap"
+          className="no-print inline-flex items-center gap-1 font-medium text-[#4338CA] dark:text-[#93A8E8] hover:text-[#312E81] dark:hover:text-[#B5C6F5] transition-colors whitespace-nowrap"
         >
           <Plus className="w-3.5 h-3.5" />
           <span>
@@ -106,14 +106,14 @@ export const SubscriptionAuditWidget: React.FC<SubscriptionAuditWidgetProps> = (
       {adding && (
         <form
           onSubmit={handleAdd}
-          className="no-print px-5 py-3 bg-[#F8FAFC] border-b border-[#E2E8F0] grid grid-cols-12 gap-2"
+          className="no-print px-5 py-3 bg-[#F8FAFC] dark:bg-[#0F172A] border-b border-[#E2E8F0] dark:border-[#1E293B] grid grid-cols-12 gap-2"
         >
           <input
             type="text"
             value={name}
             onChange={(e) => setName(e.target.value)}
             placeholder={da ? 'Udbyder eller tjeneste' : 'Vendor or service'}
-            className="col-span-12 sm:col-span-4 h-8 px-2.5 text-[12px] bg-[#FFFFFF] border border-[#CBD5E1] rounded"
+            className="col-span-12 sm:col-span-4 h-8 px-2.5 text-[12px] bg-[#FFFFFF] dark:bg-[#111827] border border-[#CBD5E1] dark:border-[#334155] rounded"
             required
           />
           <input
@@ -121,12 +121,12 @@ export const SubscriptionAuditWidget: React.FC<SubscriptionAuditWidgetProps> = (
             value={category}
             onChange={(e) => setCategory(e.target.value)}
             placeholder={da ? 'Kategori' : 'Category'}
-            className="col-span-6 sm:col-span-3 h-8 px-2.5 text-[12px] bg-[#FFFFFF] border border-[#CBD5E1] rounded"
+            className="col-span-6 sm:col-span-3 h-8 px-2.5 text-[12px] bg-[#FFFFFF] dark:bg-[#111827] border border-[#CBD5E1] dark:border-[#334155] rounded"
           />
           <select
             value={billingCycle}
             onChange={(e) => setBillingCycle(e.target.value as 'Monthly' | 'Annual')}
-            className="col-span-6 sm:col-span-2 h-8 px-2 text-[12px] bg-[#FFFFFF] border border-[#CBD5E1] rounded"
+            className="col-span-6 sm:col-span-2 h-8 px-2 text-[12px] bg-[#FFFFFF] dark:bg-[#111827] border border-[#CBD5E1] dark:border-[#334155] rounded"
           >
             <option value="Monthly">{da ? 'Månedlig' : 'Monthly'}</option>
             <option value="Annual">{da ? 'Årlig' : 'Annual'}</option>
@@ -138,12 +138,12 @@ export const SubscriptionAuditWidget: React.FC<SubscriptionAuditWidgetProps> = (
             value={costInput}
             onChange={(e) => setCostInput(e.target.value)}
             placeholder={da ? `${currency}/md.` : `${currency}/mo`}
-            className="col-span-6 sm:col-span-2 h-8 px-2 text-[12px] bg-[#FFFFFF] border border-[#CBD5E1] rounded tabular"
+            className="col-span-6 sm:col-span-2 h-8 px-2 text-[12px] bg-[#FFFFFF] dark:bg-[#111827] border border-[#CBD5E1] dark:border-[#334155] rounded tabular"
             required
           />
           <button
             type="submit"
-            className="col-span-6 sm:col-span-1 h-8 px-2 text-[12px] font-medium bg-[#0F172A] text-[#FFFFFF] rounded hover:bg-[#1E293B]"
+            className="col-span-6 sm:col-span-1 h-8 px-2 text-[12px] font-medium bg-[#0F172A] dark:bg-[#F1F5F9] dark:text-[#0B1120] text-[#FFFFFF] rounded hover:bg-[#1E293B] dark:hover:bg-[#E2E8F0]"
           >
             {da ? 'Tilføj' : 'Add'}
           </button>
@@ -151,7 +151,7 @@ export const SubscriptionAuditWidget: React.FC<SubscriptionAuditWidgetProps> = (
       )}
 
       {workspace.subscriptions.length === 0 ? (
-        <div className="px-5 py-8 text-center text-[13px] text-[#64748B]">
+        <div className="px-5 py-8 text-center text-[13px] text-[#64748B] dark:text-[#94A3B8]">
           {da
             ? 'Ingen faste abonnementer registreret endnu.'
             : 'No recurring costs tracked yet.'}
@@ -160,7 +160,7 @@ export const SubscriptionAuditWidget: React.FC<SubscriptionAuditWidgetProps> = (
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse text-[12px]">
             <thead>
-              <tr className="border-b border-[#E2E8F0] text-[11px] font-medium text-[#64748B]">
+              <tr className="border-b border-[#E2E8F0] dark:border-[#1E293B] text-[11px] font-medium text-[#64748B] dark:text-[#94A3B8]">
                 <th className="py-2.5 pl-5 pr-3">{da ? 'Tjeneste' : 'Service'}</th>
                 <th className="py-2.5 px-3">Status</th>
                 <th className="py-2.5 px-3 text-right">{da ? 'Månedlig' : 'Monthly'}</th>
@@ -169,17 +169,17 @@ export const SubscriptionAuditWidget: React.FC<SubscriptionAuditWidgetProps> = (
                 </th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#F1F5F9]">
+            <tbody className="divide-y divide-[#F1F5F9] dark:divide-[#1E293B]">
               {workspace.subscriptions.map((sub) => (
                 <tr
                   key={sub.id}
-                  className={`group hover:bg-[#F8FAFC] transition-colors ${
+                  className={`group hover:bg-[#F8FAFC] dark:hover:bg-[#1E293B]/70 transition-colors ${
                     sub.active ? '' : 'opacity-55'
                   }`}
                 >
                   <td className="py-2.5 pl-5 pr-3">
-                    <div className="font-medium text-[#0F172A]">{sub.name}</div>
-                    <div className="text-[11px] text-[#64748B]">
+                    <div className="font-medium text-[#0F172A] dark:text-[#F1F5F9]">{sub.name}</div>
+                    <div className="text-[11px] text-[#64748B] dark:text-[#94A3B8]">
                       {sub.category} · {billingCycleLabel(sub.billingCycle)}
                     </div>
                   </td>
@@ -188,7 +188,7 @@ export const SubscriptionAuditWidget: React.FC<SubscriptionAuditWidgetProps> = (
                       type="button"
                       onClick={() => onToggleSubscriptionActive(sub.id)}
                       className={`text-[12px] font-medium hover:underline ${
-                        sub.active ? 'text-[#059669]' : 'text-[#64748B]'
+                        sub.active ? 'text-[#059669] dark:text-[#34D399]' : 'text-[#64748B] dark:text-[#94A3B8]'
                       }`}
                     >
                       {sub.active
@@ -214,14 +214,14 @@ export const SubscriptionAuditWidget: React.FC<SubscriptionAuditWidgetProps> = (
                       }
                     />
                   </td>
-                  <td className="py-2.5 pl-3 pr-5 text-right tabular text-[#475569]">
+                  <td className="py-2.5 pl-3 pr-5 text-right tabular text-[#475569] dark:text-[#94A3B8]">
                     <div className="inline-flex items-center justify-end gap-2">
                       <span>{formatMoney(sub.monthlyCostDkk * 12, currency, { eurRate })}</span>
                       <button
                         type="button"
                         onClick={() => onDeleteSubscription(sub.id)}
                         aria-label={da ? `Slet ${sub.name}` : `Delete ${sub.name}`}
-                        className="no-print text-[#94A3B8] hover:text-[#BE123C] opacity-0 group-hover:opacity-100 transition-opacity"
+                        className="no-print text-[#94A3B8] dark:text-[#64748B] hover:text-[#BE123C] dark:hover:text-[#FDA4AF] opacity-0 group-hover:opacity-100 transition-opacity"
                       >
                         <Trash2 className="w-3.5 h-3.5" />
                       </button>

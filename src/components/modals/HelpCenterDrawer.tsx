@@ -386,7 +386,7 @@ export const HelpCenterDrawer: React.FC<HelpCenterDrawerProps> = ({
             exit={{ opacity: 0 }}
             transition={{ duration: 0.16 }}
             onClick={onClose}
-            className="fixed inset-0 bg-[#0F172A]/30"
+            className="fixed inset-0 bg-[#0F172A]/30 dark:bg-black/55"
           />
 
           <motion.aside
@@ -394,25 +394,25 @@ export const HelpCenterDrawer: React.FC<HelpCenterDrawerProps> = ({
             animate={{ x: 0 }}
             exit={{ x: '100%' }}
             transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-            className="relative z-10 w-full max-w-[460px] bg-[#FFFFFF] border-l border-[#E2E8F0] h-full flex flex-col"
+            className="relative z-10 w-full max-w-[460px] bg-[#FFFFFF] dark:bg-[#111827] border-l border-[#E2E8F0] dark:border-[#1E293B] h-full flex flex-col"
           >
             {/* Header */}
-            <div className="px-5 py-4 border-b border-[#E2E8F0] bg-[#FFFFFF] space-y-3">
+            <div className="px-5 py-4 border-b border-[#E2E8F0] dark:border-[#1E293B] bg-[#FFFFFF] dark:bg-[#111827] space-y-3">
               <div className="flex items-start justify-between gap-3">
                 <div className="min-w-0">
                   <div className="flex items-center gap-1.5">
                     <HelpCircle
                       aria-hidden="true"
-                      className="w-4 h-4 text-[#0F172A] shrink-0"
+                      className="w-4 h-4 text-[#0F172A] dark:text-[#F1F5F9] shrink-0"
                     />
                     <h2
                       id="help-drawer-title"
-                      className="text-[15px] font-semibold text-[#0F172A] tracking-[-0.01em]"
+                      className="text-[15px] font-semibold text-[#0F172A] dark:text-[#F1F5F9] tracking-[-0.01em]"
                     >
                       {da ? 'Hjælp' : 'Help'}
                     </h2>
                   </div>
-                  <p className="text-[12px] text-[#64748B] mt-0.5 leading-relaxed">
+                  <p className="text-[12px] text-[#64748B] dark:text-[#94A3B8] mt-0.5 leading-relaxed">
                     {da
                       ? 'Korte svar om backup, sikkerhed, lokal AI og adskilte budgetter.'
                       : 'Short answers on backup, security, local AI, and separated budgets.'}
@@ -423,7 +423,7 @@ export const HelpCenterDrawer: React.FC<HelpCenterDrawerProps> = ({
                   type="button"
                   onClick={onClose}
                   aria-label={da ? 'Luk hjælp' : 'Close help'}
-                  className="w-8 h-8 inline-flex items-center justify-center rounded-md text-[#64748B] hover:text-[#0F172A] hover:bg-[#F1F5F9] transition-colors shrink-0"
+                  className="w-8 h-8 inline-flex items-center justify-center rounded-md text-[#64748B] dark:text-[#94A3B8] hover:text-[#0F172A] dark:hover:text-[#F1F5F9] hover:bg-[#F1F5F9] dark:hover:bg-[#1E293B] transition-colors shrink-0"
                 >
                   <X className="w-4 h-4" />
                 </button>
@@ -433,7 +433,7 @@ export const HelpCenterDrawer: React.FC<HelpCenterDrawerProps> = ({
               <div
                 role="tablist"
                 aria-label={da ? 'Filtrér emner' : 'Filter topics'}
-                className="grid grid-cols-4 gap-1 p-0.5 bg-[#EDF1F5] border border-[#DFE5EC] rounded-md text-[11px]"
+                className="grid grid-cols-4 gap-1 p-0.5 bg-[#EDF1F5] dark:bg-[#0F172A] border border-[#DFE5EC] dark:border-[#1E293B] rounded-md text-[11px]"
               >
                 {(
                   [
@@ -469,12 +469,12 @@ export const HelpCenterDrawer: React.FC<HelpCenterDrawerProps> = ({
                       onClick={() => handleSelectCategory(tab.id)}
                       className={`h-7 px-1.5 rounded font-medium transition-colors whitespace-nowrap truncate tabular ${
                         active
-                          ? 'bg-[#FFFFFF] text-[#0F172A] border border-[#CBD5E1]'
-                          : 'text-[#64748B] hover:text-[#0F172A] border border-transparent'
+                          ? 'bg-[#FFFFFF] dark:bg-[#1E293B] text-[#0F172A] dark:text-[#F1F5F9] border border-[#CBD5E1] dark:border-[#334155]'
+                          : 'text-[#64748B] dark:text-[#94A3B8] hover:text-[#0F172A] dark:hover:text-[#F1F5F9] border border-transparent'
                       }`}
                     >
                       <span>{tab.label}</span>{' '}
-                      <span className="text-[#94A3B8] font-normal">
+                      <span className="text-[#94A3B8] dark:text-[#64748B] font-normal">
                         ({tab.count})
                       </span>
                     </button>
@@ -486,31 +486,31 @@ export const HelpCenterDrawer: React.FC<HelpCenterDrawerProps> = ({
             {/* Curated Task-Oriented Cards */}
             <div
               ref={scrollContainerRef}
-              className="flex-1 overflow-y-auto px-5 py-4 space-y-3 bg-[#F8FAFC]"
+              className="flex-1 overflow-y-auto px-5 py-4 space-y-3 bg-[#F8FAFC] dark:bg-[#0B1120]"
             >
               {visibleCards.map((card) => (
                 <article
                   key={card.id}
-                  className="p-4 rounded-lg bg-[#FFFFFF] border border-[#E2E8F0] space-y-2.5"
+                  className="p-4 rounded-lg bg-[#FFFFFF] dark:bg-[#111827] border border-[#E2E8F0] dark:border-[#1E293B] space-y-2.5"
                 >
                   <div className="space-y-1">
-                    <div className="flex items-center gap-1.5 text-[11px] text-[#64748B] tabular">
-                      <span className="font-mono font-medium text-[#475569]">
+                    <div className="flex items-center gap-1.5 text-[11px] text-[#64748B] dark:text-[#94A3B8] tabular">
+                      <span className="font-mono font-medium text-[#475569] dark:text-[#94A3B8]">
                         {card.indexLabel}
                       </span>
-                      <span aria-hidden="true" className="text-[#CBD5E1]">
+                      <span aria-hidden="true" className="text-[#CBD5E1] dark:text-[#334155]">
                         ·
                       </span>
                       <span>
                         {da ? card.categoryLabelDa : card.categoryLabelEn}
                       </span>
                     </div>
-                    <h3 className="text-[13px] font-semibold text-[#0F172A] leading-snug">
+                    <h3 className="text-[13px] font-semibold text-[#0F172A] dark:text-[#F1F5F9] leading-snug">
                       {da ? card.titleDa : card.titleEn}
                     </h3>
                   </div>
 
-                  <p className="text-[12px] text-[#475569] leading-relaxed">
+                  <p className="text-[12px] text-[#475569] dark:text-[#94A3B8] leading-relaxed">
                     {da ? card.bodyDa : card.bodyEn}
                   </p>
 
@@ -523,14 +523,14 @@ export const HelpCenterDrawer: React.FC<HelpCenterDrawerProps> = ({
                           onClick={action.onTrigger}
                           className={`h-7 px-2.5 inline-flex items-center gap-1.5 rounded-md text-[11.5px] font-medium transition-colors whitespace-nowrap ${
                             action.primary
-                              ? 'border border-[#CBD5E1] bg-[#F8FAFC] text-[#0F172A] hover:bg-[#F1F5F9] hover:border-[#94A3B8]'
-                              : 'border border-[#E2E8F0] bg-[#FFFFFF] text-[#334155] hover:bg-[#F8FAFC] hover:text-[#0F172A] hover:border-[#CBD5E1]'
+                              ? 'border border-[#CBD5E1] dark:border-[#334155] bg-[#F8FAFC] dark:bg-[#0F172A] text-[#0F172A] dark:text-[#F1F5F9] hover:bg-[#F1F5F9] dark:hover:bg-[#1E293B] hover:border-[#94A3B8] dark:hover:border-[#475569]'
+                              : 'border border-[#E2E8F0] dark:border-[#1E293B] bg-[#FFFFFF] dark:bg-[#111827] text-[#334155] dark:text-[#CBD5E1] hover:bg-[#F8FAFC] dark:hover:bg-[#1E293B]/70 hover:text-[#0F172A] dark:hover:text-[#F1F5F9] hover:border-[#CBD5E1] dark:hover:border-[#475569]'
                           }`}
                         >
                           <span>{da ? action.labelDa : action.labelEn}</span>
                           <ArrowUpRight
                             aria-hidden="true"
-                            className="w-3 h-3 text-[#64748B] shrink-0"
+                            className="w-3 h-3 text-[#64748B] dark:text-[#94A3B8] shrink-0"
                           />
                         </button>
                       ))}
@@ -541,17 +541,17 @@ export const HelpCenterDrawer: React.FC<HelpCenterDrawerProps> = ({
             </div>
 
             {/* Guardrail Non-Advisory Disclaimer & Close Footer */}
-            <div className="px-5 py-3.5 border-t border-[#E2E8F0] bg-[#FFFFFF] space-y-3">
-              <div className="flex items-start gap-2 text-[11px] leading-relaxed text-[#64748B]">
+            <div className="px-5 py-3.5 border-t border-[#E2E8F0] dark:border-[#1E293B] bg-[#FFFFFF] dark:bg-[#111827] space-y-3">
+              <div className="flex items-start gap-2 text-[11px] leading-relaxed text-[#64748B] dark:text-[#94A3B8]">
                 <Info
                   aria-hidden="true"
-                  className="w-3.5 h-3.5 text-[#64748B] shrink-0 mt-0.5"
+                  className="w-3.5 h-3.5 text-[#64748B] dark:text-[#94A3B8] shrink-0 mt-0.5"
                 />
                 <p className="m-0">{t(language, 'footerDisclaimer')}</p>
               </div>
 
-              <div className="flex items-center justify-between gap-3 pt-1 border-t border-[#F1F5F9]">
-                <span className="text-[11px] text-[#64748B] tabular">
+              <div className="flex items-center justify-between gap-3 pt-1 border-t border-[#F1F5F9] dark:border-[#1E293B]">
+                <span className="text-[11px] text-[#64748B] dark:text-[#94A3B8] tabular">
                   {da
                     ? `${cards.length} korte vejledninger · 100% lokalt`
                     : `${cards.length} quick guides · 100% local`}
@@ -559,9 +559,9 @@ export const HelpCenterDrawer: React.FC<HelpCenterDrawerProps> = ({
                 <button
                   type="button"
                   onClick={onClose}
-                  className="h-8 px-3.5 inline-flex items-center gap-1.5 rounded-md border border-[#CBD5E1] bg-[#FFFFFF] text-[12px] font-medium text-[#0F172A] hover:bg-[#F1F5F9] transition-colors whitespace-nowrap shrink-0"
+                  className="h-8 px-3.5 inline-flex items-center gap-1.5 rounded-md border border-[#CBD5E1] dark:border-[#334155] bg-[#FFFFFF] dark:bg-[#111827] text-[12px] font-medium text-[#0F172A] dark:text-[#F1F5F9] hover:bg-[#F1F5F9] dark:hover:bg-[#1E293B] transition-colors whitespace-nowrap shrink-0"
                 >
-                  <ArrowLeft className="w-3.5 h-3.5 text-[#64748B]" />
+                  <ArrowLeft className="w-3.5 h-3.5 text-[#64748B] dark:text-[#94A3B8]" />
                   <span>{da ? 'Tilbage' : 'Back'}</span>
                 </button>
               </div>

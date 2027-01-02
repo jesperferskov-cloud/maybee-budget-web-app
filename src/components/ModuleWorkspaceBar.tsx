@@ -166,7 +166,7 @@ export const ModuleWorkspaceBar: React.FC<ModuleWorkspaceBarProps> = ({
 
   return (
     <div
-      className={`no-print scroll-mt-[68px] bg-[#FFFFFF] border border-[#E2E8F0] rounded-lg ${
+      className={`no-print scroll-mt-[68px] bg-[#FFFFFF] dark:bg-[#111827] border border-[#E2E8F0] dark:border-[#1E293B] rounded-lg ${
         compact ? 'px-4 py-3 mb-4' : 'px-4 sm:px-5 py-3.5 mb-5'
       } flex flex-wrap items-center justify-between gap-3`}
     >
@@ -174,18 +174,18 @@ export const ModuleWorkspaceBar: React.FC<ModuleWorkspaceBarProps> = ({
         <div className="flex items-center gap-2 min-w-0">
           <LayoutGrid
             aria-hidden="true"
-            className="w-4 h-4 text-[#0F172A] shrink-0"
+            className="w-4 h-4 text-[#0F172A] dark:text-[#F1F5F9] shrink-0"
           />
-          <h2 className="text-[14px] font-semibold tracking-[-0.01em] text-[#0F172A] truncate">
+          <h2 className="text-[14px] font-semibold tracking-[-0.01em] text-[#0F172A] dark:text-[#F1F5F9] truncate">
             {da ? 'Budgetmoduler' : 'Budget Modules'}
           </h2>
           <span
             aria-hidden="true"
-            className="text-[#CBD5E1] text-[12px] shrink-0"
+            className="text-[#CBD5E1] dark:text-[#334155] text-[12px] shrink-0"
           >
             ·
           </span>
-          <span className="text-[12px] text-[#64748B] tabular whitespace-nowrap">
+          <span className="text-[12px] text-[#64748B] dark:text-[#94A3B8] tabular whitespace-nowrap">
             {activeModuleCount}{' '}
             {da
               ? activeModuleCount === 1
@@ -197,10 +197,10 @@ export const ModuleWorkspaceBar: React.FC<ModuleWorkspaceBarProps> = ({
           </span>
         </div>
         {!compact && (
-          <div className="mt-1 flex items-center gap-1.5 text-[11.5px] text-[#64748B]">
+          <div className="mt-1 flex items-center gap-1.5 text-[11.5px] text-[#64748B] dark:text-[#94A3B8]">
             <Link2
               aria-hidden="true"
-              className="w-3 h-3 text-[#157A5B] shrink-0"
+              className="w-3 h-3 text-[#157A5B] dark:text-[#34D399] shrink-0"
             />
             <span>
               {da
@@ -216,9 +216,9 @@ export const ModuleWorkspaceBar: React.FC<ModuleWorkspaceBarProps> = ({
           <button
             type="button"
             onClick={onBackToMatrix}
-            className="h-8 px-3 inline-flex items-center gap-1.5 rounded-md border border-[#BFDBFE] bg-[#EFF6FF] text-[12px] font-medium text-[#1E3A8A] hover:bg-[#DBEAFE] hover:border-[#93C5FD] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E3A8A]/25 focus-visible:ring-offset-1 whitespace-nowrap shrink-0"
+            className="h-8 px-3 inline-flex items-center gap-1.5 rounded-md border border-[#BFDBFE] dark:border-[#26355C] bg-[#EFF6FF] dark:bg-[#141D33] text-[12px] font-medium text-[#1E3A8A] dark:text-[#93A8E8] hover:bg-[#DBEAFE] dark:hover:bg-[#1E2C4D] hover:border-[#93C5FD] dark:hover:border-[#93A8E8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E3A8A]/25 dark:focus-visible:ring-[#93A8E8]/40 focus-visible:ring-offset-1 whitespace-nowrap shrink-0"
           >
-            <ArrowLeft className="w-3.5 h-3.5 text-[#1E3A8A] shrink-0" />
+            <ArrowLeft className="w-3.5 h-3.5 text-[#1E3A8A] dark:text-[#93A8E8] shrink-0" />
             <span>{da ? 'Tilbage til 12-mdr. Matrix' : 'Back to 12-Month Matrix'}</span>
           </button>
         )}
@@ -230,26 +230,26 @@ export const ModuleWorkspaceBar: React.FC<ModuleWorkspaceBarProps> = ({
             onClick={() => setMenuOpen((o) => !o)}
             aria-haspopup="menu"
             aria-expanded={menuOpen}
-            className={`h-8 inline-flex items-stretch rounded-md border bg-[#FFFFFF] text-[12px] whitespace-nowrap overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F172A]/25 focus-visible:ring-offset-1 ${
+            className={`h-8 inline-flex items-stretch rounded-md border bg-[#FFFFFF] dark:bg-[#111827] text-[12px] whitespace-nowrap overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F172A]/25 dark:focus-visible:ring-[#93A8E8]/40 focus-visible:ring-offset-1 ${
               menuOpen
-                ? 'border-[#0F172A] ring-1 ring-[#0F172A]/15'
-                : 'border-[#94A3B8] hover:border-[#64748B]'
+                ? 'border-[#0F172A] dark:border-[#94A3B8] ring-1 ring-[#0F172A]/15 dark:ring-[#F1F5F9]/20'
+                : 'border-[#94A3B8] dark:border-[#475569] hover:border-[#64748B] dark:hover:border-[#64748B]'
             }`}
           >
-            <span className="px-2.5 inline-flex items-center gap-1.5 bg-[#F8FAFC] border-r border-[#CBD5E1] text-[#475569] font-medium">
+            <span className="px-2.5 inline-flex items-center gap-1.5 bg-[#F8FAFC] dark:bg-[#0F172A] border-r border-[#CBD5E1] dark:border-[#334155] text-[#475569] dark:text-[#94A3B8] font-medium">
               <Bookmark
                 aria-hidden="true"
-                className="w-3.5 h-3.5 text-[#475569] shrink-0"
+                className="w-3.5 h-3.5 text-[#475569] dark:text-[#94A3B8] shrink-0"
               />
               <span className="hidden sm:inline">
                 {da ? 'Gemt visning' : 'Saved view'}
               </span>
             </span>
-            <span className="px-2.5 inline-flex items-center gap-2 text-[#0F172A] font-semibold">
+            <span className="px-2.5 inline-flex items-center gap-2 text-[#0F172A] dark:text-[#F1F5F9] font-semibold">
               <span className="max-w-[150px] truncate">{activePresetLabel}</span>
               <ChevronDown
                 aria-hidden="true"
-                className={`w-3.5 h-3.5 text-[#334155] shrink-0 ${
+                className={`w-3.5 h-3.5 text-[#334155] dark:text-[#CBD5E1] shrink-0 ${
                   menuOpen ? 'rotate-180' : ''
                 }`}
               />
@@ -260,12 +260,12 @@ export const ModuleWorkspaceBar: React.FC<ModuleWorkspaceBarProps> = ({
             <div
               role="menu"
               aria-label={da ? 'Gemte modulvisninger' : 'Saved module views'}
-              className="absolute right-0 top-full mt-1.5 z-40 w-[300px] sm:w-[320px] rounded-lg bg-[#FFFFFF] border border-[#E2E8F0] shadow-md py-1.5"
+              className="absolute right-0 top-full mt-1.5 z-40 w-[300px] sm:w-[320px] rounded-lg bg-[#FFFFFF] dark:bg-[#111827] border border-[#E2E8F0] dark:border-[#1E293B] shadow-md py-1.5"
             >
-              <div className="px-3 py-1 text-[11px] font-semibold text-[#64748B]">
+              <div className="px-3 py-1 text-[11px] font-semibold text-[#64748B] dark:text-[#94A3B8]">
                 {da ? 'Forudindstillinger' : 'Presets'}
               </div>
-              <div className="divide-y divide-[#F1F5F9]">
+              <div className="divide-y divide-[#F1F5F9] dark:divide-[#1E293B]">
                 {availableBuiltIns.map((preset) => {
                   const isActive = activePresetId === preset.id;
                   return (
@@ -279,19 +279,19 @@ export const ModuleWorkspaceBar: React.FC<ModuleWorkspaceBarProps> = ({
                         setMenuOpen(false);
                       }}
                       className={`w-full px-3 py-2 text-left flex items-start justify-between gap-2 transition-colors ${
-                        isActive ? 'bg-[#F8FAFC]' : 'hover:bg-[#F8FAFC]'
+                        isActive ? 'bg-[#F8FAFC] dark:bg-[#0F172A]' : 'hover:bg-[#F8FAFC] dark:hover:bg-[#1E293B]/70'
                       }`}
                     >
                       <div className="min-w-0">
-                        <div className="text-[12.5px] font-medium text-[#0F172A]">
+                        <div className="text-[12.5px] font-medium text-[#0F172A] dark:text-[#F1F5F9]">
                           {da ? preset.labelDa : preset.labelEn}
                         </div>
-                        <div className="text-[11px] text-[#64748B] leading-snug mt-0.5">
+                        <div className="text-[11px] text-[#64748B] dark:text-[#94A3B8] leading-snug mt-0.5">
                           {da ? preset.descDa : preset.descEn}
                         </div>
                       </div>
                       {isActive && (
-                        <Check className="w-3.5 h-3.5 text-[#157A5B] shrink-0 mt-0.5" />
+                        <Check className="w-3.5 h-3.5 text-[#157A5B] dark:text-[#34D399] shrink-0 mt-0.5" />
                       )}
                     </button>
                   );
@@ -299,18 +299,18 @@ export const ModuleWorkspaceBar: React.FC<ModuleWorkspaceBarProps> = ({
               </div>
 
               {savedPresets.length > 0 && (
-                <div className="mt-1 pt-1.5 border-t border-[#E2E8F0]">
-                  <div className="px-3 py-1 text-[11px] font-semibold text-[#64748B]">
+                <div className="mt-1 pt-1.5 border-t border-[#E2E8F0] dark:border-[#1E293B]">
+                  <div className="px-3 py-1 text-[11px] font-semibold text-[#64748B] dark:text-[#94A3B8]">
                     {da ? 'Mine gemte visninger' : 'My saved views'}
                   </div>
-                  <div className="divide-y divide-[#F1F5F9]">
+                  <div className="divide-y divide-[#F1F5F9] dark:divide-[#1E293B]">
                     {savedPresets.map((preset) => {
                       const isActive = activePresetId === preset.id;
                       return (
                         <div
                           key={preset.id}
                           className={`px-3 py-2 flex items-center justify-between gap-2 transition-colors ${
-                            isActive ? 'bg-[#F8FAFC]' : 'hover:bg-[#F8FAFC]'
+                            isActive ? 'bg-[#F8FAFC] dark:bg-[#0F172A]' : 'hover:bg-[#F8FAFC] dark:hover:bg-[#1E293B]/70'
                           }`}
                         >
                           <button
@@ -323,13 +323,13 @@ export const ModuleWorkspaceBar: React.FC<ModuleWorkspaceBarProps> = ({
                             }}
                             className="flex-1 min-w-0 text-left"
                           >
-                            <div className="flex items-center gap-1.5 text-[12.5px] font-medium text-[#0F172A] truncate">
+                            <div className="flex items-center gap-1.5 text-[12.5px] font-medium text-[#0F172A] dark:text-[#F1F5F9] truncate">
                               <span className="truncate">{preset.name}</span>
                               {isActive && (
-                                <Check className="w-3.5 h-3.5 text-[#157A5B] shrink-0" />
+                                <Check className="w-3.5 h-3.5 text-[#157A5B] dark:text-[#34D399] shrink-0" />
                               )}
                             </div>
-                            <div className="text-[11px] text-[#64748B] tabular">
+                            <div className="text-[11px] text-[#64748B] dark:text-[#94A3B8] tabular">
                               {preset.placements.length}{' '}
                               {da ? 'budgetmoduler' : 'budget modules'}
                             </div>
@@ -344,7 +344,7 @@ export const ModuleWorkspaceBar: React.FC<ModuleWorkspaceBarProps> = ({
                               da ? `Slet visning ${preset.name}` : `Delete view ${preset.name}`
                             }
                             title={da ? 'Slet gemt visning' : 'Delete saved view'}
-                            className="w-6 h-6 inline-flex items-center justify-center rounded text-[#94A3B8] hover:text-[#B42840] hover:bg-[#FFF1F2] transition-colors shrink-0"
+                            className="w-6 h-6 inline-flex items-center justify-center rounded text-[#94A3B8] dark:text-[#64748B] hover:text-[#B42840] dark:hover:text-[#FDA4AF] hover:bg-[#FFF1F2] dark:hover:bg-[#4C1423]/70 transition-colors shrink-0"
                           >
                             <Trash2 className="w-3.5 h-3.5" />
                           </button>
@@ -356,7 +356,7 @@ export const ModuleWorkspaceBar: React.FC<ModuleWorkspaceBarProps> = ({
               )}
 
               {/* Save current layout as a named preset */}
-              <div className="mt-1 pt-1.5 border-t border-[#E2E8F0] px-2.5 pb-1">
+              <div className="mt-1 pt-1.5 border-t border-[#E2E8F0] dark:border-[#1E293B] px-2.5 pb-1">
                 {savingNew ? (
                   <form onSubmit={handleSaveSubmit} className="space-y-1.5 pt-1">
                     <input
@@ -370,7 +370,7 @@ export const ModuleWorkspaceBar: React.FC<ModuleWorkspaceBarProps> = ({
                           ? 'Navn på visning (f.eks. Mit overblik)'
                           : 'View name (e.g. Monthly check)'
                       }
-                      className="w-full h-8 px-2.5 text-[12px] bg-[#FFFFFF] border border-[#CBD5E1] rounded-md text-[#0F172A] focus:outline-none focus:border-[#0F172A]"
+                      className="w-full h-8 px-2.5 text-[12px] bg-[#FFFFFF] dark:bg-[#111827] border border-[#CBD5E1] dark:border-[#334155] rounded-md text-[#0F172A] dark:text-[#F1F5F9] focus:outline-none focus:border-[#0F172A] dark:focus:border-[#93A8E8]"
                     />
                     <div className="flex items-center justify-end gap-1.5">
                       <button
@@ -379,14 +379,14 @@ export const ModuleWorkspaceBar: React.FC<ModuleWorkspaceBarProps> = ({
                           setSavingNew(false);
                           setPresetName('');
                         }}
-                        className="h-7 px-2.5 rounded text-[11.5px] font-medium text-[#64748B] hover:text-[#0F172A]"
+                        className="h-7 px-2.5 rounded text-[11.5px] font-medium text-[#64748B] dark:text-[#94A3B8] hover:text-[#0F172A] dark:hover:text-[#F1F5F9]"
                       >
                         {da ? 'Annullér' : 'Cancel'}
                       </button>
                       <button
                         type="submit"
                         disabled={!presetName.trim()}
-                        className="h-7 px-2.5 rounded bg-[#0F172A] text-[11.5px] font-medium text-[#FFFFFF] hover:bg-[#1E293B] disabled:opacity-40 transition-colors"
+                        className="h-7 px-2.5 rounded bg-[#0F172A] dark:bg-[#F1F5F9] dark:text-[#0B1120] text-[11.5px] font-medium text-[#FFFFFF] hover:bg-[#1E293B] dark:hover:bg-[#E2E8F0] disabled:opacity-40 transition-colors"
                       >
                         {da ? 'Gem visning' : 'Save view'}
                       </button>
@@ -397,9 +397,9 @@ export const ModuleWorkspaceBar: React.FC<ModuleWorkspaceBarProps> = ({
                     <button
                       type="button"
                       onClick={() => setSavingNew(true)}
-                      className="w-full h-8 px-2 rounded-md inline-flex items-center gap-1.5 text-[12px] font-medium text-[#0F172A] hover:bg-[#F1F5F9] transition-colors"
+                      className="w-full h-8 px-2 rounded-md inline-flex items-center gap-1.5 text-[12px] font-medium text-[#0F172A] dark:text-[#F1F5F9] hover:bg-[#F1F5F9] dark:hover:bg-[#1E293B] transition-colors"
                     >
-                      <Save className="w-3.5 h-3.5 text-[#475569] shrink-0" />
+                      <Save className="w-3.5 h-3.5 text-[#475569] dark:text-[#94A3B8] shrink-0" />
                       <span>
                         {da
                           ? 'Gem nuværende opsætning som visning'
@@ -412,9 +412,9 @@ export const ModuleWorkspaceBar: React.FC<ModuleWorkspaceBarProps> = ({
                         onResetToDefaultView();
                         setMenuOpen(false);
                       }}
-                      className="w-full h-8 px-2 rounded-md inline-flex items-center gap-1.5 text-[12px] font-medium text-[#475569] hover:text-[#0F172A] hover:bg-[#F1F5F9] transition-colors"
+                      className="w-full h-8 px-2 rounded-md inline-flex items-center gap-1.5 text-[12px] font-medium text-[#475569] dark:text-[#94A3B8] hover:text-[#0F172A] dark:hover:text-[#F1F5F9] hover:bg-[#F1F5F9] dark:hover:bg-[#1E293B] transition-colors"
                     >
-                      <RotateCcw className="w-3.5 h-3.5 text-[#64748B] shrink-0" />
+                      <RotateCcw className="w-3.5 h-3.5 text-[#64748B] dark:text-[#94A3B8] shrink-0" />
                       <span>
                         {da
                           ? 'Nulstil til standardvisning'
@@ -431,9 +431,9 @@ export const ModuleWorkspaceBar: React.FC<ModuleWorkspaceBarProps> = ({
         <button
           type="button"
           onClick={onResetToDefaultView}
-          className="h-8 px-3 inline-flex items-center gap-1.5 rounded-md border border-[#CBD5E1] bg-[#F1F5F9] text-[12px] font-medium text-[#0F172A] hover:bg-[#E2E8F0] hover:border-[#94A3B8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F172A]/25 focus-visible:ring-offset-1 whitespace-nowrap shrink-0"
+          className="h-8 px-3 inline-flex items-center gap-1.5 rounded-md border border-[#CBD5E1] dark:border-[#334155] bg-[#F1F5F9] dark:bg-[#1E293B] text-[12px] font-medium text-[#0F172A] dark:text-[#F1F5F9] hover:bg-[#E2E8F0] dark:hover:bg-[#334155] hover:border-[#94A3B8] dark:hover:border-[#475569] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F172A]/25 dark:focus-visible:ring-[#93A8E8]/40 focus-visible:ring-offset-1 whitespace-nowrap shrink-0"
         >
-          <RotateCcw className="w-3.5 h-3.5 text-[#334155] shrink-0" />
+          <RotateCcw className="w-3.5 h-3.5 text-[#334155] dark:text-[#CBD5E1] shrink-0" />
           <span>
             {da ? 'Nulstil til standardvisning' : 'Reset to default view'}
           </span>
@@ -441,13 +441,13 @@ export const ModuleWorkspaceBar: React.FC<ModuleWorkspaceBarProps> = ({
 
         <span
           aria-hidden="true"
-          className="hidden sm:block h-4 w-px bg-[#CBD5E1] mx-0.5"
+          className="hidden sm:block h-4 w-px bg-[#CBD5E1] dark:bg-[#334155] mx-0.5"
         />
 
         <button
           type="button"
           onClick={onOpenAddModule}
-          className="h-8 px-3.5 inline-flex items-center gap-1.5 rounded-md border border-[#0F172A] bg-[#0F172A] text-[12px] font-medium text-[#FFFFFF] hover:bg-[#1E293B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F172A]/35 focus-visible:ring-offset-1 whitespace-nowrap shrink-0"
+          className="h-8 px-3.5 inline-flex items-center gap-1.5 rounded-md border border-[#0F172A] dark:border-[#94A3B8] bg-[#0F172A] dark:bg-[#F1F5F9] dark:text-[#0B1120] text-[12px] font-medium text-[#FFFFFF] hover:bg-[#1E293B] dark:hover:bg-[#E2E8F0] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F172A]/35 dark:focus-visible:ring-[#93A8E8]/40 focus-visible:ring-offset-1 whitespace-nowrap shrink-0"
         >
           <Plus className="w-3.5 h-3.5 shrink-0" />
           <span>{da ? 'Tilføj modul' : 'Add module'}</span>

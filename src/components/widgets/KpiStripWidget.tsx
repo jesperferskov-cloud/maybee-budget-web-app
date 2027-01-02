@@ -127,24 +127,24 @@ export const KpiStripWidget: React.FC<KpiStripWidgetProps> = ({
   const toneClass = (tone?: KpiItem['tone']) => {
     switch (tone) {
       case 'emerald':
-        return 'text-[#059669]';
+        return 'text-[#059669] dark:text-[#34D399]';
       case 'indigo':
-        return 'text-[#4338CA]';
+        return 'text-[#4338CA] dark:text-[#93A8E8]';
       case 'amber':
-        return 'text-[#B45309]';
+        return 'text-[#B45309] dark:text-[#FBBF24]';
       case 'rose':
-        return 'text-[#BE123C]';
+        return 'text-[#BE123C] dark:text-[#FB7185]';
       default:
-        return 'text-[#64748B]';
+        return 'text-[#64748B] dark:text-[#94A3B8]';
     }
   };
 
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-[#E2E8F0]">
+    <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-[#E2E8F0] dark:divide-[#1E293B]">
       {items.map((item) => (
         <div key={item.label} className="px-5 py-4 min-w-0">
-          <div className="text-[12px] font-medium text-[#64748B] truncate">{item.label}</div>
-          <div className="mt-1.5 text-[22px] font-semibold tracking-[-0.025em] text-[#0F172A] tabular leading-tight truncate">
+          <div className="text-[12px] font-medium text-[#64748B] dark:text-[#94A3B8] truncate">{item.label}</div>
+          <div className="mt-1.5 text-[22px] font-semibold tracking-[-0.025em] text-[#0F172A] dark:text-[#F1F5F9] tabular leading-tight truncate">
             {item.value}
           </div>
           <div className={`mt-1.5 text-[12px] tabular truncate ${toneClass(item.tone)}`}>

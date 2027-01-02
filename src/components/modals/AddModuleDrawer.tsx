@@ -46,7 +46,7 @@ function getModuleAccentColor(moduleId: BuiltInModuleId): string {
     case 'annual-matrix':
       return 'bg-[#157A5B]';
     case 'transfer-advisor':
-      return 'bg-[#172A3A]';
+      return 'bg-[#172A3A] dark:bg-[#F1F5F9] dark:text-[#0B1120]';
     case 'savings-goals':
       return 'bg-[#1A6B62]';
     case 'cashflow-chart':
@@ -229,7 +229,7 @@ export const AddModuleDrawer: React.FC<AddModuleDrawerProps> = ({
             exit={{ opacity: 0 }}
             transition={{ duration: 0.16 }}
             onClick={onClose}
-            className="fixed inset-0 bg-[#0F172A]/35"
+            className="fixed inset-0 bg-[#0F172A]/35 dark:bg-black/55"
           />
 
           <motion.aside
@@ -237,21 +237,21 @@ export const AddModuleDrawer: React.FC<AddModuleDrawerProps> = ({
             animate={{ x: 0 }}
             exit={{ x: '100%' }}
             transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-            className="relative z-10 w-full max-w-[480px] bg-[#FFFFFF] border-l border-[#E2E8F0] h-full flex flex-col"
+            className="relative z-10 w-full max-w-[480px] bg-[#FFFFFF] dark:bg-[#111827] border-l border-[#E2E8F0] dark:border-[#1E293B] h-full flex flex-col"
           >
             {/* Header */}
-            <div className="px-5 py-4 border-b border-[#E2E8F0] flex items-start justify-between gap-3">
+            <div className="px-5 py-4 border-b border-[#E2E8F0] dark:border-[#1E293B] flex items-start justify-between gap-3">
               <div>
                 <div className="flex items-center gap-1.5">
-                  <Blocks className="w-4 h-4 text-[#172A3A] shrink-0" />
+                  <Blocks className="w-4 h-4 text-[#172A3A] dark:text-[#F1F5F9] shrink-0" />
                   <h2
                     id="add-module-drawer-title"
-                    className="text-[15px] font-semibold text-[#0F172A] tracking-[-0.01em]"
+                    className="text-[15px] font-semibold text-[#0F172A] dark:text-[#F1F5F9] tracking-[-0.01em]"
                   >
                     {da ? 'Budgetmoduler' : 'Budget Modules'}
                   </h2>
                 </div>
-                <p className="text-[12px] text-[#64748B] mt-0.5">
+                <p className="text-[12px] text-[#64748B] dark:text-[#94A3B8] mt-0.5">
                   {da
                     ? 'Start enkelt og tilføj flere budgetmoduler, efterhånden som dit budget vokser.'
                     : 'Start simple and add extra budget modules as your budget grows.'}
@@ -261,21 +261,21 @@ export const AddModuleDrawer: React.FC<AddModuleDrawerProps> = ({
                 type="button"
                 onClick={onClose}
                 aria-label={da ? 'Luk panel' : 'Close drawer'}
-                className="w-8 h-8 inline-flex items-center justify-center rounded-md text-[#64748B] hover:text-[#0F172A] hover:bg-[#F1F5F9] transition-colors shrink-0"
+                className="w-8 h-8 inline-flex items-center justify-center rounded-md text-[#64748B] dark:text-[#94A3B8] hover:text-[#0F172A] dark:hover:text-[#F1F5F9] hover:bg-[#F1F5F9] dark:hover:bg-[#1E293B] transition-colors shrink-0"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
             {/* Tabs */}
-            <div className="px-5 pt-3 border-b border-[#E2E8F0] flex items-center gap-6 text-[13px]">
+            <div className="px-5 pt-3 border-b border-[#E2E8F0] dark:border-[#1E293B] flex items-center gap-6 text-[13px]">
               <button
                 type="button"
                 onClick={() => setTab('catalog')}
                 className={`pb-2.5 font-medium border-b-2 transition-colors whitespace-nowrap ${
                   tab === 'catalog'
-                    ? 'border-[#172A3A] text-[#0F172A]'
-                    : 'border-transparent text-[#64748B] hover:text-[#0F172A]'
+                    ? 'border-[#172A3A] dark:border-[#94A3B8] text-[#0F172A] dark:text-[#F1F5F9]'
+                    : 'border-transparent text-[#64748B] dark:text-[#94A3B8] hover:text-[#0F172A] dark:hover:text-[#F1F5F9]'
                 }`}
               >
                 {da
@@ -287,8 +287,8 @@ export const AddModuleDrawer: React.FC<AddModuleDrawerProps> = ({
                 onClick={() => setTab('custom')}
                 className={`pb-2.5 font-medium border-b-2 transition-colors whitespace-nowrap ${
                   tab === 'custom'
-                    ? 'border-[#172A3A] text-[#0F172A]'
-                    : 'border-transparent text-[#64748B] hover:text-[#0F172A]'
+                    ? 'border-[#172A3A] dark:border-[#94A3B8] text-[#0F172A] dark:text-[#F1F5F9]'
+                    : 'border-transparent text-[#64748B] dark:text-[#94A3B8] hover:text-[#0F172A] dark:hover:text-[#F1F5F9]'
                 }`}
               >
                 {da ? 'Opret eget modul' : 'Custom Module'}
@@ -301,15 +301,15 @@ export const AddModuleDrawer: React.FC<AddModuleDrawerProps> = ({
                 <div className="flex flex-col gap-5">
                   {/* Scale from Simple to Complex Quick Packs */}
                   {onApplyBlockPreset && !query && (
-                    <div className="p-3.5 rounded-lg bg-[#F8FAFC] border border-[#E2E8F0]">
+                    <div className="p-3.5 rounded-lg bg-[#F8FAFC] dark:bg-[#0F172A] border border-[#E2E8F0] dark:border-[#1E293B]">
                       <div className="flex items-start justify-between gap-2">
                         <div>
-                          <div className="text-[11.5px] font-semibold text-[#0F172A]">
+                          <div className="text-[11.5px] font-semibold text-[#0F172A] dark:text-[#F1F5F9]">
                             {da
                               ? 'Skalér fra enkel til udvidet opsætning'
                               : 'Scale from simple to advanced layout'}
                           </div>
-                          <p className="text-[11px] text-[#64748B] mt-0.5">
+                          <p className="text-[11px] text-[#64748B] dark:text-[#94A3B8] mt-0.5">
                             {da
                               ? 'Skift hurtigt sammensætning af budgetmoduler — dine tal bevares altid.'
                               : 'Switch module layouts anytime — all your numbers stay intact.'}
@@ -319,9 +319,9 @@ export const AddModuleDrawer: React.FC<AddModuleDrawerProps> = ({
                           <button
                             type="button"
                             onClick={onResetToDefaultView}
-                            className="h-7 px-2.5 inline-flex items-center gap-1 rounded-md border border-[#CBD5E1] bg-[#F1F5F9] text-[11px] font-medium text-[#0F172A] hover:bg-[#E2E8F0] hover:border-[#94A3B8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F172A]/25 focus-visible:ring-offset-1 whitespace-nowrap shrink-0"
+                            className="h-7 px-2.5 inline-flex items-center gap-1 rounded-md border border-[#CBD5E1] dark:border-[#334155] bg-[#F1F5F9] dark:bg-[#1E293B] text-[11px] font-medium text-[#0F172A] dark:text-[#F1F5F9] hover:bg-[#E2E8F0] dark:hover:bg-[#334155] hover:border-[#94A3B8] dark:hover:border-[#475569] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F172A]/25 dark:focus-visible:ring-[#93A8E8]/40 focus-visible:ring-offset-1 whitespace-nowrap shrink-0"
                           >
-                            <RotateCcw className="w-3 h-3 text-[#334155] shrink-0" />
+                            <RotateCcw className="w-3 h-3 text-[#334155] dark:text-[#CBD5E1] shrink-0" />
                             <span>
                               {da
                                 ? 'Nulstil til standardvisning'
@@ -356,25 +356,25 @@ export const AddModuleDrawer: React.FC<AddModuleDrawerProps> = ({
                               }
                               className={`px-3 py-2 rounded-md border text-left flex items-center justify-between gap-2 transition-colors ${
                                 isExactMatch
-                                  ? 'border-[#157A5B] bg-[#ECFDF5]/60'
-                                  : 'border-[#E2E8F0] bg-[#FFFFFF] hover:border-[#CBD5E1] hover:bg-[#F8FAFC]'
+                                  ? 'border-[#157A5B] dark:border-[#34D399] bg-[#ECFDF5]/60 dark:bg-[#052E23]/50'
+                                  : 'border-[#E2E8F0] dark:border-[#1E293B] bg-[#FFFFFF] dark:bg-[#111827] hover:border-[#CBD5E1] dark:hover:border-[#475569] hover:bg-[#F8FAFC] dark:hover:bg-[#1E293B]/70'
                               }`}
                             >
                               <div className="min-w-0">
-                                <div className="text-[12px] font-semibold text-[#0F172A]">
+                                <div className="text-[12px] font-semibold text-[#0F172A] dark:text-[#F1F5F9]">
                                   {da ? preset.labelDa : preset.labelEn}
                                 </div>
-                                <div className="text-[11px] text-[#64748B]">
+                                <div className="text-[11px] text-[#64748B] dark:text-[#94A3B8]">
                                   {da ? preset.descDa : preset.descEn}
                                 </div>
                               </div>
                               {isExactMatch ? (
-                                <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#157A5B] whitespace-nowrap shrink-0">
+                                <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#157A5B] dark:text-[#34D399] whitespace-nowrap shrink-0">
                                   <Check className="w-3.5 h-3.5" />
                                   {da ? 'Aktiv' : 'Active'}
                                 </span>
                               ) : (
-                                <span className="text-[11px] font-medium text-[#334155] whitespace-nowrap shrink-0">
+                                <span className="text-[11px] font-medium text-[#334155] dark:text-[#CBD5E1] whitespace-nowrap shrink-0">
                                   {da ? 'Brug' : 'Apply'}
                                 </span>
                               )}
@@ -387,7 +387,7 @@ export const AddModuleDrawer: React.FC<AddModuleDrawerProps> = ({
 
                   {/* Search */}
                   <div className="relative">
-                    <Search className="w-3.5 h-3.5 text-[#94A3B8] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                    <Search className="w-3.5 h-3.5 text-[#94A3B8] dark:text-[#64748B] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
                     <input
                       type="text"
                       value={search}
@@ -401,7 +401,7 @@ export const AddModuleDrawer: React.FC<AddModuleDrawerProps> = ({
                           ? 'Search budget modules (e.g. Matrix, Balance, Savings, VAT)...'
                           : 'Search budget modules (e.g. Matrix, Balance, Savings)...'
                       }
-                      className="w-full h-9 pl-8 pr-3 text-[12px] bg-[#F8FAFC] border border-[#E2E8F0] rounded-md text-[#0F172A] placeholder:text-[#94A3B8] focus:bg-[#FFFFFF] focus:border-[#94A3B8]"
+                      className="w-full h-9 pl-8 pr-3 text-[12px] bg-[#F8FAFC] dark:bg-[#0F172A] border border-[#E2E8F0] dark:border-[#1E293B] rounded-md text-[#0F172A] dark:text-[#F1F5F9] placeholder:text-[#94A3B8] dark:placeholder:text-[#64748B] focus:bg-[#FFFFFF] dark:focus:bg-[#111827] focus:border-[#94A3B8] dark:focus:border-[#64748B]"
                     />
                   </div>
 
@@ -424,11 +424,11 @@ export const AddModuleDrawer: React.FC<AddModuleDrawerProps> = ({
 
                     return (
                       <section key={tier.id} className="flex flex-col gap-2.5">
-                        <div className="pb-1.5 border-b border-[#E2E8F0]">
-                          <h3 className="text-[12px] font-semibold text-[#0F172A]">
+                        <div className="pb-1.5 border-b border-[#E2E8F0] dark:border-[#1E293B]">
+                          <h3 className="text-[12px] font-semibold text-[#0F172A] dark:text-[#F1F5F9]">
                             {da ? tier.labelDa : tier.labelEn}
                           </h3>
-                          <p className="text-[11px] text-[#64748B] mt-0.5">
+                          <p className="text-[11px] text-[#64748B] dark:text-[#94A3B8] mt-0.5">
                             {da ? tier.descriptionDa : tier.descriptionEn}
                           </p>
                         </div>
@@ -442,20 +442,20 @@ export const AddModuleDrawer: React.FC<AddModuleDrawerProps> = ({
                                 key={mod.id}
                                 className={`rounded-lg border overflow-hidden transition-colors ${
                                   isActive
-                                    ? 'border-[#CBD5E1] bg-[#F8FAFC]/80'
-                                    : 'border-[#E2E8F0] bg-[#FFFFFF]'
+                                    ? 'border-[#CBD5E1] dark:border-[#334155] bg-[#F8FAFC]/80 dark:bg-[#0F172A]/80'
+                                    : 'border-[#E2E8F0] dark:border-[#1E293B] bg-[#FFFFFF] dark:bg-[#111827]'
                                 }`}
                               >
                                 <div className={`h-[2.5px] w-full ${accentColor}`} />
                                 <div className="p-3 flex items-start justify-between gap-3">
                                   <div className="min-w-0">
-                                    <div className="text-[13px] font-semibold text-[#0F172A] leading-snug">
+                                    <div className="text-[13px] font-semibold text-[#0F172A] dark:text-[#F1F5F9] leading-snug">
                                       {getLocalizedModuleTitle(mod, language)}
                                     </div>
-                                    <p className="text-[11.5px] text-[#64748B] mt-0.5 leading-relaxed">
+                                    <p className="text-[11.5px] text-[#64748B] dark:text-[#94A3B8] mt-0.5 leading-relaxed">
                                       {getLocalizedModuleDescription(mod, language)}
                                     </p>
-                                    <div className="mt-1.5 text-[11px] text-[#94A3B8] tabular">
+                                    <div className="mt-1.5 text-[11px] text-[#94A3B8] dark:text-[#64748B] tabular">
                                       {da ? 'Standardbredde:' : 'Default width:'}{' '}
                                       {spanLabel(mod.defaultSpan, language)}
                                     </div>
@@ -466,13 +466,13 @@ export const AddModuleDrawer: React.FC<AddModuleDrawerProps> = ({
                                     onClick={() => onToggleBuiltInModule(mod.id)}
                                     className={`h-8 px-3 rounded-md text-[12px] font-medium inline-flex items-center gap-1.5 shrink-0 transition-colors whitespace-nowrap ${
                                       isActive
-                                        ? 'bg-[#FFFFFF] text-[#0F172A] border border-[#CBD5E1] hover:bg-[#F1F5F9]'
-                                        : 'bg-[#172A3A] text-[#FFFFFF] hover:bg-[#223B50]'
+                                        ? 'bg-[#FFFFFF] dark:bg-[#111827] text-[#0F172A] dark:text-[#F1F5F9] border border-[#CBD5E1] dark:border-[#334155] hover:bg-[#F1F5F9] dark:hover:bg-[#1E293B]'
+                                        : 'bg-[#172A3A] dark:bg-[#F1F5F9] dark:text-[#0B1120] text-[#FFFFFF] hover:bg-[#223B50] dark:hover:bg-[#E2E8F0]'
                                     }`}
                                   >
                                     {isActive ? (
                                       <>
-                                        <Check className="w-3.5 h-3.5 text-[#157A5B]" />
+                                        <Check className="w-3.5 h-3.5 text-[#157A5B] dark:text-[#34D399]" />
                                         <span>{da ? 'Aktiv' : 'Added'}</span>
                                       </>
                                     ) : (
@@ -497,14 +497,14 @@ export const AddModuleDrawer: React.FC<AddModuleDrawerProps> = ({
                     <button
                       type="button"
                       onClick={() => setTab('catalog')}
-                      className="h-7 px-2.5 inline-flex items-center gap-1.5 rounded border border-[#E2E8F0] bg-[#FFFFFF] text-[11.5px] font-medium text-[#475569] hover:text-[#0F172A] hover:bg-[#F8FAFC] transition-colors whitespace-nowrap"
+                      className="h-7 px-2.5 inline-flex items-center gap-1.5 rounded border border-[#E2E8F0] dark:border-[#1E293B] bg-[#FFFFFF] dark:bg-[#111827] text-[11.5px] font-medium text-[#475569] dark:text-[#94A3B8] hover:text-[#0F172A] dark:hover:text-[#F1F5F9] hover:bg-[#F8FAFC] dark:hover:bg-[#1E293B]/70 transition-colors whitespace-nowrap"
                     >
                       <ArrowLeft className="w-3.5 h-3.5" />
                       <span>{da ? 'Tilbage til budgetmoduler' : 'Back to budget modules'}</span>
                     </button>
                   </div>
 
-                  <p className="text-[12px] text-[#64748B] leading-relaxed">
+                  <p className="text-[12px] text-[#64748B] dark:text-[#94A3B8] leading-relaxed">
                     {da
                       ? 'Opret dit eget budgetmodul med valgfrie poster og et månedligt mål.'
                       : 'Create your own budget module with custom line items and a monthly target.'}
@@ -513,7 +513,7 @@ export const AddModuleDrawer: React.FC<AddModuleDrawerProps> = ({
                   <div>
                     <label
                       htmlFor="custom-title"
-                      className="block text-[12px] font-medium text-[#475569] mb-1"
+                      className="block text-[12px] font-medium text-[#475569] dark:text-[#94A3B8] mb-1"
                     >
                       {da ? 'Navn på budgetmodul' : 'Module Title'}
                     </label>
@@ -527,7 +527,7 @@ export const AddModuleDrawer: React.FC<AddModuleDrawerProps> = ({
                           ? 'f.eks. Sommerhusbudget, Feriekonto, Udstyr'
                           : 'e.g. Summer House Budget, Travel Fund, Hardware'
                       }
-                      className="w-full h-9 px-3 text-[13px] bg-[#FFFFFF] border border-[#CBD5E1] rounded-md"
+                      className="w-full h-9 px-3 text-[13px] bg-[#FFFFFF] dark:bg-[#111827] border border-[#CBD5E1] dark:border-[#334155] rounded-md"
                       required
                     />
                   </div>
@@ -535,7 +535,7 @@ export const AddModuleDrawer: React.FC<AddModuleDrawerProps> = ({
                   <div>
                     <label
                       htmlFor="custom-sub"
-                      className="block text-[12px] font-medium text-[#475569] mb-1"
+                      className="block text-[12px] font-medium text-[#475569] dark:text-[#94A3B8] mb-1"
                     >
                       {da ? 'Kort beskrivelse' : 'Short Description'}
                     </label>
@@ -545,7 +545,7 @@ export const AddModuleDrawer: React.FC<AddModuleDrawerProps> = ({
                       value={subtitle}
                       onChange={(e) => setSubtitle(e.target.value)}
                       placeholder={da ? 'Valgfrit formål eller konto' : 'Optional purpose or account'}
-                      className="w-full h-9 px-3 text-[13px] bg-[#FFFFFF] border border-[#CBD5E1] rounded-md"
+                      className="w-full h-9 px-3 text-[13px] bg-[#FFFFFF] dark:bg-[#111827] border border-[#CBD5E1] dark:border-[#334155] rounded-md"
                     />
                   </div>
 
@@ -553,7 +553,7 @@ export const AddModuleDrawer: React.FC<AddModuleDrawerProps> = ({
                     <div>
                       <label
                         htmlFor="custom-target"
-                        className="block text-[12px] font-medium text-[#475569] mb-1"
+                        className="block text-[12px] font-medium text-[#475569] dark:text-[#94A3B8] mb-1"
                       >
                         {da ? `Månedligt mål (${currency})` : `Monthly Target (${currency})`}
                       </label>
@@ -565,7 +565,7 @@ export const AddModuleDrawer: React.FC<AddModuleDrawerProps> = ({
                         value={targetInput}
                         onChange={(e) => setTargetInput(e.target.value)}
                         placeholder="15000"
-                        className="w-full h-9 px-3 text-[13px] bg-[#FFFFFF] border border-[#CBD5E1] rounded-md tabular"
+                        className="w-full h-9 px-3 text-[13px] bg-[#FFFFFF] dark:bg-[#111827] border border-[#CBD5E1] dark:border-[#334155] rounded-md tabular"
                         required
                       />
                     </div>
@@ -573,7 +573,7 @@ export const AddModuleDrawer: React.FC<AddModuleDrawerProps> = ({
                     <div>
                       <label
                         htmlFor="custom-span"
-                        className="block text-[12px] font-medium text-[#475569] mb-1"
+                        className="block text-[12px] font-medium text-[#475569] dark:text-[#94A3B8] mb-1"
                       >
                         {da ? 'Bredde' : 'Initial Width'}
                       </label>
@@ -581,7 +581,7 @@ export const AddModuleDrawer: React.FC<AddModuleDrawerProps> = ({
                         id="custom-span"
                         value={colSpan}
                         onChange={(e) => setColSpan(Number(e.target.value) as GridSpan)}
-                        className="w-full h-9 px-2.5 text-[13px] bg-[#FFFFFF] border border-[#CBD5E1] rounded-md"
+                        className="w-full h-9 px-2.5 text-[13px] bg-[#FFFFFF] dark:bg-[#111827] border border-[#CBD5E1] dark:border-[#334155] rounded-md"
                       >
                         <option value={6}>{da ? 'Halv bredde (1/2)' : 'Half Width (1/2)'}</option>
                         <option value={12}>{da ? 'Fuld bredde' : 'Full Width'}</option>
@@ -591,7 +591,7 @@ export const AddModuleDrawer: React.FC<AddModuleDrawerProps> = ({
 
                   <button
                     type="submit"
-                    className="mt-2 h-9 px-4 rounded-md bg-[#172A3A] text-[12px] font-medium text-[#FFFFFF] hover:bg-[#223B50]"
+                    className="mt-2 h-9 px-4 rounded-md bg-[#172A3A] dark:bg-[#F1F5F9] dark:text-[#0B1120] text-[12px] font-medium text-[#FFFFFF] hover:bg-[#223B50] dark:hover:bg-[#E2E8F0]"
                   >
                     {da ? 'Tilføj modul til budgettet' : 'Add Module to Budget'}
                   </button>
@@ -600,13 +600,13 @@ export const AddModuleDrawer: React.FC<AddModuleDrawerProps> = ({
             </div>
 
             {/* Footer */}
-            <div className="px-5 py-3 border-t border-[#E2E8F0] bg-[#F8FAFC] flex items-center justify-between gap-3 text-[12px]">
+            <div className="px-5 py-3 border-t border-[#E2E8F0] dark:border-[#1E293B] bg-[#F8FAFC] dark:bg-[#0F172A] flex items-center justify-between gap-3 text-[12px]">
               <div className="min-w-0">
-                <div className="text-[#0F172A] font-medium tabular">
+                <div className="text-[#0F172A] dark:text-[#F1F5F9] font-medium tabular">
                   {visibleContextModules.length}{' '}
                   {da ? 'aktive budgetmoduler' : 'active budget modules'}
                 </div>
-                <div className="text-[11px] text-[#64748B] truncate">
+                <div className="text-[11px] text-[#64748B] dark:text-[#94A3B8] truncate">
                   {da
                     ? 'Træk i modulernes håndtag for at flytte · skift bredde direkte'
                     : 'Drag module handles to reorder · resize half or full width on each module'}
@@ -615,9 +615,9 @@ export const AddModuleDrawer: React.FC<AddModuleDrawerProps> = ({
               <button
                 type="button"
                 onClick={onClose}
-                className="h-8 px-3.5 inline-flex items-center gap-1.5 rounded-md border border-[#CBD5E1] bg-[#FFFFFF] font-medium text-[#0F172A] hover:bg-[#F1F5F9] shrink-0 whitespace-nowrap"
+                className="h-8 px-3.5 inline-flex items-center gap-1.5 rounded-md border border-[#CBD5E1] dark:border-[#334155] bg-[#FFFFFF] dark:bg-[#111827] font-medium text-[#0F172A] dark:text-[#F1F5F9] hover:bg-[#F1F5F9] dark:hover:bg-[#1E293B] shrink-0 whitespace-nowrap"
               >
-                <ArrowLeft className="w-3.5 h-3.5 text-[#64748B]" />
+                <ArrowLeft className="w-3.5 h-3.5 text-[#64748B] dark:text-[#94A3B8]" />
                 <span>{da ? 'Tilbage' : 'Back'}</span>
               </button>
             </div>

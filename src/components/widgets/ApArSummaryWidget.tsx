@@ -84,41 +84,41 @@ export const ApArSummaryWidget: React.FC<ApArSummaryWidgetProps> = ({
   const statusTone = (status: ApArItem['status']) => {
     switch (status) {
       case 'paid':
-        return 'text-[#059669]';
+        return 'text-[#059669] dark:text-[#34D399]';
       case 'overdue':
-        return 'text-[#BE123C] font-medium';
+        return 'text-[#BE123C] dark:text-[#FB7185] font-medium';
       default:
-        return 'text-[#4338CA]';
+        return 'text-[#4338CA] dark:text-[#93A8E8]';
     }
   };
 
   return (
     <div className="flex flex-col">
       {/* AR / AP Summary Strip */}
-      <div className="grid grid-cols-3 divide-x divide-[#E2E8F0] border-b border-[#E2E8F0] bg-[#F8FAFC] text-[12px]">
+      <div className="grid grid-cols-3 divide-x divide-[#E2E8F0] dark:divide-[#1E293B] border-b border-[#E2E8F0] dark:border-[#1E293B] bg-[#F8FAFC] dark:bg-[#0F172A] text-[12px]">
         <div className="px-4 py-2.5">
-          <div className="text-[11px] text-[#64748B]">
+          <div className="text-[11px] text-[#64748B] dark:text-[#94A3B8]">
             {da ? 'Tilgodehavender (AR)' : 'Open Receivables (AR)'}
           </div>
-          <div className="mt-0.5 font-semibold text-[#059669] tabular">
+          <div className="mt-0.5 font-semibold text-[#059669] dark:text-[#34D399] tabular">
             {formatMoney(openReceivablesDkk, currency, { eurRate })}
           </div>
         </div>
         <div className="px-4 py-2.5">
-          <div className="text-[11px] text-[#64748B]">
+          <div className="text-[11px] text-[#64748B] dark:text-[#94A3B8]">
             {da ? 'Leverandørgæld (AP)' : 'Open Payables (AP)'}
           </div>
-          <div className="mt-0.5 font-semibold text-[#0F172A] tabular">
+          <div className="mt-0.5 font-semibold text-[#0F172A] dark:text-[#F1F5F9] tabular">
             {formatMoney(openPayablesDkk, currency, { eurRate })}
           </div>
         </div>
         <div className="px-4 py-2.5">
-          <div className="text-[11px] text-[#64748B]">
+          <div className="text-[11px] text-[#64748B] dark:text-[#94A3B8]">
             {da ? 'Netto arbejdskapital' : 'Net Working Position'}
           </div>
           <div
             className={`mt-0.5 font-semibold tabular ${
-              netPositionDkk >= 0 ? 'text-[#4338CA]' : 'text-[#BE123C]'
+              netPositionDkk >= 0 ? 'text-[#4338CA] dark:text-[#93A8E8]' : 'text-[#BE123C] dark:text-[#FB7185]'
             }`}
           >
             {formatMoney(netPositionDkk, currency, { eurRate, signed: true })}
@@ -127,8 +127,8 @@ export const ApArSummaryWidget: React.FC<ApArSummaryWidgetProps> = ({
       </div>
 
       {/* Filter & Add Bar */}
-      <div className="no-print px-5 py-2.5 border-b border-[#F1F5F9] flex flex-wrap items-center justify-between gap-2">
-        <div className="inline-flex items-center p-0.5 bg-[#F1F5F9] rounded text-[11px]">
+      <div className="no-print px-5 py-2.5 border-b border-[#F1F5F9] dark:border-[#1E293B] flex flex-wrap items-center justify-between gap-2">
+        <div className="inline-flex items-center p-0.5 bg-[#F1F5F9] dark:bg-[#1E293B] rounded text-[11px]">
           {(
             [
               { id: 'all', label: da ? 'Alle' : 'All' },
@@ -142,8 +142,8 @@ export const ApArSummaryWidget: React.FC<ApArSummaryWidgetProps> = ({
               onClick={() => setFilter(tab.id)}
               className={`px-2 py-1 rounded font-medium transition-colors whitespace-nowrap ${
                 filter === tab.id
-                  ? 'bg-[#FFFFFF] text-[#0F172A]'
-                  : 'text-[#64748B] hover:text-[#0F172A]'
+                  ? 'bg-[#FFFFFF] dark:bg-[#111827] text-[#0F172A] dark:text-[#F1F5F9]'
+                  : 'text-[#64748B] dark:text-[#94A3B8] hover:text-[#0F172A] dark:hover:text-[#F1F5F9]'
               }`}
             >
               {tab.label}
@@ -154,7 +154,7 @@ export const ApArSummaryWidget: React.FC<ApArSummaryWidgetProps> = ({
         <button
           type="button"
           onClick={() => setAdding((v) => !v)}
-          className="inline-flex items-center gap-1 text-[12px] font-medium text-[#4338CA] hover:text-[#312E81] whitespace-nowrap"
+          className="inline-flex items-center gap-1 text-[12px] font-medium text-[#4338CA] dark:text-[#93A8E8] hover:text-[#312E81] dark:hover:text-[#B5C6F5] whitespace-nowrap"
         >
           <Plus className="w-3.5 h-3.5" />
           <span>
@@ -172,12 +172,12 @@ export const ApArSummaryWidget: React.FC<ApArSummaryWidgetProps> = ({
       {adding && (
         <form
           onSubmit={handleAdd}
-          className="no-print px-5 py-3 bg-[#F8FAFC] border-b border-[#E2E8F0] grid grid-cols-12 gap-2"
+          className="no-print px-5 py-3 bg-[#F8FAFC] dark:bg-[#0F172A] border-b border-[#E2E8F0] dark:border-[#1E293B] grid grid-cols-12 gap-2"
         >
           <select
             value={kind}
             onChange={(e) => setKind(e.target.value as 'receivable' | 'payable')}
-            className="col-span-6 sm:col-span-2 h-8 px-2 text-[12px] bg-[#FFFFFF] border border-[#CBD5E1] rounded"
+            className="col-span-6 sm:col-span-2 h-8 px-2 text-[12px] bg-[#FFFFFF] dark:bg-[#111827] border border-[#CBD5E1] dark:border-[#334155] rounded"
           >
             <option value="receivable">{da ? 'AR (Ind)' : 'AR (In)'}</option>
             <option value="payable">{da ? 'AP (Ud)' : 'AP (Out)'}</option>
@@ -187,7 +187,7 @@ export const ApArSummaryWidget: React.FC<ApArSummaryWidgetProps> = ({
             value={counterparty}
             onChange={(e) => setCounterparty(e.target.value)}
             placeholder={da ? 'Kunde eller leverandør' : 'Client or Vendor'}
-            className="col-span-6 sm:col-span-3 h-8 px-2.5 text-[12px] bg-[#FFFFFF] border border-[#CBD5E1] rounded"
+            className="col-span-6 sm:col-span-3 h-8 px-2.5 text-[12px] bg-[#FFFFFF] dark:bg-[#111827] border border-[#CBD5E1] dark:border-[#334155] rounded"
             required
           />
           <input
@@ -195,13 +195,13 @@ export const ApArSummaryWidget: React.FC<ApArSummaryWidgetProps> = ({
             value={reference}
             onChange={(e) => setReference(e.target.value)}
             placeholder={da ? 'Ref. nr.' : 'Ref #'}
-            className="col-span-4 sm:col-span-2 h-8 px-2 text-[12px] bg-[#FFFFFF] border border-[#CBD5E1] rounded"
+            className="col-span-4 sm:col-span-2 h-8 px-2 text-[12px] bg-[#FFFFFF] dark:bg-[#111827] border border-[#CBD5E1] dark:border-[#334155] rounded"
           />
           <input
             type="date"
             value={dueDate}
             onChange={(e) => setDueDate(e.target.value)}
-            className="col-span-4 sm:col-span-2 h-8 px-1.5 text-[12px] bg-[#FFFFFF] border border-[#CBD5E1] rounded tabular"
+            className="col-span-4 sm:col-span-2 h-8 px-1.5 text-[12px] bg-[#FFFFFF] dark:bg-[#111827] border border-[#CBD5E1] dark:border-[#334155] rounded tabular"
             required
           />
           <input
@@ -211,12 +211,12 @@ export const ApArSummaryWidget: React.FC<ApArSummaryWidgetProps> = ({
             value={amountInput}
             onChange={(e) => setAmountInput(e.target.value)}
             placeholder={currency}
-            className="col-span-4 sm:col-span-2 h-8 px-2 text-[12px] bg-[#FFFFFF] border border-[#CBD5E1] rounded tabular"
+            className="col-span-4 sm:col-span-2 h-8 px-2 text-[12px] bg-[#FFFFFF] dark:bg-[#111827] border border-[#CBD5E1] dark:border-[#334155] rounded tabular"
             required
           />
           <button
             type="submit"
-            className="col-span-12 sm:col-span-1 h-8 px-2 text-[12px] font-medium bg-[#0F172A] text-[#FFFFFF] rounded hover:bg-[#1E293B]"
+            className="col-span-12 sm:col-span-1 h-8 px-2 text-[12px] font-medium bg-[#0F172A] dark:bg-[#F1F5F9] dark:text-[#0B1120] text-[#FFFFFF] rounded hover:bg-[#1E293B] dark:hover:bg-[#E2E8F0]"
           >
             {da ? 'Tilføj' : 'Add'}
           </button>
@@ -226,7 +226,7 @@ export const ApArSummaryWidget: React.FC<ApArSummaryWidgetProps> = ({
       <div className="overflow-x-auto">
         <table className="w-full text-left border-collapse text-[12px]">
           <thead>
-            <tr className="border-b border-[#E2E8F0] text-[11px] font-medium text-[#64748B]">
+            <tr className="border-b border-[#E2E8F0] dark:border-[#1E293B] text-[11px] font-medium text-[#64748B] dark:text-[#94A3B8]">
               <th className="py-2 pl-5 pr-3">{da ? 'Modpart' : 'Counterparty'}</th>
               <th className="py-2 px-3 whitespace-nowrap">{da ? 'Forfald' : 'Due'}</th>
               <th className="py-2 px-3 whitespace-nowrap">Status</th>
@@ -235,10 +235,10 @@ export const ApArSummaryWidget: React.FC<ApArSummaryWidgetProps> = ({
               </th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-[#F1F5F9]">
+          <tbody className="divide-y divide-[#F1F5F9] dark:divide-[#1E293B]">
             {visibleItems.length === 0 ? (
               <tr>
-                <td colSpan={4} className="py-6 px-5 text-center text-[#64748B]">
+                <td colSpan={4} className="py-6 px-5 text-center text-[#64748B] dark:text-[#94A3B8]">
                   {da
                     ? 'Ingen åbne fakturaer eller leverandørregninger registreret endnu.'
                     : 'No open customer invoices or vendor bills recorded yet.'}
@@ -246,14 +246,14 @@ export const ApArSummaryWidget: React.FC<ApArSummaryWidgetProps> = ({
               </tr>
             ) : (
               visibleItems.map((item) => (
-                <tr key={item.id} className="group hover:bg-[#F8FAFC] transition-colors">
+                <tr key={item.id} className="group hover:bg-[#F8FAFC] dark:hover:bg-[#1E293B]/70 transition-colors">
                   <td className="py-2.5 pl-5 pr-3">
-                    <div className="font-medium text-[#0F172A]">{item.counterparty}</div>
-                    <div className="text-[11px] text-[#64748B] tabular">
+                    <div className="font-medium text-[#0F172A] dark:text-[#F1F5F9]">{item.counterparty}</div>
+                    <div className="text-[11px] text-[#64748B] dark:text-[#94A3B8] tabular">
                       {item.kind === 'receivable' ? 'AR' : 'AP'} · {item.reference}
                     </div>
                   </td>
-                  <td className="py-2.5 px-3 tabular text-[#64748B] whitespace-nowrap">
+                  <td className="py-2.5 px-3 tabular text-[#64748B] dark:text-[#94A3B8] whitespace-nowrap">
                     {formatShortDate(item.dueDate, language)}
                   </td>
                   <td className="py-2.5 px-3 whitespace-nowrap">
@@ -280,8 +280,8 @@ export const ApArSummaryWidget: React.FC<ApArSummaryWidgetProps> = ({
                         onSaveDkk={(val) => onUpdateAmount(item.id, val)}
                         className={
                           item.kind === 'receivable'
-                            ? 'font-medium text-[#059669]'
-                            : 'font-medium text-[#0F172A]'
+                            ? 'font-medium text-[#059669] dark:text-[#34D399]'
+                            : 'font-medium text-[#0F172A] dark:text-[#F1F5F9]'
                         }
                         title={
                           da
@@ -295,7 +295,7 @@ export const ApArSummaryWidget: React.FC<ApArSummaryWidgetProps> = ({
                         aria-label={
                           da ? `Slet ${item.counterparty}` : `Delete ${item.counterparty}`
                         }
-                        className="no-print text-[#94A3B8] hover:text-[#BE123C] opacity-0 group-hover:opacity-100 transition-opacity"
+                        className="no-print text-[#94A3B8] dark:text-[#64748B] hover:text-[#BE123C] dark:hover:text-[#FDA4AF] opacity-0 group-hover:opacity-100 transition-opacity"
                       >
                         <Trash2 className="w-3.5 h-3.5" />
                       </button>

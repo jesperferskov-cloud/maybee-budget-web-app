@@ -261,15 +261,15 @@ export const BudgetFormModal: React.FC<BudgetFormModalProps> = ({
 
   return (
     <div
-      className="no-print fixed inset-0 z-50 bg-[#0F172A]/40 flex items-center justify-center p-4"
+      className="no-print fixed inset-0 z-50 bg-[#0F172A]/40 dark:bg-black/60 flex items-center justify-center p-4"
       role="dialog"
       aria-modal="true"
       aria-labelledby="budget-form-title"
     >
-      <div className="bg-[#FFFFFF] border border-[#E2E8F0] rounded-lg w-full max-w-lg flex flex-col max-h-[90vh]">
-        <div className="px-5 py-4 border-b border-[#E2E8F0] flex items-center justify-between gap-3">
+      <div className="bg-[#FFFFFF] dark:bg-[#111827] border border-[#E2E8F0] dark:border-[#1E293B] rounded-lg w-full max-w-lg flex flex-col max-h-[90vh]">
+        <div className="px-5 py-4 border-b border-[#E2E8F0] dark:border-[#1E293B] flex items-center justify-between gap-3">
           <div>
-            <h2 id="budget-form-title" className="text-[15px] font-semibold text-[#0F172A]">
+            <h2 id="budget-form-title" className="text-[15px] font-semibold text-[#0F172A] dark:text-[#F1F5F9]">
               {mode === 'create'
                 ? isFirstBudget
                   ? da
@@ -279,7 +279,7 @@ export const BudgetFormModal: React.FC<BudgetFormModalProps> = ({
                 : t(language, 'renameBudgetTitle')}
             </h2>
             {mode === 'create' && (
-              <p className="text-[11.5px] text-[#64748B] mt-0.5">
+              <p className="text-[11.5px] text-[#64748B] dark:text-[#94A3B8] mt-0.5">
                 {da
                   ? 'Privat og Virksomhed holdes helt adskilt i lokal lagring.'
                   : 'Personal and Business are kept strictly separated in local storage.'}
@@ -290,7 +290,7 @@ export const BudgetFormModal: React.FC<BudgetFormModalProps> = ({
             type="button"
             onClick={onClose}
             aria-label={t(language, 'cancel')}
-            className="w-8 h-8 inline-flex items-center justify-center rounded-md text-[#64748B] hover:text-[#0F172A] hover:bg-[#F1F5F9]"
+            className="w-8 h-8 inline-flex items-center justify-center rounded-md text-[#64748B] dark:text-[#94A3B8] hover:text-[#0F172A] dark:hover:text-[#F1F5F9] hover:bg-[#F1F5F9] dark:hover:bg-[#1E293B]"
           >
             <X className="w-4 h-4" />
           </button>
@@ -298,7 +298,7 @@ export const BudgetFormModal: React.FC<BudgetFormModalProps> = ({
 
         <form onSubmit={handleSubmit} className="p-5 flex flex-col gap-4 overflow-y-auto">
           {mode === 'create' && (
-            <div className="px-3.5 py-2.5 rounded-md bg-[#F8FAFC] border border-[#E2E8F0] text-[12px] text-[#475569] leading-relaxed">
+            <div className="px-3.5 py-2.5 rounded-md bg-[#F8FAFC] dark:bg-[#0F172A] border border-[#E2E8F0] dark:border-[#1E293B] text-[12px] text-[#475569] dark:text-[#94A3B8] leading-relaxed">
               {da
                 ? 'maybee budget er skabt til at lære, øve og afprøve "hvad nu hvis"-scenarier i dit budget. Alle data gemmes lokalt og sikkert på din egen enhed.'
                 : 'maybee budget is built for learning, practicing, and testing "what if" scenarios in budget planning. All data stays stored locally and safely on your device.'}
@@ -308,7 +308,7 @@ export const BudgetFormModal: React.FC<BudgetFormModalProps> = ({
           {mode === 'create' && (
             <div className="flex flex-col gap-3">
               <div>
-                <div className="text-[12px] font-medium text-[#475569] mb-1.5">
+                <div className="text-[12px] font-medium text-[#475569] dark:text-[#94A3B8] mb-1.5">
                   {da ? 'Vælg budgettype' : 'Choose budget domain'}
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -322,18 +322,18 @@ export const BudgetFormModal: React.FC<BudgetFormModalProps> = ({
                     className={`p-3.5 rounded-md border text-left transition-colors ${
                       budgetMode === 'personal'
                         ? `${DOMAIN_THEME.personal.activeBorder} ${DOMAIN_THEME.personal.surfaceTint}`
-                        : 'border-[#E2E8F0] bg-[#FFFFFF] hover:border-[#CBD5E1]'
+                        : 'border-[#E2E8F0] dark:border-[#1E293B] bg-[#FFFFFF] dark:bg-[#111827] hover:border-[#CBD5E1] dark:hover:border-[#475569]'
                     }`}
                   >
                     <div className="flex items-center justify-between gap-2">
-                      <div className="flex items-center gap-2 text-[13px] font-semibold text-[#0F172A]">
+                      <div className="flex items-center gap-2 text-[13px] font-semibold text-[#0F172A] dark:text-[#F1F5F9]">
                         <span
                           aria-hidden="true"
                           className={`w-2 h-2 rounded-[2px] ${DOMAIN_THEME.personal.swatch}`}
                         />
                         <span>{t(language, 'modePersonal')}</span>
                       </div>
-                      <span className="text-[10.5px] font-medium text-[#6B5E4F] whitespace-nowrap">
+                      <span className="text-[10.5px] font-medium text-[#6B5E4F] dark:text-[#D6C7B5] whitespace-nowrap">
                         {!businessUnlocked
                           ? da
                             ? 'Anbefalet'
@@ -343,7 +343,7 @@ export const BudgetFormModal: React.FC<BudgetFormModalProps> = ({
                           : 'Primary'}
                       </span>
                     </div>
-                    <div className="text-[11px] text-[#64748B] mt-1.5 leading-relaxed">
+                    <div className="text-[11px] text-[#64748B] dark:text-[#94A3B8] mt-1.5 leading-relaxed">
                       {t(language, 'budgetModePersonalDesc')}
                     </div>
                   </button>
@@ -363,33 +363,33 @@ export const BudgetFormModal: React.FC<BudgetFormModalProps> = ({
                       budgetMode === 'smb'
                         ? `${DOMAIN_THEME.smb.activeBorder} ${DOMAIN_THEME.smb.surfaceTint}`
                         : !businessUnlocked
-                        ? 'border-[#E2E8F0] bg-[#F8FAFC] hover:border-[#CBD5E1]'
-                        : 'border-[#E2E8F0] bg-[#FFFFFF] hover:border-[#CBD5E1]'
+                        ? 'border-[#E2E8F0] dark:border-[#1E293B] bg-[#F8FAFC] dark:bg-[#0F172A] hover:border-[#CBD5E1] dark:hover:border-[#475569]'
+                        : 'border-[#E2E8F0] dark:border-[#1E293B] bg-[#FFFFFF] dark:bg-[#111827] hover:border-[#CBD5E1] dark:hover:border-[#475569]'
                     }`}
                   >
                     <div className="flex items-center justify-between gap-2">
-                      <div className="flex items-center gap-2 text-[13px] font-semibold text-[#0F172A]">
+                      <div className="flex items-center gap-2 text-[13px] font-semibold text-[#0F172A] dark:text-[#F1F5F9]">
                         {businessUnlocked ? (
                           <span
                             aria-hidden="true"
                             className={`w-2 h-2 rounded-[2px] ${DOMAIN_THEME.smb.swatch}`}
                           />
                         ) : (
-                          <Lock className="w-3.5 h-3.5 text-[#64748B] shrink-0" />
+                          <Lock className="w-3.5 h-3.5 text-[#64748B] dark:text-[#94A3B8] shrink-0" />
                         )}
                         <span>{t(language, 'modeSmb')}</span>
                       </div>
                       {!businessUnlocked ? (
-                        <span className="text-[10.5px] font-medium text-[#3A4C86] whitespace-nowrap">
+                        <span className="text-[10.5px] font-medium text-[#3A4C86] dark:text-[#93A8E8] whitespace-nowrap">
                           {da ? 'Lås op' : 'Unlock'}
                         </span>
                       ) : learningProgress.unlockedReason === 'practice' ? (
-                        <span className="text-[10.5px] font-medium text-[#157A5B] whitespace-nowrap">
+                        <span className="text-[10.5px] font-medium text-[#157A5B] dark:text-[#34D399] whitespace-nowrap">
                           {da ? 'Låst op' : 'Unlocked'}
                         </span>
                       ) : null}
                     </div>
-                    <div className="text-[11px] text-[#64748B] mt-1.5 leading-relaxed">
+                    <div className="text-[11px] text-[#64748B] dark:text-[#94A3B8] mt-1.5 leading-relaxed">
                       {t(language, 'budgetModeSmbDesc')}
                     </div>
                   </button>
@@ -410,8 +410,8 @@ export const BudgetFormModal: React.FC<BudgetFormModalProps> = ({
               )}
 
               {budgetMode === 'smb' && businessUnlocked && (
-                <div className="p-3 rounded-md bg-[#F8FAFC] border border-[#E2E8F0]">
-                  <div className="text-[11px] font-medium text-[#475569] mb-2">
+                <div className="p-3 rounded-md bg-[#F8FAFC] dark:bg-[#0F172A] border border-[#E2E8F0] dark:border-[#1E293B]">
+                  <div className="text-[11px] font-medium text-[#475569] dark:text-[#94A3B8] mb-2">
                     {da
                       ? 'Startvisning for virksomhedsbudget (begge kobles sammen)'
                       : 'Initial business budget view (both stay linked)'}
@@ -419,7 +419,7 @@ export const BudgetFormModal: React.FC<BudgetFormModalProps> = ({
                   <div
                     role="group"
                     aria-label={da ? 'Virksomhedsbudget-type' : 'Business budget view'}
-                    className="grid grid-cols-2 gap-1.5 p-1 bg-[#FFFFFF] border border-[#CBD5E1] rounded-lg"
+                    className="grid grid-cols-2 gap-1.5 p-1 bg-[#FFFFFF] dark:bg-[#111827] border border-[#CBD5E1] dark:border-[#334155] rounded-lg"
                   >
                     {(['operating', 'startup'] as const).map((sub) => {
                       const active = businessSubType === sub;
@@ -431,20 +431,20 @@ export const BudgetFormModal: React.FC<BudgetFormModalProps> = ({
                           onClick={() => setBusinessSubType(sub)}
                           className={`p-2.5 rounded-md text-left transition-all ${
                             active
-                              ? 'bg-[#0F172A] text-[#FFFFFF] shadow-sm ring-1 ring-[#0F172A]/15'
-                              : 'bg-[#F8FAFC] text-[#0F172A] hover:bg-[#E2E8F0]/70'
+                              ? 'bg-[#0F172A] dark:bg-[#F1F5F9] dark:text-[#0B1120] text-[#FFFFFF] shadow-sm ring-1 ring-[#0F172A]/15 dark:ring-[#F1F5F9]/20'
+                              : 'bg-[#F8FAFC] dark:bg-[#0F172A] text-[#0F172A] dark:text-[#F1F5F9] hover:bg-[#E2E8F0]/70 dark:hover:bg-[#334155]/70'
                           }`}
                         >
                           <div
                             className={`text-[12px] ${
-                              active ? 'font-semibold text-[#FFFFFF]' : 'font-medium text-[#0F172A]'
+                              active ? 'font-semibold text-[#FFFFFF]' : 'font-medium text-[#0F172A] dark:text-[#F1F5F9]'
                             }`}
                           >
                             {getBusinessSubTypeLabel(sub, language)}
                           </div>
                           <div
                             className={`text-[10.5px] mt-0.5 leading-snug ${
-                              active ? 'text-[#CBD5E1]' : 'text-[#64748B]'
+                              active ? 'text-[#CBD5E1] dark:text-[#334155]' : 'text-[#64748B] dark:text-[#94A3B8]'
                             }`}
                           >
                             {sub === 'operating'
@@ -467,7 +467,7 @@ export const BudgetFormModal: React.FC<BudgetFormModalProps> = ({
           <div>
             <label
               htmlFor="budget-name-input"
-              className="block text-[12px] font-medium text-[#475569] mb-1"
+              className="block text-[12px] font-medium text-[#475569] dark:text-[#94A3B8] mb-1"
             >
               {t(language, 'budgetNameLabel')}
             </label>
@@ -488,7 +488,7 @@ export const BudgetFormModal: React.FC<BudgetFormModalProps> = ({
               placeholder={defaultNameSuggestion}
               autoFocus
               required={mode === 'rename'}
-              className="w-full h-9 px-3 text-[13px] bg-[#FFFFFF] border border-[#CBD5E1] rounded-md text-[#0F172A] placeholder:text-[#94A3B8]"
+              className="w-full h-9 px-3 text-[13px] bg-[#FFFFFF] dark:bg-[#111827] border border-[#CBD5E1] dark:border-[#334155] rounded-md text-[#0F172A] dark:text-[#F1F5F9] placeholder:text-[#94A3B8] dark:placeholder:text-[#64748B]"
             />
           </div>
 
@@ -496,7 +496,7 @@ export const BudgetFormModal: React.FC<BudgetFormModalProps> = ({
             <div>
               <label
                 htmlFor="budget-subtitle-input"
-                className="block text-[12px] font-medium text-[#475569] mb-1"
+                className="block text-[12px] font-medium text-[#475569] dark:text-[#94A3B8] mb-1"
               >
                 {t(language, 'budgetSubtitleLabel')}
               </label>
@@ -512,14 +512,14 @@ export const BudgetFormModal: React.FC<BudgetFormModalProps> = ({
                       : 'e.g. Household · Shared budget'
                     : t(language, 'budgetSubtitlePlaceholder')
                 }
-                className="w-full h-9 px-3 text-[12px] bg-[#FFFFFF] border border-[#CBD5E1] rounded-md text-[#0F172A] placeholder:text-[#94A3B8]"
+                className="w-full h-9 px-3 text-[12px] bg-[#FFFFFF] dark:bg-[#111827] border border-[#CBD5E1] dark:border-[#334155] rounded-md text-[#0F172A] dark:text-[#F1F5F9] placeholder:text-[#94A3B8] dark:placeholder:text-[#64748B]"
               />
             </div>
 
             <div>
               <label
                 htmlFor="budget-period-input"
-                className="block text-[12px] font-medium text-[#475569] mb-1"
+                className="block text-[12px] font-medium text-[#475569] dark:text-[#94A3B8] mb-1"
               >
                 {t(language, 'budgetPeriodLabel')}
               </label>
@@ -532,23 +532,23 @@ export const BudgetFormModal: React.FC<BudgetFormModalProps> = ({
                   setPeriod(e.target.value);
                 }}
                 placeholder={defaultCurrentYear}
-                className="w-full h-9 px-3 text-[12px] bg-[#FFFFFF] border border-[#CBD5E1] rounded-md text-[#0F172A]"
+                className="w-full h-9 px-3 text-[12px] bg-[#FFFFFF] dark:bg-[#111827] border border-[#CBD5E1] dark:border-[#334155] rounded-md text-[#0F172A] dark:text-[#F1F5F9]"
               />
             </div>
           </div>
 
           {mode === 'create' && budgetMode === 'personal' && (
-            <div className="p-3.5 rounded-md bg-[#F8FAFC] border border-[#E2E8F0] flex flex-col gap-2.5">
+            <div className="p-3.5 rounded-md bg-[#F8FAFC] dark:bg-[#0F172A] border border-[#E2E8F0] dark:border-[#1E293B] flex flex-col gap-2.5">
               <div>
                 <label
                   htmlFor="budget-modal-opening-balance"
-                  className="block text-[12.5px] font-semibold text-[#0F172A]"
+                  className="block text-[12.5px] font-semibold text-[#0F172A] dark:text-[#F1F5F9]"
                 >
                   {da
                     ? 'Nuværende saldo på budgetkonto (valgfri)'
                     : 'Current budget account balance (optional)'}
                 </label>
-                <p className="mt-0.5 text-[11.5px] text-[#64748B] leading-relaxed">
+                <p className="mt-0.5 text-[11.5px] text-[#64748B] dark:text-[#94A3B8] leading-relaxed">
                   {da
                     ? 'Angiv faktisk saldo som overskud (+) eller underskud (−). Tilføj evt. en aftalt kreditramme nedenfor for at beregne disponibel buffer.'
                     : 'Enter actual account balance as surplus (+) or deficit (−). Optionally add an agreed credit limit below to calculate your available buffer.'}
@@ -572,14 +572,14 @@ export const BudgetFormModal: React.FC<BudgetFormModalProps> = ({
           )}
 
           {mode === 'create' && budgetMode === 'smb' && (
-            <div className="p-3.5 rounded-md bg-[#F8FAFC] border border-[#E2E8F0] flex flex-col gap-3">
+            <div className="p-3.5 rounded-md bg-[#F8FAFC] dark:bg-[#0F172A] border border-[#E2E8F0] dark:border-[#1E293B] flex flex-col gap-3">
               <div>
-                <div className="text-[12.5px] font-semibold text-[#0F172A]">
+                <div className="text-[12.5px] font-semibold text-[#0F172A] dark:text-[#F1F5F9]">
                   {da
                     ? 'Opstartskapital & finansiering (valgfrit)'
                     : 'Startup capital & financing (optional)'}
                 </div>
-                <p className="mt-0.5 text-[11.5px] text-[#64748B] leading-relaxed">
+                <p className="mt-0.5 text-[11.5px] text-[#64748B] dark:text-[#94A3B8] leading-relaxed">
                   {da
                     ? 'Angiv hvor virksomhedens opstartslikviditet kommer fra. Afdrag, renter og likviditetsreserve synkroniseres automatisk fra Etableringsbudget til Driftsbudget uden dobbeltregning.'
                     : 'Capture where startup liquidity comes from. Principal, interest, and liquidity reserve sync automatically from Startup Budget to Operating Budget with zero double-counting.'}
@@ -590,7 +590,7 @@ export const BudgetFormModal: React.FC<BudgetFormModalProps> = ({
                 <div>
                   <label
                     htmlFor="biz-equity-input"
-                    className="block text-[11.5px] font-medium text-[#334155] mb-1"
+                    className="block text-[11.5px] font-medium text-[#334155] dark:text-[#CBD5E1] mb-1"
                   >
                     {da
                       ? `Egenkapital / egen opsparing (${currency})`
@@ -604,14 +604,14 @@ export const BudgetFormModal: React.FC<BudgetFormModalProps> = ({
                     value={equityInput}
                     onChange={(e) => setEquityInput(e.target.value)}
                     placeholder="0"
-                    className="w-full h-8 px-2.5 text-[12.5px] bg-[#FFFFFF] border border-[#CBD5E1] rounded-md text-[#0F172A] tabular placeholder:text-[#94A3B8]"
+                    className="w-full h-8 px-2.5 text-[12.5px] bg-[#FFFFFF] dark:bg-[#111827] border border-[#CBD5E1] dark:border-[#334155] rounded-md text-[#0F172A] dark:text-[#F1F5F9] tabular placeholder:text-[#94A3B8] dark:placeholder:text-[#64748B]"
                   />
                 </div>
 
                 <div>
                   <label
                     htmlFor="biz-grants-input"
-                    className="block text-[11.5px] font-medium text-[#334155] mb-1"
+                    className="block text-[11.5px] font-medium text-[#334155] dark:text-[#CBD5E1] mb-1"
                   >
                     {da
                       ? `Tilskud / investorindskud (${currency}, valgfri)`
@@ -625,18 +625,18 @@ export const BudgetFormModal: React.FC<BudgetFormModalProps> = ({
                     value={grantsOrInvestorInput}
                     onChange={(e) => setGrantsOrInvestorInput(e.target.value)}
                     placeholder="0"
-                    className="w-full h-8 px-2.5 text-[12.5px] bg-[#FFFFFF] border border-[#CBD5E1] rounded-md text-[#0F172A] tabular placeholder:text-[#94A3B8]"
+                    className="w-full h-8 px-2.5 text-[12.5px] bg-[#FFFFFF] dark:bg-[#111827] border border-[#CBD5E1] dark:border-[#334155] rounded-md text-[#0F172A] dark:text-[#F1F5F9] tabular placeholder:text-[#94A3B8] dark:placeholder:text-[#64748B]"
                   />
                 </div>
               </div>
 
               {/* Virksomhedslån i banken + full amortization terms */}
-              <div className="p-2.5 rounded-md bg-[#FFFFFF] border border-[#E2E8F0] flex flex-col gap-2">
+              <div className="p-2.5 rounded-md bg-[#FFFFFF] dark:bg-[#111827] border border-[#E2E8F0] dark:border-[#1E293B] flex flex-col gap-2">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 items-end">
                   <div>
                     <label
                       htmlFor="biz-loan-input"
-                      className="block text-[11.5px] font-medium text-[#334155] mb-1"
+                      className="block text-[11.5px] font-medium text-[#334155] dark:text-[#CBD5E1] mb-1"
                     >
                       {da
                         ? `Virksomhedslån i banken (${currency})`
@@ -650,14 +650,14 @@ export const BudgetFormModal: React.FC<BudgetFormModalProps> = ({
                       value={bankLoanInput}
                       onChange={(e) => setBankLoanInput(e.target.value)}
                       placeholder="0"
-                      className="w-full h-8 px-2.5 text-[12.5px] bg-[#FFFFFF] border border-[#CBD5E1] rounded-md text-[#0F172A] tabular placeholder:text-[#94A3B8]"
+                      className="w-full h-8 px-2.5 text-[12.5px] bg-[#FFFFFF] dark:bg-[#111827] border border-[#CBD5E1] dark:border-[#334155] rounded-md text-[#0F172A] dark:text-[#F1F5F9] tabular placeholder:text-[#94A3B8] dark:placeholder:text-[#64748B]"
                     />
                   </div>
 
                   <div>
                     <label
                       htmlFor="biz-loan-type"
-                      className="block text-[11.5px] font-medium text-[#475569] mb-1"
+                      className="block text-[11.5px] font-medium text-[#475569] dark:text-[#94A3B8] mb-1"
                     >
                       {da ? 'Lånetype' : 'Loan type'}
                     </label>
@@ -667,7 +667,7 @@ export const BudgetFormModal: React.FC<BudgetFormModalProps> = ({
                       onChange={(e) =>
                         setLoanType(e.target.value as LoanAmortizationType)
                       }
-                      className="w-full h-8 px-2 text-[12px] bg-[#FFFFFF] border border-[#CBD5E1] rounded-md text-[#0F172A]"
+                      className="w-full h-8 px-2 text-[12px] bg-[#FFFFFF] dark:bg-[#111827] border border-[#CBD5E1] dark:border-[#334155] rounded-md text-[#0F172A] dark:text-[#F1F5F9]"
                     >
                       <option value="annuity">
                         {da ? 'Annuitet (fast ydelse)' : 'Annuity (fixed payment)'}
@@ -680,11 +680,11 @@ export const BudgetFormModal: React.FC<BudgetFormModalProps> = ({
                 </div>
 
                 {parsedBankLoanDkk > 0 && (
-                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-1.5 border-t border-[#F1F5F9]">
+                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-1.5 border-t border-[#F1F5F9] dark:border-[#1E293B]">
                     <div>
                       <label
                         htmlFor="biz-loan-term"
-                        className="block text-[10.5px] font-medium text-[#64748B] mb-1"
+                        className="block text-[10.5px] font-medium text-[#64748B] dark:text-[#94A3B8] mb-1"
                       >
                         {da ? 'Løbetid (md.)' : 'Term (mo)'}
                       </label>
@@ -696,13 +696,13 @@ export const BudgetFormModal: React.FC<BudgetFormModalProps> = ({
                         step="1"
                         value={loanTermMonthsInput}
                         onChange={(e) => setLoanTermMonthsInput(e.target.value)}
-                        className="w-full h-7 px-2 text-[12px] bg-[#F8FAFC] border border-[#CBD5E1] rounded text-[#0F172A] tabular"
+                        className="w-full h-7 px-2 text-[12px] bg-[#F8FAFC] dark:bg-[#0F172A] border border-[#CBD5E1] dark:border-[#334155] rounded text-[#0F172A] dark:text-[#F1F5F9] tabular"
                       />
                     </div>
                     <div>
                       <label
                         htmlFor="biz-loan-rate"
-                        className="block text-[10.5px] font-medium text-[#64748B] mb-1"
+                        className="block text-[10.5px] font-medium text-[#64748B] dark:text-[#94A3B8] mb-1"
                       >
                         {da ? 'Rente (% p.a.)' : 'Interest (%)'}
                       </label>
@@ -714,13 +714,13 @@ export const BudgetFormModal: React.FC<BudgetFormModalProps> = ({
                         step="0.1"
                         value={loanInterestPctInput}
                         onChange={(e) => setLoanInterestPctInput(e.target.value)}
-                        className="w-full h-7 px-2 text-[12px] bg-[#F8FAFC] border border-[#CBD5E1] rounded text-[#0F172A] tabular"
+                        className="w-full h-7 px-2 text-[12px] bg-[#F8FAFC] dark:bg-[#0F172A] border border-[#CBD5E1] dark:border-[#334155] rounded text-[#0F172A] dark:text-[#F1F5F9] tabular"
                       />
                     </div>
                     <div>
                       <label
                         htmlFor="biz-loan-cadence"
-                        className="block text-[10.5px] font-medium text-[#64748B] mb-1"
+                        className="block text-[10.5px] font-medium text-[#64748B] dark:text-[#94A3B8] mb-1"
                       >
                         {da ? 'Terminsrytme' : 'Cadence'}
                       </label>
@@ -730,7 +730,7 @@ export const BudgetFormModal: React.FC<BudgetFormModalProps> = ({
                         onChange={(e) =>
                           setLoanCadence(e.target.value as LoanRepaymentCadence)
                         }
-                        className="w-full h-7 px-1.5 text-[11.5px] bg-[#F8FAFC] border border-[#CBD5E1] rounded text-[#0F172A]"
+                        className="w-full h-7 px-1.5 text-[11.5px] bg-[#F8FAFC] dark:bg-[#0F172A] border border-[#CBD5E1] dark:border-[#334155] rounded text-[#0F172A] dark:text-[#F1F5F9]"
                       >
                         <option value="monthly">{da ? 'Månedlig' : 'Monthly'}</option>
                         <option value="quarterly">{da ? 'Kvartalsvis' : 'Quarterly'}</option>
@@ -739,7 +739,7 @@ export const BudgetFormModal: React.FC<BudgetFormModalProps> = ({
                     <div>
                       <label
                         htmlFor="biz-loan-grace"
-                        className="block text-[10.5px] font-medium text-[#64748B] mb-1"
+                        className="block text-[10.5px] font-medium text-[#64748B] dark:text-[#94A3B8] mb-1"
                       >
                         {da ? 'Afdragsfri (md.)' : 'Grace (mo)'}
                       </label>
@@ -751,13 +751,13 @@ export const BudgetFormModal: React.FC<BudgetFormModalProps> = ({
                         step="1"
                         value={loanGraceMonthsInput}
                         onChange={(e) => setLoanGraceMonthsInput(e.target.value)}
-                        className="w-full h-7 px-2 text-[12px] bg-[#F8FAFC] border border-[#CBD5E1] rounded text-[#0F172A] tabular"
+                        className="w-full h-7 px-2 text-[12px] bg-[#F8FAFC] dark:bg-[#0F172A] border border-[#CBD5E1] dark:border-[#334155] rounded text-[#0F172A] dark:text-[#F1F5F9] tabular"
                       />
                     </div>
                     <div className="col-span-2 sm:col-span-4">
                       <label
                         htmlFor="biz-loan-fee"
-                        className="block text-[10.5px] font-medium text-[#64748B] mb-1"
+                        className="block text-[10.5px] font-medium text-[#64748B] dark:text-[#94A3B8] mb-1"
                       >
                         {da
                           ? `Stiftelsesomkostning / gebyr (${currency}, valgfri — kobles til Debet)`
@@ -771,16 +771,16 @@ export const BudgetFormModal: React.FC<BudgetFormModalProps> = ({
                         value={loanOriginationFeeInput}
                         onChange={(e) => setLoanOriginationFeeInput(e.target.value)}
                         placeholder="0"
-                        className="w-full h-7 px-2 text-[12px] bg-[#F8FAFC] border border-[#CBD5E1] rounded text-[#0F172A] tabular placeholder:text-[#94A3B8]"
+                        className="w-full h-7 px-2 text-[12px] bg-[#F8FAFC] dark:bg-[#0F172A] border border-[#CBD5E1] dark:border-[#334155] rounded text-[#0F172A] dark:text-[#F1F5F9] tabular placeholder:text-[#94A3B8] dark:placeholder:text-[#64748B]"
                       />
                     </div>
-                    <div className="col-span-2 sm:col-span-4 text-[11px] text-[#334155] flex flex-wrap items-center justify-between gap-1 bg-[#F8FAFC] px-2.5 py-1.5 rounded border border-[#E2E8F0]">
+                    <div className="col-span-2 sm:col-span-4 text-[11px] text-[#334155] dark:text-[#CBD5E1] flex flex-wrap items-center justify-between gap-1 bg-[#F8FAFC] dark:bg-[#0F172A] px-2.5 py-1.5 rounded border border-[#E2E8F0] dark:border-[#1E293B]">
                       <span>
                         {da
                           ? 'Afdrag & Renter synkroniseres til Driftsbudget (0% moms):'
                           : 'Principal & Interest sync to Operating Budget (0% VAT):'}
                       </span>
-                      <span className="font-semibold text-[#0F172A] tabular">
+                      <span className="font-semibold text-[#0F172A] dark:text-[#F1F5F9] tabular">
                         {formatMoney(loanPreviewSchedule.firstPeriodPaymentDkk, currency, {
                           eurRate,
                           decimals: 0,
@@ -789,7 +789,7 @@ export const BudgetFormModal: React.FC<BudgetFormModalProps> = ({
                         {loanType === 'serial' &&
                           loanPreviewSchedule.lastPeriodPaymentDkk <
                             loanPreviewSchedule.firstPeriodPaymentDkk && (
-                            <span className="font-normal text-[#64748B]">
+                            <span className="font-normal text-[#64748B] dark:text-[#94A3B8]">
                               {' → '}
                               {formatMoney(
                                 loanPreviewSchedule.lastPeriodPaymentDkk,
@@ -809,7 +809,7 @@ export const BudgetFormModal: React.FC<BudgetFormModalProps> = ({
                 <div>
                   <label
                     htmlFor="biz-creditline-input"
-                    className="block text-[11.5px] font-medium text-[#334155] mb-1"
+                    className="block text-[11.5px] font-medium text-[#334155] dark:text-[#CBD5E1] mb-1"
                   >
                     {da
                       ? `Kassekredit / aftalt kreditramme (${currency})`
@@ -823,9 +823,9 @@ export const BudgetFormModal: React.FC<BudgetFormModalProps> = ({
                     value={creditLineInput}
                     onChange={(e) => setCreditLineInput(e.target.value)}
                     placeholder="0"
-                    className="w-full h-8 px-2.5 text-[12.5px] bg-[#FFFFFF] border border-[#CBD5E1] rounded-md text-[#0F172A] tabular placeholder:text-[#94A3B8]"
+                    className="w-full h-8 px-2.5 text-[12.5px] bg-[#FFFFFF] dark:bg-[#111827] border border-[#CBD5E1] dark:border-[#334155] rounded-md text-[#0F172A] dark:text-[#F1F5F9] tabular placeholder:text-[#94A3B8] dark:placeholder:text-[#64748B]"
                   />
-                  <div className="text-[10.5px] text-[#64748B] mt-1">
+                  <div className="text-[10.5px] text-[#64748B] dark:text-[#94A3B8] mt-1">
                     {da
                       ? 'Vises som disponibel buffer (ikke egenkapital)'
                       : 'Tracked as available buffer (not equity)'}
@@ -836,7 +836,7 @@ export const BudgetFormModal: React.FC<BudgetFormModalProps> = ({
                   <div className="flex items-center justify-between gap-2 mb-1">
                     <label
                       htmlFor="biz-reserve-input"
-                      className="text-[11.5px] font-medium text-[#334155]"
+                      className="text-[11.5px] font-medium text-[#334155] dark:text-[#CBD5E1]"
                     >
                       {da
                         ? `Likviditetsreserve (${currency}, valgfri)`
@@ -846,7 +846,7 @@ export const BudgetFormModal: React.FC<BudgetFormModalProps> = ({
                       <button
                         type="button"
                         onClick={() => setLiquidityReserveInput(equityInput)}
-                        className="text-[10.5px] font-medium text-[#3A4C86] hover:text-[#0F172A] underline underline-offset-2 whitespace-nowrap"
+                        className="text-[10.5px] font-medium text-[#3A4C86] dark:text-[#93A8E8] hover:text-[#0F172A] dark:hover:text-[#F1F5F9] underline underline-offset-2 whitespace-nowrap"
                       >
                         {da ? '= egenkapital' : '= equity'}
                       </button>
@@ -860,9 +860,9 @@ export const BudgetFormModal: React.FC<BudgetFormModalProps> = ({
                     value={liquidityReserveInput}
                     onChange={(e) => setLiquidityReserveInput(e.target.value)}
                     placeholder="0"
-                    className="w-full h-8 px-2.5 text-[12.5px] bg-[#FFFFFF] border border-[#CBD5E1] rounded-md text-[#0F172A] tabular placeholder:text-[#94A3B8]"
+                    className="w-full h-8 px-2.5 text-[12.5px] bg-[#FFFFFF] dark:bg-[#111827] border border-[#CBD5E1] dark:border-[#334155] rounded-md text-[#0F172A] dark:text-[#F1F5F9] tabular placeholder:text-[#94A3B8] dark:placeholder:text-[#64748B]"
                   />
-                  <div className="text-[10.5px] text-[#64748B] mt-1">
+                  <div className="text-[10.5px] text-[#64748B] dark:text-[#94A3B8] mt-1">
                     {da
                       ? 'Flow til Driftsbudget som Startsaldo (Primo)'
                       : 'Flows to Operating Budget as Opening balance'}
@@ -871,10 +871,10 @@ export const BudgetFormModal: React.FC<BudgetFormModalProps> = ({
               </div>
 
               {totalBusinessFundingDkk > 0 && (
-                <div className="pt-2 border-t border-[#E2E8F0] flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#475569]">
+                <div className="pt-2 border-t border-[#E2E8F0] dark:border-[#1E293B] flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#475569] dark:text-[#94A3B8]">
                   <span>
                     {da ? 'Kontant opstartskapital:' : 'Cash startup capital:'}{' '}
-                    <strong className="font-semibold text-[#0F172A] tabular">
+                    <strong className="font-semibold text-[#0F172A] dark:text-[#F1F5F9] tabular">
                       {formatMoney(totalCashEquityAndLoanDkk, currency, {
                         eurRate,
                         decimals: 0,
@@ -884,7 +884,7 @@ export const BudgetFormModal: React.FC<BudgetFormModalProps> = ({
                       <>
                         {' · '}
                         {da ? 'Kreditbuffer:' : 'Credit buffer:'}{' '}
-                        <strong className="font-semibold text-[#0F172A] tabular">
+                        <strong className="font-semibold text-[#0F172A] dark:text-[#F1F5F9] tabular">
                           {formatMoney(parsedCreditLineDkk, currency, {
                             eurRate,
                             decimals: 0,
@@ -893,7 +893,7 @@ export const BudgetFormModal: React.FC<BudgetFormModalProps> = ({
                       </>
                     )}
                   </span>
-                  <span className="font-semibold text-[#0F172A] tabular whitespace-nowrap">
+                  <span className="font-semibold text-[#0F172A] dark:text-[#F1F5F9] tabular whitespace-nowrap">
                     {da ? 'Samlet finansiering (Kredit):' : 'Total financing (Credit):'}{' '}
                     {formatMoney(totalBusinessFundingDkk, currency, {
                       eurRate,
@@ -907,7 +907,7 @@ export const BudgetFormModal: React.FC<BudgetFormModalProps> = ({
 
           {mode === 'create' && (
             <div>
-              <div className="text-[12px] font-medium text-[#475569] mb-1.5">
+              <div className="text-[12px] font-medium text-[#475569] dark:text-[#94A3B8] mb-1.5">
                 {da ? 'Hvordan vil du starte?' : 'How would you like to start?'}
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -916,19 +916,19 @@ export const BudgetFormModal: React.FC<BudgetFormModalProps> = ({
                   onClick={() => setStartMethod('zero')}
                   className={`p-3 rounded-md border text-left transition-colors ${
                     startMethod === 'zero'
-                      ? 'border-[#172A3A] bg-[#F7F9FB]'
-                      : 'border-[#E2E8F0] bg-[#FFFFFF] hover:border-[#CBD5E1]'
+                      ? 'border-[#172A3A] dark:border-[#94A3B8] bg-[#F7F9FB] dark:bg-[#0F172A]'
+                      : 'border-[#E2E8F0] dark:border-[#1E293B] bg-[#FFFFFF] dark:bg-[#111827] hover:border-[#CBD5E1] dark:hover:border-[#475569]'
                   }`}
                 >
-                  <div className="flex items-center gap-1.5 text-[12.5px] font-semibold text-[#111C28]">
-                    <Layers className="w-3.5 h-3.5 text-[#172A3A]" />
+                  <div className="flex items-center gap-1.5 text-[12.5px] font-semibold text-[#111C28] dark:text-[#F1F5F9]">
+                    <Layers className="w-3.5 h-3.5 text-[#172A3A] dark:text-[#F1F5F9]" />
                     <span>
                       {da
                         ? `Manuel opstart (${formatMoney(0, currency, { eurRate })})`
                         : `Manual setup (${formatMoney(0, currency, { eurRate })})`}
                     </span>
                   </div>
-                  <div className="text-[11px] text-[#64748B] mt-0.5 leading-snug">
+                  <div className="text-[11px] text-[#64748B] dark:text-[#94A3B8] mt-0.5 leading-snug">
                     {da
                       ? 'Start fra nul og vælg mellem trinvis opsætning eller fuldt overblik.'
                       : 'Start from zero and choose guided setup or full workspace.'}
@@ -940,15 +940,15 @@ export const BudgetFormModal: React.FC<BudgetFormModalProps> = ({
                   onClick={() => setStartMethod('csv')}
                   className={`p-3 rounded-md border text-left transition-colors ${
                     startMethod === 'csv'
-                      ? 'border-[#172A3A] bg-[#F7F9FB]'
-                      : 'border-[#E2E8F0] bg-[#FFFFFF] hover:border-[#CBD5E1]'
+                      ? 'border-[#172A3A] dark:border-[#94A3B8] bg-[#F7F9FB] dark:bg-[#0F172A]'
+                      : 'border-[#E2E8F0] dark:border-[#1E293B] bg-[#FFFFFF] dark:bg-[#111827] hover:border-[#CBD5E1] dark:hover:border-[#475569]'
                   }`}
                 >
-                  <div className="flex items-center gap-1.5 text-[12.5px] font-semibold text-[#111C28]">
-                    <FileSpreadsheet className="w-3.5 h-3.5 text-[#157A5B]" />
+                  <div className="flex items-center gap-1.5 text-[12.5px] font-semibold text-[#111C28] dark:text-[#F1F5F9]">
+                    <FileSpreadsheet className="w-3.5 h-3.5 text-[#157A5B] dark:text-[#34D399]" />
                     <span>{da ? 'Importér CSV' : 'Import CSV'}</span>
                   </div>
-                  <div className="text-[11px] text-[#64748B] mt-0.5 leading-snug">
+                  <div className="text-[11px] text-[#64748B] dark:text-[#94A3B8] mt-0.5 leading-snug">
                     {da
                       ? 'Indlæs bankudtog eller 12-mdr. budgetark direkte.'
                       : 'Upload a bank statement or 12-month budget CSV directly.'}
@@ -962,14 +962,14 @@ export const BudgetFormModal: React.FC<BudgetFormModalProps> = ({
             <button
               type="button"
               onClick={onClose}
-              className="h-8 px-3.5 inline-flex items-center gap-1.5 rounded-md border border-[#E2E8F0] text-[12px] font-medium text-[#475569] hover:text-[#0F172A] hover:bg-[#F8FAFC] whitespace-nowrap"
+              className="h-8 px-3.5 inline-flex items-center gap-1.5 rounded-md border border-[#E2E8F0] dark:border-[#1E293B] text-[12px] font-medium text-[#475569] dark:text-[#94A3B8] hover:text-[#0F172A] dark:hover:text-[#F1F5F9] hover:bg-[#F8FAFC] dark:hover:bg-[#1E293B]/70 whitespace-nowrap"
             >
-              <ArrowLeft className="w-3.5 h-3.5 text-[#64748B]" />
+              <ArrowLeft className="w-3.5 h-3.5 text-[#64748B] dark:text-[#94A3B8]" />
               <span>{t(language, 'builderBack')}</span>
             </button>
             <button
               type="submit"
-              className="h-8 px-4 rounded-md bg-[#172A3A] text-[12px] font-medium text-[#FFFFFF] hover:bg-[#223B50]"
+              className="h-8 px-4 rounded-md bg-[#172A3A] dark:bg-[#F1F5F9] dark:text-[#0B1120] text-[12px] font-medium text-[#FFFFFF] hover:bg-[#223B50] dark:hover:bg-[#E2E8F0]"
             >
               {mode === 'create'
                 ? startMethod === 'csv'

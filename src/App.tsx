@@ -165,6 +165,14 @@ import {
   unlockBudgetSessionWithPassword,
   unlockBudgetWithPassword,
 } from './utils/vault';
+import {
+  applyThemeToDocument,
+  loadThemePreference,
+  persistAndApplyTheme,
+  ResolvedTheme,
+  subscribeSystemThemeChange,
+  ThemePreference,
+} from './utils/theme';
 
 const STATUS_CYCLE_PERSONAL: TransactionStatus[] = ['cleared', 'scheduled'];
 const STATUS_CYCLE_BUSINESS: TransactionStatus[] = [
@@ -187,6 +195,12 @@ function uid(prefix: string): string {
 
 export default function App() {
   const [state, setState] = useState<LedgerState>(() => loadLedgerState());
+  const [themePreference, setThemePreference] = useState<ThemePreference>(() =>
+    loadThemePreference()
+  );
+  const [resolvedTheme, setResolvedTheme] = useState<ResolvedTheme>(() =>
+    applyThemeToDocument(loadThemePreference())
+  );
   const [securityConfig, setSecurityConfig] = useState<AppSecurityConfig>(() =>
     loadAppSecurityConfig()
   );
@@ -462,6 +476,23 @@ export default function App() {
         ? 'maybee budget — Lokal-først budget & scenarieplanlægning'
         : 'maybee budget — Local-First Budget & Scenario Workspace';
   }, [state.language]);
+
+  useEffect(() => {
+    setResolvedTheme(applyThemeToDocument(themePreference));
+    if (themePreference !== 'system') return;
+    return subscribeSystemThemeChange(() => {
+      setResolvedTheme(applyThemeToDocument('system'));
+    });
+  }, [themePreference]);
+
+  const handleChangeTheme = (next: ThemePreference) => {
+    setThemePreference(next);
+    setResolvedTheme(persistAndApplyTheme(next));
+  };
+
+  const handleToggleQuickTheme = () => {
+    handleChangeTheme(resolvedTheme === 'dark' ? 'light' : 'dark');
+  };
 
   // Debounced (300ms) local auto-save to localStorage + IndexedDB mirror (always encrypted at rest)
   useEffect(() => {
@@ -3736,7 +3767,7 @@ export default function App() {
       def.id === 'annual-matrix'
         ? 'bg-[#157A5B]'
         : def.id === 'transfer-advisor'
-        ? 'bg-[#172A3A]'
+        ? 'bg-[#172A3A] dark:bg-[#F1F5F9] dark:text-[#0B1120]'
         : def.id === 'savings-goals'
         ? 'bg-[#1A6B62]'
         : def.id === 'cashflow-chart' ||
@@ -3899,7 +3930,7 @@ export default function App() {
               <div
                 role="group"
                 aria-label={da ? 'Visning af budgetmatrix' : 'Budget matrix view'}
-                className="no-print inline-flex items-center p-0.5 bg-[#EDF1F5] border border-[#DFE5EC] rounded text-[11px]"
+                className="no-print inline-flex items-center p-0.5 bg-[#EDF1F5] dark:bg-[#0F172A] border border-[#DFE5EC] dark:border-[#1E293B] rounded text-[11px]"
               >
                 {(
                   [
@@ -3916,8 +3947,8 @@ export default function App() {
                       onClick={() => handleSetMatrixViewMode(opt.id)}
                       className={`px-2.5 py-0.5 rounded font-medium transition-colors whitespace-nowrap shrink-0 ${
                         active
-                          ? 'bg-[#FFFFFF] text-[#111C28] border border-[#C8D1DC]'
-                          : 'text-[#64748B] hover:text-[#111C28] border border-transparent'
+                          ? 'bg-[#FFFFFF] dark:bg-[#111827] text-[#111C28] dark:text-[#F1F5F9] border border-[#C8D1DC] dark:border-[#334155]'
+                          : 'text-[#64748B] dark:text-[#94A3B8] hover:text-[#111C28] dark:hover:text-[#F1F5F9] border border-transparent'
                       }`}
                     >
                       {opt.label}
@@ -4564,7 +4595,7 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="app-screen-shell min-h-screen bg-[#F8FAFC] text-[#0F172A] flex flex-col">
+      <div className="app-screen-shell min-h-screen bg-[#F8FAFC] dark:bg-[#0B1120] text-[#0F172A] dark:text-[#F1F5F9] flex flex-col">
         <TopNav
           activeView={state.activeView}
           language={lang}
@@ -4593,6 +4624,8 @@ export default function App() {
           compactBalanceSummary={compactBalanceSummary}
           onExpandBackToTop={handleExpandBackToTop}
           onChangeLocaleCurrency={handleLocaleCurrencyChange}
+          resolvedTheme={resolvedTheme}
+          onToggleTheme={handleToggleQuickTheme}
         />
 
         <main className="flex-1 w-full max-w-[1440px] mx-auto px-4 sm:px-6 py-6">
@@ -4600,13 +4633,13 @@ export default function App() {
           {toastMessage && (
             <div
               role="status"
-              className="no-print mb-4 px-4 py-2.5 rounded-md bg-[#FFFFFF] border border-[#C8D1DC] text-[12px] text-[#111C28] flex items-center justify-between"
+              className="no-print mb-4 px-4 py-2.5 rounded-md bg-[#FFFFFF] dark:bg-[#111827] border border-[#C8D1DC] dark:border-[#334155] text-[12px] text-[#111C28] dark:text-[#F1F5F9] flex items-center justify-between"
             >
               <span>{toastMessage}</span>
               <button
                 type="button"
                 onClick={() => setToastMessage(null)}
-                className="text-[#64748B] hover:text-[#111C28] text-[11px] font-medium"
+                className="text-[#64748B] dark:text-[#94A3B8] hover:text-[#111C28] dark:hover:text-[#F1F5F9] text-[11px] font-medium"
               >
                 {t(lang, 'dismiss')}
               </button>
@@ -4652,19 +4685,19 @@ export default function App() {
           ) : showGuidedCanvas ? (
             <>
               {isActiveBudgetProtectedSession && (
-                <div className="no-print mb-4 px-4 py-2.5 rounded-lg bg-[#FFFFFF] border border-[#E2E8F0] flex flex-wrap items-center justify-between gap-3">
-                  <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[12px] text-[#0F172A]">
+                <div className="no-print mb-4 px-4 py-2.5 rounded-lg bg-[#FFFFFF] dark:bg-[#111827] border border-[#E2E8F0] dark:border-[#1E293B] flex flex-wrap items-center justify-between gap-3">
+                  <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[12px] text-[#0F172A] dark:text-[#F1F5F9]">
                     <ShieldCheck
                       aria-hidden="true"
-                      className="w-3.5 h-3.5 text-[#157A5B] shrink-0"
+                      className="w-3.5 h-3.5 text-[#157A5B] dark:text-[#34D399] shrink-0"
                     />
                     <span className="font-medium">
                       {da ? 'Låst ved afslutning aktiv' : 'Auto-lock on exit active'}
                     </span>
-                    <span aria-hidden="true" className="text-[#CBD5E1] hidden sm:inline">
+                    <span aria-hidden="true" className="text-[#CBD5E1] dark:text-[#334155] hidden sm:inline">
                       ·
                     </span>
-                    <span className="text-[#64748B] hidden sm:inline">
+                    <span className="text-[#64748B] dark:text-[#94A3B8] hidden sm:inline">
                       {da
                         ? 'Budgettet låses automatisk igen, når du forlader det, skifter fane eller er inaktiv.'
                         : 'Automatically re-locks when you leave, hide the tab, or become inactive.'}
@@ -4673,9 +4706,9 @@ export default function App() {
                   <button
                     type="button"
                     onClick={() => handleLockProtectedBudgetNow(activeWorkspace.id)}
-                    className="h-7 px-2.5 inline-flex items-center gap-1.5 rounded-md border border-[#CBD5E1] bg-[#FFFFFF] text-[11.5px] font-medium text-[#0F172A] hover:bg-[#F8FAFC] transition-colors whitespace-nowrap shrink-0"
+                    className="h-7 px-2.5 inline-flex items-center gap-1.5 rounded-md border border-[#CBD5E1] dark:border-[#334155] bg-[#FFFFFF] dark:bg-[#111827] text-[11.5px] font-medium text-[#0F172A] dark:text-[#F1F5F9] hover:bg-[#F8FAFC] dark:hover:bg-[#1E293B]/70 transition-colors whitespace-nowrap shrink-0"
                   >
-                    <Lock className="w-3 h-3 text-[#475569]" />
+                    <Lock className="w-3 h-3 text-[#475569] dark:text-[#94A3B8]" />
                     <span>{da ? 'Lås nu' : 'Lock now'}</span>
                   </button>
                 </div>
@@ -4747,7 +4780,7 @@ export default function App() {
             <>
               {/* Streamlined Budget Canvas Header */}
               <div
-                className={`no-print bg-[#FFFFFF] border ${activeDomainTheme.border} rounded-lg overflow-hidden mb-5`}
+                className={`no-print bg-[#FFFFFF] dark:bg-[#111827] border ${activeDomainTheme.border} rounded-lg overflow-hidden mb-5`}
               >
                 {/* Row 1: Budget Identity + Complexity Mode */}
                 <div
@@ -4760,11 +4793,11 @@ export default function App() {
                         aria-hidden="true"
                         className={`w-2.5 h-2.5 rounded-[2px] shrink-0 ${activeDomainTheme.swatch}`}
                       />
-                      <h1 className="text-[18px] font-semibold tracking-[-0.02em] text-[#111C28] leading-tight truncate">
+                      <h1 className="text-[18px] font-semibold tracking-[-0.02em] text-[#111C28] dark:text-[#F1F5F9] leading-tight truncate">
                         {activeWorkspace.workspaceName}
                       </h1>
                       {activeWorkspace.isDemo && (
-                        <span className="inline-flex items-center px-1.5 py-0.5 rounded border border-[#CBD5E1] bg-[#F1F5F9] text-[10.5px] font-medium text-[#475569] leading-none shrink-0">
+                        <span className="inline-flex items-center px-1.5 py-0.5 rounded border border-[#CBD5E1] dark:border-[#334155] bg-[#F1F5F9] dark:bg-[#1E293B] text-[10.5px] font-medium text-[#475569] dark:text-[#94A3B8] leading-none shrink-0">
                           Demo
                         </span>
                       )}
@@ -4781,7 +4814,7 @@ export default function App() {
                           }
                           title={t(lang, 'actionRename')}
                           aria-label={t(lang, 'actionRename')}
-                          className="h-7 w-7 inline-flex items-center justify-center rounded-md text-[#64748B] hover:text-[#111C28] hover:bg-[#FFFFFF]/80 transition-colors"
+                          className="h-7 w-7 inline-flex items-center justify-center rounded-md text-[#64748B] dark:text-[#94A3B8] hover:text-[#111C28] dark:hover:text-[#F1F5F9] hover:bg-[#FFFFFF]/80 dark:hover:bg-[#1E293B]/80 transition-colors"
                         >
                           <Pencil className="w-3.5 h-3.5" />
                         </button>
@@ -4791,7 +4824,7 @@ export default function App() {
                           onClick={() => handleDuplicateBudget(activeWorkspace.id)}
                           title={t(lang, 'actionDuplicate')}
                           aria-label={t(lang, 'actionDuplicate')}
-                          className="h-7 w-7 inline-flex items-center justify-center rounded-md text-[#64748B] hover:text-[#111C28] hover:bg-[#FFFFFF]/80 transition-colors"
+                          className="h-7 w-7 inline-flex items-center justify-center rounded-md text-[#64748B] dark:text-[#94A3B8] hover:text-[#111C28] dark:hover:text-[#F1F5F9] hover:bg-[#FFFFFF]/80 dark:hover:bg-[#1E293B]/80 transition-colors"
                         >
                           <Copy className="w-3.5 h-3.5" />
                         </button>
@@ -4801,7 +4834,7 @@ export default function App() {
                           onClick={() => handleArchiveBudget(activeWorkspace.id)}
                           title={da ? 'Arkivér budget' : 'Archive budget'}
                           aria-label={da ? 'Arkivér budget' : 'Archive budget'}
-                          className="h-7 w-7 inline-flex items-center justify-center rounded-md text-[#64748B] hover:text-[#111C28] hover:bg-[#FFFFFF]/80 transition-colors"
+                          className="h-7 w-7 inline-flex items-center justify-center rounded-md text-[#64748B] dark:text-[#94A3B8] hover:text-[#111C28] dark:hover:text-[#F1F5F9] hover:bg-[#FFFFFF]/80 dark:hover:bg-[#1E293B]/80 transition-colors"
                         >
                           <Archive className="w-3.5 h-3.5" />
                         </button>
@@ -4812,17 +4845,17 @@ export default function App() {
                             onClick={() => handleDeleteBudget(activeWorkspace.id)}
                             title={da ? 'Slet demobudget med ét klik' : 'Delete demo budget in one click'}
                             aria-label={da ? 'Slet demo' : 'Delete demo'}
-                            className="h-7 px-2 inline-flex items-center gap-1 rounded-md border border-[#F4C4CE] bg-[#FDF2F4] text-[11px] font-medium text-[#B42840] hover:bg-[#FCE7EB] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B42840]/30 transition-colors whitespace-nowrap"
+                            className="h-7 px-2 inline-flex items-center gap-1 rounded-md border border-[#F4C4CE] dark:border-[#6B1D30] bg-[#FDF2F4] dark:bg-[#3B111C]/55 text-[11px] font-medium text-[#B42840] dark:text-[#FB7185] hover:bg-[#FCE7EB] dark:hover:bg-[#4C1423]/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B42840]/30 dark:focus-visible:ring-[#FB7185]/40 transition-colors whitespace-nowrap"
                           >
                             <Trash2 className="w-3 h-3 shrink-0" />
                             <span>{da ? 'Slet demo' : 'Delete demo'}</span>
                           </button>
                         ) : confirmDeleteActive ? (
-                          <div className="inline-flex items-center gap-1.5 h-7 px-2 rounded-md border border-[#F4C4CE] bg-[#FDF2F4] text-[11px]">
+                          <div className="inline-flex items-center gap-1.5 h-7 px-2 rounded-md border border-[#F4C4CE] dark:border-[#6B1D30] bg-[#FDF2F4] dark:bg-[#3B111C]/55 text-[11px]">
                             <button
                               type="button"
                               onClick={() => handleDeleteBudget(activeWorkspace.id)}
-                              className="font-medium text-[#B42840] hover:underline"
+                              className="font-medium text-[#B42840] dark:text-[#FB7185] hover:underline"
                             >
                               {t(lang, 'confirm')}
                             </button>
@@ -4830,7 +4863,7 @@ export default function App() {
                             <button
                               type="button"
                               onClick={() => setConfirmDeleteActive(false)}
-                              className="text-[#475569] hover:text-[#111C28]"
+                              className="text-[#475569] dark:text-[#94A3B8] hover:text-[#111C28] dark:hover:text-[#F1F5F9]"
                             >
                               {t(lang, 'cancel')}
                             </button>
@@ -4841,7 +4874,7 @@ export default function App() {
                             onClick={() => setConfirmDeleteActive(true)}
                             title={t(lang, 'actionDelete')}
                             aria-label={t(lang, 'actionDelete')}
-                            className="h-7 w-7 inline-flex items-center justify-center rounded-md text-[#64748B] hover:text-[#B42840] hover:bg-[#FDF2F4] transition-colors"
+                            className="h-7 w-7 inline-flex items-center justify-center rounded-md text-[#64748B] dark:text-[#94A3B8] hover:text-[#B42840] dark:hover:text-[#FDA4AF] hover:bg-[#FDF2F4] dark:hover:bg-[#4C1423]/70 transition-colors"
                           >
                             <Trash2 className="w-3.5 h-3.5" />
                           </button>
@@ -4849,7 +4882,7 @@ export default function App() {
                       </div>
                     </div>
 
-                    <div className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[12px] text-[#5F6F80]">
+                    <div className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[12px] text-[#5F6F80] dark:text-[#94A3B8]">
                       <span>{activeWorkspace.entitySubtitle}</span>
                       <span aria-hidden="true">·</span>
                       <span className="tabular">
@@ -4872,9 +4905,9 @@ export default function App() {
 
                     {activeWorkspace.domain === 'business' && (
                       <div className="flex flex-wrap items-center gap-2.5">
-                        <span className="text-[11.5px] text-[#64748B] whitespace-nowrap hidden sm:inline">
+                        <span className="text-[11.5px] text-[#64748B] dark:text-[#94A3B8] whitespace-nowrap hidden sm:inline">
                           {da ? 'Aktiv visning:' : 'Active view:'}{' '}
-                          <strong className="font-semibold text-[#0F172A]">
+                          <strong className="font-semibold text-[#0F172A] dark:text-[#F1F5F9]">
                             {getBusinessSubTypeLabel(
                               activeWorkspace.businessSubType ?? 'operating',
                               lang
@@ -4884,7 +4917,7 @@ export default function App() {
                         <div
                           role="group"
                           aria-label={da ? 'Virksomhedsbudget-type' : 'Business budget view'}
-                          className="inline-flex items-center gap-1 p-1 bg-[#F8FAFC] border border-[#CBD5E1] rounded-lg text-[12px]"
+                          className="inline-flex items-center gap-1 p-1 bg-[#F8FAFC] dark:bg-[#0F172A] border border-[#CBD5E1] dark:border-[#334155] rounded-lg text-[12px]"
                         >
                           {(['operating', 'startup'] as const).map((sub) => {
                             const active =
@@ -4897,14 +4930,14 @@ export default function App() {
                                 onClick={() => handleSwitchBusinessSubType(sub)}
                                 className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-md font-medium transition-colors whitespace-nowrap ${
                                   active
-                                    ? 'bg-[#0F172A] text-[#FFFFFF] shadow-sm ring-1 ring-[#0F172A]/20'
-                                    : 'bg-[#F8FAFC] text-[#475569] hover:bg-[#E2E8F0]/70 hover:text-[#0F172A]'
+                                    ? 'bg-[#0F172A] dark:bg-[#F1F5F9] dark:text-[#0B1120] text-[#FFFFFF] shadow-sm ring-1 ring-[#0F172A]/20 dark:ring-[#F1F5F9]/25'
+                                    : 'bg-[#F8FAFC] dark:bg-[#0F172A] text-[#475569] dark:text-[#94A3B8] hover:bg-[#E2E8F0]/70 dark:hover:bg-[#334155]/70 hover:text-[#0F172A] dark:hover:text-[#F1F5F9]'
                                 }`}
                               >
                                 {active && (
                                   <span
                                     aria-hidden="true"
-                                    className="w-1.5 h-1.5 rounded-[1.5px] bg-[#FFFFFF] shrink-0"
+                                    className="w-1.5 h-1.5 rounded-[1.5px] bg-[#FFFFFF] dark:bg-[#111827] shrink-0"
                                   />
                                 )}
                                 <span>{getBusinessSubTypeLabel(sub, lang)}</span>
@@ -4921,17 +4954,17 @@ export default function App() {
                 <div className="px-4 sm:px-5 py-2.5 flex flex-wrap items-center justify-between gap-3">
                   <div className="flex flex-wrap items-center gap-x-2 gap-y-1 min-w-0">
                     {saveStatus === 'saving' ? (
-                      <span className="text-[11.5px] text-[#64748B] whitespace-nowrap">
+                      <span className="text-[11.5px] text-[#64748B] dark:text-[#94A3B8] whitespace-nowrap">
                         {da ? 'Gemmer automatisk...' : 'Auto-saving...'}
                       </span>
                     ) : (
                       <span
-                        className="inline-flex items-center gap-1.5 text-[11.5px] text-[#475569] tabular whitespace-nowrap"
+                        className="inline-flex items-center gap-1.5 text-[11.5px] text-[#475569] dark:text-[#94A3B8] tabular whitespace-nowrap"
                         title={state.lastSavedAt}
                       >
                         <Check
                           aria-hidden="true"
-                          className="w-3.5 h-3.5 text-[#157A5B] shrink-0"
+                          className="w-3.5 h-3.5 text-[#157A5B] dark:text-[#34D399] shrink-0"
                         />
                         <span>
                           {justSaved
@@ -4945,21 +4978,21 @@ export default function App() {
                       </span>
                     )}
 
-                    <span aria-hidden="true" className="text-[#CBD5E1] text-[11px]">
+                    <span aria-hidden="true" className="text-[#CBD5E1] dark:text-[#334155] text-[11px]">
                       ·
                     </span>
 
                     <button
                       type="button"
                       onClick={handleManualSave}
-                      className="text-[11.5px] font-medium text-[#526273] hover:text-[#111C28] underline-offset-2 hover:underline transition-colors whitespace-nowrap"
+                      className="text-[11.5px] font-medium text-[#526273] dark:text-[#94A3B8] hover:text-[#111C28] dark:hover:text-[#F1F5F9] underline-offset-2 hover:underline transition-colors whitespace-nowrap"
                     >
                       {da ? 'Gem nu' : 'Save now'}
                     </button>
 
                     {!isStartupSubView && (
                       <>
-                        <span aria-hidden="true" className="text-[#CBD5E1] text-[11px]">
+                        <span aria-hidden="true" className="text-[#CBD5E1] dark:text-[#334155] text-[11px]">
                           ·
                         </span>
                         <button
@@ -4968,25 +5001,25 @@ export default function App() {
                             setGuidedReturnTarget('full');
                             handleSetBuilderMode('guided', 1);
                           }}
-                          className="inline-flex items-center gap-1 text-[11.5px] font-medium text-[#526273] hover:text-[#111C28] underline-offset-2 hover:underline transition-colors whitespace-nowrap"
+                          className="inline-flex items-center gap-1 text-[11.5px] font-medium text-[#526273] dark:text-[#94A3B8] hover:text-[#111C28] dark:hover:text-[#F1F5F9] underline-offset-2 hover:underline transition-colors whitespace-nowrap"
                         >
-                          <Layers className="w-3 h-3 text-[#157A5B] shrink-0" />
+                          <Layers className="w-3 h-3 text-[#157A5B] dark:text-[#34D399] shrink-0" />
                           <span>{t(lang, 'guidedModeBtn')}</span>
                         </button>
                       </>
                     )}
 
-                    <span aria-hidden="true" className="text-[#CBD5E1] text-[11px]">
+                    <span aria-hidden="true" className="text-[#CBD5E1] dark:text-[#334155] text-[11px]">
                       ·
                     </span>
                     <button
                       type="button"
                       onClick={() => setHelpOpen(true)}
-                      className="inline-flex items-center gap-1 text-[11.5px] font-medium text-[#526273] hover:text-[#111C28] underline-offset-2 hover:underline transition-colors whitespace-nowrap"
+                      className="inline-flex items-center gap-1 text-[11.5px] font-medium text-[#526273] dark:text-[#94A3B8] hover:text-[#111C28] dark:hover:text-[#F1F5F9] underline-offset-2 hover:underline transition-colors whitespace-nowrap"
                     >
                       <HelpCircle
                         aria-hidden="true"
-                        className="w-3 h-3 text-[#64748B] shrink-0"
+                        className="w-3 h-3 text-[#64748B] dark:text-[#94A3B8] shrink-0"
                       />
                       <span>{da ? 'Hjælp' : 'Help'}</span>
                     </button>
@@ -4998,9 +5031,9 @@ export default function App() {
                       onClick={() =>
                         setExportModal({ open: true, budgetId: activeWorkspace.id })
                       }
-                      className="h-8 px-3 inline-flex items-center gap-1.5 rounded-md border border-[#CBD5E1] bg-[#F8FAFC] text-[12px] font-medium text-[#0F172A] hover:bg-[#E2E8F0] hover:border-[#94A3B8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F172A]/25 focus-visible:ring-offset-1 whitespace-nowrap"
+                      className="h-8 px-3 inline-flex items-center gap-1.5 rounded-md border border-[#CBD5E1] dark:border-[#334155] bg-[#F8FAFC] dark:bg-[#0F172A] text-[12px] font-medium text-[#0F172A] dark:text-[#F1F5F9] hover:bg-[#E2E8F0] dark:hover:bg-[#334155] hover:border-[#94A3B8] dark:hover:border-[#475569] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F172A]/25 dark:focus-visible:ring-[#93A8E8]/40 focus-visible:ring-offset-1 whitespace-nowrap"
                     >
-                      <FileDown className="w-3.5 h-3.5 text-[#334155] shrink-0" />
+                      <FileDown className="w-3.5 h-3.5 text-[#334155] dark:text-[#CBD5E1] shrink-0" />
                       <span>{t(lang, 'printPdf')}</span>
                     </button>
 
@@ -5010,26 +5043,26 @@ export default function App() {
                         flushPendingSave();
                         setVaultOpen(true);
                       }}
-                      className="h-8 px-3 inline-flex items-center gap-1.5 rounded-md border border-[#CBD5E1] bg-[#F8FAFC] text-[12px] font-medium text-[#0F172A] hover:bg-[#E2E8F0] hover:border-[#94A3B8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F172A]/25 focus-visible:ring-offset-1 whitespace-nowrap"
+                      className="h-8 px-3 inline-flex items-center gap-1.5 rounded-md border border-[#CBD5E1] dark:border-[#334155] bg-[#F8FAFC] dark:bg-[#0F172A] text-[12px] font-medium text-[#0F172A] dark:text-[#F1F5F9] hover:bg-[#E2E8F0] dark:hover:bg-[#334155] hover:border-[#94A3B8] dark:hover:border-[#475569] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F172A]/25 dark:focus-visible:ring-[#93A8E8]/40 focus-visible:ring-offset-1 whitespace-nowrap"
                     >
-                      <HardDrive className="w-3.5 h-3.5 text-[#334155] shrink-0" />
+                      <HardDrive className="w-3.5 h-3.5 text-[#334155] dark:text-[#CBD5E1] shrink-0" />
                       <span>{t(lang, 'dataBackup')}</span>
                     </button>
 
                     <span
                       aria-hidden="true"
-                      className="hidden sm:block h-4 w-px bg-[#CBD5E1] mx-0.5"
+                      className="hidden sm:block h-4 w-px bg-[#CBD5E1] dark:bg-[#334155] mx-0.5"
                     />
 
                     <button
                       type="button"
                       onClick={() => setAddModuleOpen(true)}
                       title={t(lang, 'dragHint')}
-                      className="h-8 px-3.5 inline-flex items-center gap-1.5 rounded-md border border-[#0F172A] bg-[#0F172A] text-[12px] font-medium text-[#FFFFFF] hover:bg-[#1E293B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F172A]/35 focus-visible:ring-offset-1 whitespace-nowrap shrink-0"
+                      className="h-8 px-3.5 inline-flex items-center gap-1.5 rounded-md border border-[#0F172A] dark:border-[#94A3B8] bg-[#0F172A] dark:bg-[#F1F5F9] dark:text-[#0B1120] text-[12px] font-medium text-[#FFFFFF] hover:bg-[#1E293B] dark:hover:bg-[#E2E8F0] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F172A]/35 dark:focus-visible:ring-[#93A8E8]/40 focus-visible:ring-offset-1 whitespace-nowrap shrink-0"
                     >
                       <Blocks className="w-3.5 h-3.5 shrink-0" />
                       <span>{t(lang, 'addModule')}</span>
-                      <span className="tabular text-[#CBD5E1] font-normal">
+                      <span className="tabular text-[#CBD5E1] dark:text-[#334155] font-normal">
                         · {activeWorkspace.activeModules.length}
                       </span>
                     </button>
@@ -5038,22 +5071,22 @@ export default function App() {
 
                 {/* Protected Budget Session Status Bar (only shown for password-protected budgets) */}
                 {isActiveBudgetProtectedSession && (
-                  <div className="px-4 sm:px-5 py-2 bg-[#F8FAFC] border-t border-[#E2E8F0] flex flex-wrap items-center justify-between gap-2.5">
-                    <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11.5px] text-[#0F172A] min-w-0">
+                  <div className="px-4 sm:px-5 py-2 bg-[#F8FAFC] dark:bg-[#0F172A] border-t border-[#E2E8F0] dark:border-[#1E293B] flex flex-wrap items-center justify-between gap-2.5">
+                    <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11.5px] text-[#0F172A] dark:text-[#F1F5F9] min-w-0">
                       <ShieldCheck
                         aria-hidden="true"
-                        className="w-3.5 h-3.5 text-[#157A5B] shrink-0"
+                        className="w-3.5 h-3.5 text-[#157A5B] dark:text-[#34D399] shrink-0"
                       />
                       <span className="font-medium whitespace-nowrap">
                         {da ? 'Låst ved afslutning aktiv' : 'Auto-lock on exit active'}
                       </span>
                       <span
                         aria-hidden="true"
-                        className="text-[#CBD5E1] hidden md:inline"
+                        className="text-[#CBD5E1] dark:text-[#334155] hidden md:inline"
                       >
                         ·
                       </span>
-                      <span className="text-[#64748B] hidden md:inline">
+                      <span className="text-[#64748B] dark:text-[#94A3B8] hidden md:inline">
                         {da
                           ? 'Låses automatisk igen når du forlader budgettet, skifter fane eller er inaktiv.'
                           : 'Automatically re-locks when you leave the budget, hide the tab, or become inactive.'}
@@ -5065,9 +5098,9 @@ export default function App() {
                       onClick={() =>
                         handleLockProtectedBudgetNow(activeWorkspace.id)
                       }
-                      className="h-7 px-2.5 inline-flex items-center gap-1.5 rounded-md border border-[#CBD5E1] bg-[#FFFFFF] text-[11.5px] font-medium text-[#0F172A] hover:bg-[#F1F5F9] transition-colors whitespace-nowrap shrink-0"
+                      className="h-7 px-2.5 inline-flex items-center gap-1.5 rounded-md border border-[#CBD5E1] dark:border-[#334155] bg-[#FFFFFF] dark:bg-[#111827] text-[11.5px] font-medium text-[#0F172A] dark:text-[#F1F5F9] hover:bg-[#F1F5F9] dark:hover:bg-[#1E293B] transition-colors whitespace-nowrap shrink-0"
                     >
-                      <Lock className="w-3 h-3 text-[#475569] shrink-0" />
+                      <Lock className="w-3 h-3 text-[#475569] dark:text-[#94A3B8] shrink-0" />
                       <span>{da ? 'Lås nu' : 'Lock now'}</span>
                     </button>
                   </div>
@@ -5144,13 +5177,13 @@ export default function App() {
 
                       <div className="print-canvas grid grid-cols-12 grid-flow-dense gap-5 items-start">
                         {moduleWorkspaceModules.length === 0 ? (
-                          <div className="col-span-12 bg-[#FFFFFF] border border-[#E2E8F0] rounded-lg px-6 py-12 text-center">
-                            <h2 className="text-[15px] font-semibold text-[#0F172A]">
+                          <div className="col-span-12 bg-[#FFFFFF] dark:bg-[#111827] border border-[#E2E8F0] dark:border-[#1E293B] rounded-lg px-6 py-12 text-center">
+                            <h2 className="text-[15px] font-semibold text-[#0F172A] dark:text-[#F1F5F9]">
                               {da
                                 ? 'Ingen aktive moduler i Modul-workspace'
                                 : 'No active modules in Module Workspace'}
                             </h2>
-                            <p className="text-[13px] text-[#64748B] mt-1 max-w-md mx-auto">
+                            <p className="text-[13px] text-[#64748B] dark:text-[#94A3B8] mt-1 max-w-md mx-auto">
                               {da
                                 ? 'Vælg en forudindstilling for at aktivere synkroniserede budgetmoduler, eller tilføj dem enkeltvis.'
                                 : 'Pick a preset to activate synced budget modules, or add them one by one.'}
@@ -5163,7 +5196,7 @@ export default function App() {
                                   key={preset.id}
                                   type="button"
                                   onClick={() => handleApplyModuleWorkspacePreset(preset)}
-                                  className="h-9 px-3.5 inline-flex items-center gap-1.5 rounded-md border border-[#E2E8F0] bg-[#FFFFFF] text-[12px] font-medium text-[#0F172A] hover:bg-[#F8FAFC] hover:border-[#CBD5E1] transition-colors"
+                                  className="h-9 px-3.5 inline-flex items-center gap-1.5 rounded-md border border-[#E2E8F0] dark:border-[#1E293B] bg-[#FFFFFF] dark:bg-[#111827] text-[12px] font-medium text-[#0F172A] dark:text-[#F1F5F9] hover:bg-[#F8FAFC] dark:hover:bg-[#1E293B]/70 hover:border-[#CBD5E1] dark:hover:border-[#475569] transition-colors"
                                 >
                                   <span>{da ? preset.labelDa : preset.labelEn}</span>
                                 </button>
@@ -5171,7 +5204,7 @@ export default function App() {
                               <button
                                 type="button"
                                 onClick={() => setAddModuleOpen(true)}
-                                className="h-9 px-4 inline-flex items-center gap-1.5 rounded-md bg-[#0F172A] text-[12px] font-medium text-[#FFFFFF] hover:bg-[#1E293B] transition-colors"
+                                className="h-9 px-4 inline-flex items-center gap-1.5 rounded-md bg-[#0F172A] dark:bg-[#F1F5F9] dark:text-[#0B1120] text-[12px] font-medium text-[#FFFFFF] hover:bg-[#1E293B] dark:hover:bg-[#E2E8F0] transition-colors"
                               >
                                 <Blocks className="w-3.5 h-3.5" />
                                 <span>{t(lang, 'addModule')}</span>
@@ -5195,8 +5228,8 @@ export default function App() {
                                 onDrop={handleDropOnEndZone}
                                 className={`no-print col-span-12 h-16 rounded-lg border-2 border-dashed flex items-center justify-center text-[12px] font-medium transition-colors ${
                                   overEndZone
-                                    ? 'border-[#0F172A] bg-[#F1F5F9] text-[#0F172A]'
-                                    : 'border-[#CBD5E1] bg-[#FFFFFF] text-[#64748B]'
+                                    ? 'border-[#0F172A] dark:border-[#94A3B8] bg-[#F1F5F9] dark:bg-[#1E293B] text-[#0F172A] dark:text-[#F1F5F9]'
+                                    : 'border-[#CBD5E1] dark:border-[#334155] bg-[#FFFFFF] dark:bg-[#111827] text-[#64748B] dark:text-[#94A3B8]'
                                 }`}
                               >
                                 {da
@@ -5207,9 +5240,9 @@ export default function App() {
                               <button
                                 type="button"
                                 onClick={() => setAddModuleOpen(true)}
-                                className="no-print col-span-12 py-3.5 px-4 rounded-lg border border-dashed border-[#CBD5E1] bg-[#F8FAFC] hover:bg-[#FFFFFF] hover:border-[#94A3B8] text-[12px] font-medium text-[#475569] hover:text-[#0F172A] flex items-center justify-center gap-2 transition-colors"
+                                className="no-print col-span-12 py-3.5 px-4 rounded-lg border border-dashed border-[#CBD5E1] dark:border-[#334155] bg-[#F8FAFC] dark:bg-[#0F172A] hover:bg-[#FFFFFF] dark:hover:bg-[#1E293B] hover:border-[#94A3B8] dark:hover:border-[#475569] text-[12px] font-medium text-[#475569] dark:text-[#94A3B8] hover:text-[#0F172A] dark:hover:text-[#F1F5F9] flex items-center justify-center gap-2 transition-colors"
                               >
-                                <Plus className="w-3.5 h-3.5 text-[#0F172A]" />
+                                <Plus className="w-3.5 h-3.5 text-[#0F172A] dark:text-[#F1F5F9]" />
                                 <span>
                                   {da
                                     ? 'Tilføj eller tilpas budgetmoduler'
@@ -5231,13 +5264,13 @@ export default function App() {
                       className="print-canvas grid grid-cols-12 grid-flow-dense gap-5 items-start"
                     >
                       {matrixViewModules.length === 0 ? (
-                        <div className="col-span-12 bg-[#FFFFFF] border border-[#E2E8F0] rounded-lg px-6 py-14 text-center">
-                          <h2 className="text-[15px] font-semibold text-[#0F172A]">
+                        <div className="col-span-12 bg-[#FFFFFF] dark:bg-[#111827] border border-[#E2E8F0] dark:border-[#1E293B] rounded-lg px-6 py-14 text-center">
+                          <h2 className="text-[15px] font-semibold text-[#0F172A] dark:text-[#F1F5F9]">
                             {da
                               ? '12-måneders matricen er skjult i dette budget'
                               : 'The 12-month matrix is hidden in this budget'}
                           </h2>
-                          <p className="text-[13px] text-[#64748B] mt-1 max-w-md mx-auto">
+                          <p className="text-[13px] text-[#64748B] dark:text-[#94A3B8] mt-1 max-w-md mx-auto">
                             {da
                               ? `Åbn Budgetmoduler for at aktivere 12-Måneders Budgetmatrix eller Saldooverførsel i ${activeWorkspace.workspaceName}.`
                               : `Open Budget Modules to enable the 12-Month Budget Matrix or Balance Advisor in ${activeWorkspace.workspaceName}.`}
@@ -5245,7 +5278,7 @@ export default function App() {
                           <button
                             type="button"
                             onClick={() => setAddModuleOpen(true)}
-                            className="mt-4 h-9 px-4 inline-flex items-center gap-1.5 rounded-md bg-[#172A3A] text-[12px] font-medium text-[#FFFFFF] hover:bg-[#223B50]"
+                            className="mt-4 h-9 px-4 inline-flex items-center gap-1.5 rounded-md bg-[#172A3A] dark:bg-[#F1F5F9] dark:text-[#0B1120] text-[12px] font-medium text-[#FFFFFF] hover:bg-[#223B50] dark:hover:bg-[#E2E8F0]"
                           >
                             <Blocks className="w-3.5 h-3.5" />
                             <span>{t(lang, 'addModule')}</span>
@@ -5268,8 +5301,8 @@ export default function App() {
                               onDrop={handleDropOnEndZone}
                               className={`no-print col-span-12 h-16 rounded-lg border-2 border-dashed flex items-center justify-center text-[12px] font-medium transition-colors ${
                                 overEndZone
-                                  ? 'border-[#0F172A] bg-[#F1F5F9] text-[#0F172A]'
-                                  : 'border-[#CBD5E1] bg-[#FFFFFF] text-[#64748B]'
+                                  ? 'border-[#0F172A] dark:border-[#94A3B8] bg-[#F1F5F9] dark:bg-[#1E293B] text-[#0F172A] dark:text-[#F1F5F9]'
+                                  : 'border-[#CBD5E1] dark:border-[#334155] bg-[#FFFFFF] dark:bg-[#111827] text-[#64748B] dark:text-[#94A3B8]'
                               }`}
                             >
                               {da
@@ -5277,11 +5310,11 @@ export default function App() {
                                 : 'Drop budget module here to place at bottom'}
                             </div>
                           ) : (
-                            <div className="no-print col-span-12 px-4 sm:px-5 py-3 rounded-lg border border-[#E2E8F0] bg-[#FFFFFF] flex flex-wrap items-center justify-between gap-3">
-                              <div className="flex items-center gap-2 text-[12px] text-[#475569] min-w-0">
+                            <div className="no-print col-span-12 px-4 sm:px-5 py-3 rounded-lg border border-[#E2E8F0] dark:border-[#1E293B] bg-[#FFFFFF] dark:bg-[#111827] flex flex-wrap items-center justify-between gap-3">
+                              <div className="flex items-center gap-2 text-[12px] text-[#475569] dark:text-[#94A3B8] min-w-0">
                                 <LayoutGrid
                                   aria-hidden="true"
-                                  className="w-4 h-4 text-[#64748B] shrink-0"
+                                  className="w-4 h-4 text-[#64748B] dark:text-[#94A3B8] shrink-0"
                                 />
                                 <span className="truncate">
                                   {extraModulesOutsideMatrixCount > 0
@@ -5296,12 +5329,12 @@ export default function App() {
                               <button
                                 type="button"
                                 onClick={() => handleChangeWorkspaceCanvasView('modules')}
-                                className="h-8 px-3 inline-flex items-center gap-1.5 rounded-md border border-[#CBD5E1] bg-[#F1F5F9] text-[12px] font-medium text-[#0F172A] hover:bg-[#E2E8F0] hover:border-[#94A3B8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F172A]/25 focus-visible:ring-offset-1 whitespace-nowrap shrink-0"
+                                className="h-8 px-3 inline-flex items-center gap-1.5 rounded-md border border-[#CBD5E1] dark:border-[#334155] bg-[#F1F5F9] dark:bg-[#1E293B] text-[12px] font-medium text-[#0F172A] dark:text-[#F1F5F9] hover:bg-[#E2E8F0] dark:hover:bg-[#334155] hover:border-[#94A3B8] dark:hover:border-[#475569] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F172A]/25 dark:focus-visible:ring-[#93A8E8]/40 focus-visible:ring-offset-1 whitespace-nowrap shrink-0"
                               >
                                 <span>
                                   {da ? 'Åbn Budgetmoduler' : 'Open Budget Modules'}
                                 </span>
-                                <ArrowRight className="w-3.5 h-3.5 text-[#334155] shrink-0" />
+                                <ArrowRight className="w-3.5 h-3.5 text-[#334155] dark:text-[#CBD5E1] shrink-0" />
                               </button>
                             </div>
                           )}
@@ -5317,35 +5350,35 @@ export default function App() {
         </main>
 
         {/* Quiet Local Footer */}
-        <footer className="no-print mt-auto border-t border-[#E2E8F0] bg-[#F8FAFC]">
-          <div className="max-w-[1440px] mx-auto px-4 sm:px-6 py-3 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-x-6 gap-y-1.5 text-[11px] leading-relaxed text-[#64748B]">
+        <footer className="no-print mt-auto border-t border-[#E2E8F0] dark:border-[#1E293B] bg-[#F8FAFC] dark:bg-[#0F172A]">
+          <div className="max-w-[1440px] mx-auto px-4 sm:px-6 py-3 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-x-6 gap-y-1.5 text-[11px] leading-relaxed text-[#64748B] dark:text-[#94A3B8]">
             <p className="m-0">{t(lang, 'footerDisclaimer')}</p>
             <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 tabular shrink-0 lg:justify-end">
               <span>
                 {t(lang, 'footerRate')}: 1 EUR = {state.eurRate.toFixed(2)} DKK ·{' '}
                 {t(lang, 'footerAutoSaved')}
               </span>
-              <span aria-hidden="true" className="text-[#CBD5E1]">
+              <span aria-hidden="true" className="text-[#CBD5E1] dark:text-[#334155]">
                 ·
               </span>
               <button
                 type="button"
                 onClick={() => setHelpOpen(true)}
-                className="inline-flex items-center gap-1 font-medium text-[#475569] hover:text-[#0F172A] underline-offset-2 hover:underline transition-colors whitespace-nowrap"
+                className="inline-flex items-center gap-1 font-medium text-[#475569] dark:text-[#94A3B8] hover:text-[#0F172A] dark:hover:text-[#F1F5F9] underline-offset-2 hover:underline transition-colors whitespace-nowrap"
               >
                 <HelpCircle
                   aria-hidden="true"
-                  className="w-3 h-3 text-[#64748B] shrink-0"
+                  className="w-3 h-3 text-[#64748B] dark:text-[#94A3B8] shrink-0"
                 />
                 <span>{da ? 'Hjælp' : 'Help'}</span>
               </button>
-              <span aria-hidden="true" className="text-[#CBD5E1]">
+              <span aria-hidden="true" className="text-[#CBD5E1] dark:text-[#334155]">
                 ·
               </span>
               <span
                 title={BUILD_TIMESTAMP ? `Build: ${BUILD_TIMESTAMP}` : BUILD_LABEL}
                 data-build-version={BUILD_LABEL}
-                className="text-[#94A3B8] select-all"
+                className="text-[#94A3B8] dark:text-[#64748B] select-all"
               >
                 {BUILD_LABEL}
               </span>
@@ -5451,6 +5484,9 @@ export default function App() {
           onClose={() => setSettingsOpen(false)}
           onChangeLanguage={handleLanguageChange}
           onChangeCurrency={handleCurrencyChange}
+          themePreference={themePreference}
+          resolvedTheme={resolvedTheme}
+          onChangeTheme={handleChangeTheme}
           onChangeExperienceLevel={handleChangeExperienceLevel}
           onToggleBusinessMode={handleToggleBusinessMode}
           onOpenSecurityAction={(action) => setSecurityModalAction(action)}

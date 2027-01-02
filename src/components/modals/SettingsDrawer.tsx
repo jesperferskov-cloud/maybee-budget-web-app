@@ -14,12 +14,15 @@ import {
   HelpCircle,
   KeyRound,
   Lock,
+  Monitor,
+  Moon,
   RefreshCw,
   Settings,
   Shield,
   ShieldCheck,
   ShieldOff,
   Smartphone,
+  Sun,
   Unlock,
   X,
 } from 'lucide-react';
@@ -36,6 +39,7 @@ import {
 import { BUILD_LABEL, BUILD_TIMESTAMP } from '../../utils/buildInfo';
 import { DOMAIN_THEME } from '../../utils/domainTheme';
 import { getModeLabel } from '../../utils/i18n';
+import { ResolvedTheme, ThemePreference } from '../../utils/theme';
 import { isBudgetLocked } from '../../utils/vault';
 import { SecurityModalAction } from './SecuritySetupModal';
 import { HelpSettingsSectionTarget } from './HelpCenterDrawer';
@@ -63,6 +67,9 @@ interface SettingsDrawerProps {
   onClose: () => void;
   onChangeLanguage: (lang: LanguageCode) => void;
   onChangeCurrency: (currency: CurrencyCode) => void;
+  themePreference?: ThemePreference;
+  resolvedTheme?: ResolvedTheme;
+  onChangeTheme?: (pref: ThemePreference) => void;
   onChangeExperienceLevel: (level: ExperienceLevel) => void;
   onToggleBusinessMode: (enabled: boolean) => void;
   onOpenSecurityAction: (action: SecurityModalAction) => void;
@@ -101,6 +108,9 @@ export const SettingsDrawer: React.FC<SettingsDrawerProps> = ({
   onClose,
   onChangeLanguage,
   onChangeCurrency,
+  themePreference = 'system',
+  resolvedTheme = 'light',
+  onChangeTheme,
   onChangeExperienceLevel,
   onToggleBusinessMode,
   onOpenSecurityAction,
@@ -213,7 +223,7 @@ export const SettingsDrawer: React.FC<SettingsDrawerProps> = ({
             exit={{ opacity: 0 }}
             transition={{ duration: 0.16 }}
             onClick={onClose}
-            className="fixed inset-0 bg-[#0F172A]/30"
+            className="fixed inset-0 bg-[#0F172A]/30 dark:bg-black/55"
           />
 
           <motion.aside
@@ -221,21 +231,21 @@ export const SettingsDrawer: React.FC<SettingsDrawerProps> = ({
             animate={{ x: 0 }}
             exit={{ x: '100%' }}
             transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-            className="relative z-10 w-full max-w-[440px] bg-[#FFFFFF] border-l border-[#E2E8F0] h-full flex flex-col"
+            className="relative z-10 w-full max-w-[440px] bg-[#FFFFFF] dark:bg-[#111827] border-l border-[#E2E8F0] dark:border-[#1E293B] h-full flex flex-col"
           >
             {/* Header */}
-            <div className="px-5 py-4 border-b border-[#E2E8F0] flex items-start justify-between gap-3">
+            <div className="px-5 py-4 border-b border-[#E2E8F0] dark:border-[#1E293B] flex items-start justify-between gap-3">
               <div>
                 <div className="flex items-center gap-1.5">
-                  <Settings className="w-4 h-4 text-[#172A3A] shrink-0" />
+                  <Settings className="w-4 h-4 text-[#172A3A] dark:text-[#F1F5F9] shrink-0" />
                   <h2
                     id="settings-drawer-title"
-                    className="text-[15px] font-semibold text-[#0F172A] tracking-[-0.01em]"
+                    className="text-[15px] font-semibold text-[#0F172A] dark:text-[#F1F5F9] tracking-[-0.01em]"
                   >
                     {da ? 'Indstillinger' : 'Settings'}
                   </h2>
                 </div>
-                <p className="text-[12px] text-[#64748B] mt-0.5">
+                <p className="text-[12px] text-[#64748B] dark:text-[#94A3B8] mt-0.5">
                   {da
                     ? 'Lokale præferencer for sikkerhed, sprog, valuta og data — uden ekstern konto.'
                     : 'Local preferences for security, language, currency, and data — no external account.'}
@@ -245,41 +255,41 @@ export const SettingsDrawer: React.FC<SettingsDrawerProps> = ({
                 type="button"
                 onClick={onClose}
                 aria-label={da ? 'Luk indstillinger' : 'Close settings'}
-                className="w-8 h-8 inline-flex items-center justify-center rounded-md text-[#64748B] hover:text-[#0F172A] hover:bg-[#F1F5F9] transition-colors shrink-0"
+                className="w-8 h-8 inline-flex items-center justify-center rounded-md text-[#64748B] dark:text-[#94A3B8] hover:text-[#0F172A] dark:hover:text-[#F1F5F9] hover:bg-[#F1F5F9] dark:hover:bg-[#1E293B] transition-colors shrink-0"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
             {/* Body */}
-            <div className="flex-1 overflow-y-auto px-5 py-4 space-y-5 bg-[#F8FAFC]">
+            <div className="flex-1 overflow-y-auto px-5 py-4 space-y-5 bg-[#F8FAFC] dark:bg-[#0B1120]">
               {/* 1. Security: Optional Local App Passcode, User-Owned Authenticator 2FA (TOTP) & Auto-Lock */}
               <section
                 ref={securitySectionRef}
                 tabIndex={-1}
                 aria-labelledby="settings-security-heading"
-                className={`p-4 rounded-lg bg-[#FFFFFF] border space-y-4 focus:outline-none transition-colors ${
+                className={`p-4 rounded-lg bg-[#FFFFFF] dark:bg-[#111827] border space-y-4 focus:outline-none transition-colors ${
                   securityHighlightActive
-                    ? 'border-[#94A3B8]'
-                    : 'border-[#E2E8F0]'
+                    ? 'border-[#94A3B8] dark:border-[#475569]'
+                    : 'border-[#E2E8F0] dark:border-[#1E293B]'
                 }`}
               >
                 <div className="flex items-start justify-between gap-2">
                   <div>
                     <div className="flex items-center gap-1.5">
                       {securityConfig.passcodeEnabled || securityConfig.totpEnabled ? (
-                        <ShieldCheck className="w-3.5 h-3.5 text-[#157A5B] shrink-0" />
+                        <ShieldCheck className="w-3.5 h-3.5 text-[#157A5B] dark:text-[#34D399] shrink-0" />
                       ) : (
-                        <Shield className="w-3.5 h-3.5 text-[#0F172A] shrink-0" />
+                        <Shield className="w-3.5 h-3.5 text-[#0F172A] dark:text-[#F1F5F9] shrink-0" />
                       )}
                       <h3
                         id="settings-security-heading"
-                        className="text-[13px] font-semibold text-[#0F172A]"
+                        className="text-[13px] font-semibold text-[#0F172A] dark:text-[#F1F5F9]"
                       >
                         {da ? 'Sikkerhed' : 'Security'}
                       </h3>
                     </div>
-                    <p className="text-[11.5px] text-[#64748B] mt-0.5 leading-relaxed">
+                    <p className="text-[11.5px] text-[#64748B] dark:text-[#94A3B8] mt-0.5 leading-relaxed">
                       {da
                         ? 'Valgfri lokal lås ved opstart, to-faktor-godkendelse med din egen authenticator-app og automatisk genlåsning.'
                         : 'Optional local startup lock, two-factor authentication with your own authenticator app, and automatic re-locking.'}
@@ -290,9 +300,9 @@ export const SettingsDrawer: React.FC<SettingsDrawerProps> = ({
                 {/* Contextual callout when opened from topbar security icon and local protection is not yet fully enabled */}
                 {securityHighlightActive &&
                   (!securityConfig.passcodeEnabled || !securityConfig.totpEnabled) && (
-                    <div className="p-3 rounded-md bg-[#F8FAFC] border border-[#CBD5E1] space-y-2">
+                    <div className="p-3 rounded-md bg-[#F8FAFC] dark:bg-[#0F172A] border border-[#CBD5E1] dark:border-[#334155] space-y-2">
                       <div className="flex items-start justify-between gap-2">
-                        <div className="text-[12px] font-semibold text-[#0F172A]">
+                        <div className="text-[12px] font-semibold text-[#0F172A] dark:text-[#F1F5F9]">
                           {!securityConfig.passcodeEnabled
                             ? da
                               ? 'Aktivér lokal beskyttelse på denne enhed'
@@ -305,12 +315,12 @@ export const SettingsDrawer: React.FC<SettingsDrawerProps> = ({
                           type="button"
                           onClick={() => setSecurityHighlightActive(false)}
                           aria-label={da ? 'Skjul vejledning' : 'Dismiss guide'}
-                          className="w-5 h-5 inline-flex items-center justify-center rounded text-[#64748B] hover:text-[#0F172A]"
+                          className="w-5 h-5 inline-flex items-center justify-center rounded text-[#64748B] dark:text-[#94A3B8] hover:text-[#0F172A] dark:hover:text-[#F1F5F9]"
                         >
                           <X className="w-3.5 h-3.5" />
                         </button>
                       </div>
-                      <p className="text-[11.5px] text-[#475569] leading-relaxed">
+                      <p className="text-[11.5px] text-[#475569] dark:text-[#94A3B8] leading-relaxed">
                         {!securityConfig.passcodeEnabled
                           ? da
                             ? 'Start med App-adgangskode (lokal lås) nedenfor, tilføj derefter valgfri To-faktor-godkendelse (Authenticator-app), og tilpas Automatisk genlåsning ved faneskift eller inaktivitet.'
@@ -329,7 +339,7 @@ export const SettingsDrawer: React.FC<SettingsDrawerProps> = ({
                                 : 'setup-totp'
                             )
                           }
-                          className="h-7 px-2.5 inline-flex items-center gap-1.5 rounded-md bg-[#172A3A] text-[11.5px] font-medium text-[#FFFFFF] hover:bg-[#223B50] transition-colors whitespace-nowrap"
+                          className="h-7 px-2.5 inline-flex items-center gap-1.5 rounded-md bg-[#172A3A] dark:bg-[#F1F5F9] dark:text-[#0B1120] text-[11.5px] font-medium text-[#FFFFFF] hover:bg-[#223B50] dark:hover:bg-[#E2E8F0] transition-colors whitespace-nowrap"
                         >
                           {!securityConfig.passcodeEnabled ? (
                             <>
@@ -356,13 +366,13 @@ export const SettingsDrawer: React.FC<SettingsDrawerProps> = ({
                   )}
 
                 {/* 1A. App-adgangskode (lokal lås) */}
-                <div className="pt-3 border-t border-[#E2E8F0] space-y-2.5">
+                <div className="pt-3 border-t border-[#E2E8F0] dark:border-[#1E293B] space-y-2.5">
                   <div className="flex items-start justify-between gap-2">
                     <div className="min-w-0">
-                      <div className="text-[12.5px] font-semibold text-[#0F172A]">
+                      <div className="text-[12.5px] font-semibold text-[#0F172A] dark:text-[#F1F5F9]">
                         {da ? 'App-adgangskode (lokal lås)' : 'App passcode (local lock)'}
                       </div>
-                      <p className="text-[11.5px] text-[#64748B] mt-0.5 leading-relaxed">
+                      <p className="text-[11.5px] text-[#64748B] dark:text-[#94A3B8] mt-0.5 leading-relaxed">
                         {da
                           ? 'Beder om adgangskode ved opstart før budgetter vises. Nøgler udledes med Web Crypto PBKDF2 + salt — gemmes aldrig i klartekst.'
                           : 'Prompts for a passcode at startup before showing budgets. Derived with Web Crypto PBKDF2 + salt — never stored in plain text.'}
@@ -371,8 +381,8 @@ export const SettingsDrawer: React.FC<SettingsDrawerProps> = ({
                     <span
                       className={`text-[11px] font-medium whitespace-nowrap shrink-0 ${
                         securityConfig.passcodeEnabled
-                          ? 'text-[#157A5B]'
-                          : 'text-[#64748B]'
+                          ? 'text-[#157A5B] dark:text-[#34D399]'
+                          : 'text-[#64748B] dark:text-[#94A3B8]'
                       }`}
                     >
                       {securityConfig.passcodeEnabled
@@ -387,7 +397,7 @@ export const SettingsDrawer: React.FC<SettingsDrawerProps> = ({
 
                   {!securityConfig.passcodeEnabled ? (
                     <div className="space-y-2">
-                      <p className="text-[11px] text-[#64748B]">
+                      <p className="text-[11px] text-[#64748B] dark:text-[#94A3B8]">
                         {da
                           ? 'Anbefalet til følsomme privat- og virksomhedsbudgetter.'
                           : 'Recommended for sensitive personal and business budgets.'}
@@ -395,7 +405,7 @@ export const SettingsDrawer: React.FC<SettingsDrawerProps> = ({
                       <button
                         type="button"
                         onClick={() => onOpenSecurityAction('enable-passcode')}
-                        className="h-8 px-3 inline-flex items-center gap-1.5 rounded-md bg-[#172A3A] text-[12px] font-medium text-[#FFFFFF] hover:bg-[#223B50] transition-colors whitespace-nowrap"
+                        className="h-8 px-3 inline-flex items-center gap-1.5 rounded-md bg-[#172A3A] dark:bg-[#F1F5F9] dark:text-[#0B1120] text-[12px] font-medium text-[#FFFFFF] hover:bg-[#223B50] dark:hover:bg-[#E2E8F0] transition-colors whitespace-nowrap"
                       >
                         <Lock className="w-3.5 h-3.5" />
                         <span>
@@ -411,7 +421,7 @@ export const SettingsDrawer: React.FC<SettingsDrawerProps> = ({
                           onClose();
                           onLockAppNow();
                         }}
-                        className="h-7 px-2.5 inline-flex items-center gap-1.5 rounded-md bg-[#172A3A] text-[11.5px] font-medium text-[#FFFFFF] hover:bg-[#223B50] transition-colors whitespace-nowrap"
+                        className="h-7 px-2.5 inline-flex items-center gap-1.5 rounded-md bg-[#172A3A] dark:bg-[#F1F5F9] dark:text-[#0B1120] text-[11.5px] font-medium text-[#FFFFFF] hover:bg-[#223B50] dark:hover:bg-[#E2E8F0] transition-colors whitespace-nowrap"
                       >
                         <Lock className="w-3 h-3" />
                         <span>{da ? 'Lås app nu' : 'Lock app now'}</span>
@@ -419,14 +429,14 @@ export const SettingsDrawer: React.FC<SettingsDrawerProps> = ({
                       <button
                         type="button"
                         onClick={() => onOpenSecurityAction('change-passcode')}
-                        className="h-7 px-2.5 inline-flex items-center gap-1 rounded-md border border-[#CBD5E1] bg-[#FFFFFF] text-[11.5px] font-medium text-[#0F172A] hover:bg-[#F8FAFC] transition-colors whitespace-nowrap"
+                        className="h-7 px-2.5 inline-flex items-center gap-1 rounded-md border border-[#CBD5E1] dark:border-[#334155] bg-[#FFFFFF] dark:bg-[#111827] text-[11.5px] font-medium text-[#0F172A] dark:text-[#F1F5F9] hover:bg-[#F8FAFC] dark:hover:bg-[#1E293B]/70 transition-colors whitespace-nowrap"
                       >
                         <span>{da ? 'Skift kode' : 'Change passcode'}</span>
                       </button>
                       <button
                         type="button"
                         onClick={() => onOpenSecurityAction('disable-passcode')}
-                        className="h-7 px-2.5 inline-flex items-center gap-1 rounded-md border border-[#E2E8F0] bg-[#FFFFFF] text-[11.5px] font-medium text-[#B42840] hover:bg-[#FFF1F2] transition-colors whitespace-nowrap"
+                        className="h-7 px-2.5 inline-flex items-center gap-1 rounded-md border border-[#E2E8F0] dark:border-[#1E293B] bg-[#FFFFFF] dark:bg-[#111827] text-[11.5px] font-medium text-[#B42840] dark:text-[#FB7185] hover:bg-[#FFF1F2] dark:hover:bg-[#4C1423]/70 transition-colors whitespace-nowrap"
                       >
                         <span>{da ? 'Deaktivér' : 'Disable'}</span>
                       </button>
@@ -435,18 +445,18 @@ export const SettingsDrawer: React.FC<SettingsDrawerProps> = ({
                 </div>
 
                 {/* 1B. To-faktor-godkendelse (Authenticator-app / TOTP) */}
-                <div className="pt-3 border-t border-[#E2E8F0] space-y-2.5">
+                <div className="pt-3 border-t border-[#E2E8F0] dark:border-[#1E293B] space-y-2.5">
                   <div className="flex items-start justify-between gap-2">
                     <div className="min-w-0">
-                      <div className="flex items-center gap-1.5 text-[12.5px] font-semibold text-[#0F172A]">
-                        <Smartphone className="w-3.5 h-3.5 text-[#475569] shrink-0" />
+                      <div className="flex items-center gap-1.5 text-[12.5px] font-semibold text-[#0F172A] dark:text-[#F1F5F9]">
+                        <Smartphone className="w-3.5 h-3.5 text-[#475569] dark:text-[#94A3B8] shrink-0" />
                         <span>
                           {da
                             ? 'To-faktor-godkendelse (Authenticator-app)'
                             : 'Two-factor authentication (Authenticator app)'}
                         </span>
                       </div>
-                      <p className="text-[11.5px] text-[#64748B] mt-0.5 leading-relaxed">
+                      <p className="text-[11.5px] text-[#64748B] dark:text-[#94A3B8] mt-0.5 leading-relaxed">
                         {da
                           ? 'Brug din egen TOTP-app (Google Authenticator, 1Password, Apple Passwords m.fl.) samt engangs-gendannelseskoder.'
                           : 'Use your own TOTP app (Google Authenticator, 1Password, Apple Passwords, etc.) with one-time recovery codes.'}
@@ -455,8 +465,8 @@ export const SettingsDrawer: React.FC<SettingsDrawerProps> = ({
                     <span
                       className={`text-[11px] font-medium whitespace-nowrap shrink-0 ${
                         securityConfig.totpEnabled
-                          ? 'text-[#157A5B]'
-                          : 'text-[#64748B]'
+                          ? 'text-[#157A5B] dark:text-[#34D399]'
+                          : 'text-[#64748B] dark:text-[#94A3B8]'
                       }`}
                     >
                       {securityConfig.totpEnabled
@@ -470,7 +480,7 @@ export const SettingsDrawer: React.FC<SettingsDrawerProps> = ({
                   </div>
 
                   {!securityConfig.passcodeEnabled ? (
-                    <div className="px-3 py-2 rounded-md bg-[#F8FAFC] border border-[#E2E8F0] text-[11.5px] text-[#475569] space-y-2">
+                    <div className="px-3 py-2 rounded-md bg-[#F8FAFC] dark:bg-[#0F172A] border border-[#E2E8F0] dark:border-[#1E293B] text-[11.5px] text-[#475569] dark:text-[#94A3B8] space-y-2">
                       <p className="leading-relaxed">
                         {da
                           ? 'Aktivér først en app-adgangskode ovenfor for at tilføje to-faktor-godkendelse (TOTP). Så krypteres din 2FA-nøgle lokalt.'
@@ -481,9 +491,9 @@ export const SettingsDrawer: React.FC<SettingsDrawerProps> = ({
                     <button
                       type="button"
                       onClick={() => onOpenSecurityAction('setup-totp')}
-                      className="h-8 px-3 inline-flex items-center gap-1.5 rounded-md border border-[#CBD5E1] bg-[#FFFFFF] text-[12px] font-medium text-[#0F172A] hover:bg-[#F8FAFC] transition-colors whitespace-nowrap"
+                      className="h-8 px-3 inline-flex items-center gap-1.5 rounded-md border border-[#CBD5E1] dark:border-[#334155] bg-[#FFFFFF] dark:bg-[#111827] text-[12px] font-medium text-[#0F172A] dark:text-[#F1F5F9] hover:bg-[#F8FAFC] dark:hover:bg-[#1E293B]/70 transition-colors whitespace-nowrap"
                     >
-                      <Smartphone className="w-3.5 h-3.5 text-[#475569]" />
+                      <Smartphone className="w-3.5 h-3.5 text-[#475569] dark:text-[#94A3B8]" />
                       <span>
                         {da
                           ? 'Opsæt Authenticator-app (TOTP)'
@@ -492,8 +502,8 @@ export const SettingsDrawer: React.FC<SettingsDrawerProps> = ({
                     </button>
                   ) : (
                     <div className="space-y-2.5">
-                      <div className="text-[11.5px] text-[#475569] tabular flex flex-wrap items-center gap-x-2 gap-y-0.5">
-                        <span className="font-medium text-[#0F172A]">
+                      <div className="text-[11.5px] text-[#475569] dark:text-[#94A3B8] tabular flex flex-wrap items-center gap-x-2 gap-y-0.5">
+                        <span className="font-medium text-[#0F172A] dark:text-[#F1F5F9]">
                           {securityConfig.totpAccountLabel ||
                             (da ? 'Lokal enhed' : 'Local device')}
                         </span>
@@ -504,10 +514,10 @@ export const SettingsDrawer: React.FC<SettingsDrawerProps> = ({
                       </div>
 
                       {/* Dedicated One-Time Recovery Codes Sub-Card */}
-                      <div className="p-3 rounded-md bg-[#F8FAFC] border border-[#E2E8F0] space-y-2">
+                      <div className="p-3 rounded-md bg-[#F8FAFC] dark:bg-[#0F172A] border border-[#E2E8F0] dark:border-[#1E293B] space-y-2">
                         <div className="flex items-center justify-between gap-2">
-                          <div className="flex items-center gap-1.5 text-[12px] font-semibold text-[#0F172A]">
-                            <KeyRound className="w-3.5 h-3.5 text-[#475569] shrink-0" />
+                          <div className="flex items-center gap-1.5 text-[12px] font-semibold text-[#0F172A] dark:text-[#F1F5F9]">
+                            <KeyRound className="w-3.5 h-3.5 text-[#475569] dark:text-[#94A3B8] shrink-0" />
                             <span>
                               {da
                                 ? 'Engangs-gendannelseskoder'
@@ -517,8 +527,8 @@ export const SettingsDrawer: React.FC<SettingsDrawerProps> = ({
                           <span
                             className={`text-[11px] font-medium tabular whitespace-nowrap ${
                               remainingRecoveryCodes <= 2
-                                ? 'text-[#A65F14]'
-                                : 'text-[#475569]'
+                                ? 'text-[#A65F14] dark:text-[#FBBF24]'
+                                : 'text-[#475569] dark:text-[#94A3B8]'
                             }`}
                           >
                             {remainingRecoveryCodes}{' '}
@@ -526,7 +536,7 @@ export const SettingsDrawer: React.FC<SettingsDrawerProps> = ({
                           </span>
                         </div>
 
-                        <p className="text-[11px] text-[#64748B] leading-relaxed">
+                        <p className="text-[11px] text-[#64748B] dark:text-[#94A3B8] leading-relaxed">
                           {da
                             ? 'Alle data gemmes udelukkende lokalt i denne browser — koder kan ikke nulstilles via e-mail. Kræver app-adgangskode og 2FA-kode for at vise eller forny.'
                             : 'All data is stored strictly locally in this browser — codes cannot be reset by email. Requires your app passcode and 2FA code to view or regenerate.'}
@@ -536,9 +546,9 @@ export const SettingsDrawer: React.FC<SettingsDrawerProps> = ({
                           <button
                             type="button"
                             onClick={() => onOpenSecurityAction('view-recovery')}
-                            className="h-7 px-2.5 inline-flex items-center gap-1.5 rounded-md border border-[#CBD5E1] bg-[#FFFFFF] text-[11.5px] font-medium text-[#0F172A] hover:bg-[#F1F5F9] transition-colors whitespace-nowrap"
+                            className="h-7 px-2.5 inline-flex items-center gap-1.5 rounded-md border border-[#CBD5E1] dark:border-[#334155] bg-[#FFFFFF] dark:bg-[#111827] text-[11.5px] font-medium text-[#0F172A] dark:text-[#F1F5F9] hover:bg-[#F1F5F9] dark:hover:bg-[#1E293B] transition-colors whitespace-nowrap"
                           >
-                            <Eye className="w-3 h-3 text-[#475569]" />
+                            <Eye className="w-3 h-3 text-[#475569] dark:text-[#94A3B8]" />
                             <span>
                               {da
                                 ? 'Vis gendannelseskoder'
@@ -550,9 +560,9 @@ export const SettingsDrawer: React.FC<SettingsDrawerProps> = ({
                             onClick={() =>
                               onOpenSecurityAction('regenerate-recovery')
                             }
-                            className="h-7 px-2.5 inline-flex items-center gap-1.5 rounded-md border border-[#CBD5E1] bg-[#FFFFFF] text-[11.5px] font-medium text-[#0F172A] hover:bg-[#F1F5F9] transition-colors whitespace-nowrap"
+                            className="h-7 px-2.5 inline-flex items-center gap-1.5 rounded-md border border-[#CBD5E1] dark:border-[#334155] bg-[#FFFFFF] dark:bg-[#111827] text-[11.5px] font-medium text-[#0F172A] dark:text-[#F1F5F9] hover:bg-[#F1F5F9] dark:hover:bg-[#1E293B] transition-colors whitespace-nowrap"
                           >
-                            <RefreshCw className="w-3 h-3 text-[#64748B]" />
+                            <RefreshCw className="w-3 h-3 text-[#64748B] dark:text-[#94A3B8]" />
                             <span>
                               {da ? 'Opret nye koder' : 'Regenerate codes'}
                             </span>
@@ -564,7 +574,7 @@ export const SettingsDrawer: React.FC<SettingsDrawerProps> = ({
                         <button
                           type="button"
                           onClick={() => onOpenSecurityAction('disable-totp')}
-                          className="h-7 px-2.5 inline-flex items-center gap-1 rounded-md border border-[#E2E8F0] bg-[#FFFFFF] text-[11.5px] font-medium text-[#B42840] hover:bg-[#FFF1F2] transition-colors whitespace-nowrap"
+                          className="h-7 px-2.5 inline-flex items-center gap-1 rounded-md border border-[#E2E8F0] dark:border-[#1E293B] bg-[#FFFFFF] dark:bg-[#111827] text-[11.5px] font-medium text-[#B42840] dark:text-[#FB7185] hover:bg-[#FFF1F2] dark:hover:bg-[#4C1423]/70 transition-colors whitespace-nowrap"
                         >
                           <span>{da ? 'Deaktivér 2FA' : 'Disable 2FA'}</span>
                         </button>
@@ -574,22 +584,22 @@ export const SettingsDrawer: React.FC<SettingsDrawerProps> = ({
                 </div>
 
                 {/* 1C. Automatisk lås for beskyttede budgetter & inaktivitet */}
-                <div className="pt-3 border-t border-[#E2E8F0] space-y-2.5">
-                  <div className="flex items-center gap-1.5 text-[12px] font-semibold text-[#0F172A]">
-                    <Clock className="w-3.5 h-3.5 text-[#475569] shrink-0" />
+                <div className="pt-3 border-t border-[#E2E8F0] dark:border-[#1E293B] space-y-2.5">
+                  <div className="flex items-center gap-1.5 text-[12px] font-semibold text-[#0F172A] dark:text-[#F1F5F9]">
+                    <Clock className="w-3.5 h-3.5 text-[#475569] dark:text-[#94A3B8] shrink-0" />
                     <span>
                       {da
                         ? 'Automatisk genlåsning'
                         : 'Automatic re-locking'}
                     </span>
                   </div>
-                  <p className="text-[11px] text-[#64748B] leading-relaxed">
+                  <p className="text-[11px] text-[#64748B] dark:text-[#94A3B8] leading-relaxed">
                     {da
                       ? 'Adgangskodebeskyttede budgetter låses altid automatisk igen, når du forlader budgettet eller skifter til et andet budget.'
                       : 'Password-protected budgets always re-lock immediately when you leave the budget or switch to another budget.'}
                   </p>
 
-                  <label className="flex items-start gap-2 text-[11.5px] text-[#334155] cursor-pointer select-none">
+                  <label className="flex items-start gap-2 text-[11.5px] text-[#334155] dark:text-[#CBD5E1] cursor-pointer select-none">
                     <input
                       type="checkbox"
                       checked={securityConfig.autoLockOnTabHide}
@@ -598,7 +608,7 @@ export const SettingsDrawer: React.FC<SettingsDrawerProps> = ({
                           autoLockOnTabHide: e.target.checked,
                         })
                       }
-                      className="mt-0.5 rounded border-[#CBD5E1] accent-[#172A3A]"
+                      className="mt-0.5 rounded border-[#CBD5E1] dark:border-[#334155] accent-[#172A3A] dark:accent-[#93A8E8]"
                     />
                     <span>
                       {da
@@ -608,13 +618,13 @@ export const SettingsDrawer: React.FC<SettingsDrawerProps> = ({
                   </label>
 
                   <div className="space-y-1.5">
-                    <div className="text-[11.5px] font-medium text-[#334155]">
+                    <div className="text-[11.5px] font-medium text-[#334155] dark:text-[#CBD5E1]">
                       {da ? 'Lås efter inaktivitet' : 'Lock after inactivity'}
                     </div>
                     <div
                       role="group"
                       aria-label={da ? 'Inaktivitetstimeout' : 'Inactivity timeout'}
-                      className="grid grid-cols-6 gap-1 p-0.5 bg-[#EDF1F5] border border-[#DFE5EC] rounded-md text-[11px]"
+                      className="grid grid-cols-6 gap-1 p-0.5 bg-[#EDF1F5] dark:bg-[#0F172A] border border-[#DFE5EC] dark:border-[#1E293B] rounded-md text-[11px]"
                     >
                       {INACTIVITY_OPTIONS.map((minutes) => {
                         const active =
@@ -637,8 +647,8 @@ export const SettingsDrawer: React.FC<SettingsDrawerProps> = ({
                             }
                             className={`py-1 rounded font-medium tabular transition-colors whitespace-nowrap ${
                               active
-                                ? 'bg-[#FFFFFF] text-[#0F172A] border border-[#CBD5E1]'
-                                : 'text-[#64748B] hover:text-[#0F172A] border border-transparent'
+                                ? 'bg-[#FFFFFF] dark:bg-[#1E293B] text-[#0F172A] dark:text-[#F1F5F9] border border-[#CBD5E1] dark:border-[#334155]'
+                                : 'text-[#64748B] dark:text-[#94A3B8] hover:text-[#0F172A] dark:hover:text-[#F1F5F9] border border-transparent'
                             }`}
                           >
                             {label}
@@ -654,32 +664,102 @@ export const SettingsDrawer: React.FC<SettingsDrawerProps> = ({
               <section
                 ref={languageSectionRef}
                 tabIndex={-1}
-                className={`p-4 rounded-lg bg-[#FFFFFF] border space-y-4 focus:outline-none transition-colors ${
+                className={`p-4 rounded-lg bg-[#FFFFFF] dark:bg-[#111827] border space-y-4 focus:outline-none transition-colors ${
                   highlightedSection === 'language'
-                    ? 'border-[#94A3B8]'
-                    : 'border-[#E2E8F0]'
+                    ? 'border-[#94A3B8] dark:border-[#475569]'
+                    : 'border-[#E2E8F0] dark:border-[#1E293B]'
                 }`}
               >
                 <div>
-                  <h3 className="text-[13px] font-semibold text-[#0F172A]">
-                    {da ? 'Sprog & standardvaluta' : 'Language & default currency'}
+                  <h3 className="text-[13px] font-semibold text-[#0F172A] dark:text-[#F1F5F9]">
+                    {da ? 'Udseende, sprog & standardvaluta' : 'Appearance, language & currency'}
                   </h3>
-                  <p className="text-[11.5px] text-[#64748B] mt-0.5">
+                  <p className="text-[11.5px] text-[#64748B] dark:text-[#94A3B8] mt-0.5">
                     {da
                       ? 'Gælder for alle budgetter, rapporter og beregninger på denne enhed.'
                       : 'Applies to all budgets, reports, and calculations on this device.'}
                   </p>
                 </div>
 
+                {/* Theme */}
+                {onChangeTheme && (
+                  <div className="space-y-1.5">
+                    <div className="flex items-center justify-between gap-3">
+                      <span className="text-[12px] font-medium text-[#334155] dark:text-[#CBD5E1]">
+                        {da ? 'Tema' : 'Theme'}
+                      </span>
+                      <div
+                        role="group"
+                        aria-label={da ? 'Vælg tema' : 'Choose theme'}
+                        className="inline-flex items-center p-0.5 bg-[#EDF1F5] dark:bg-[#0F172A] border border-[#DFE5EC] dark:border-[#1E293B] rounded-md text-[11.5px]"
+                      >
+                        {(
+                          [
+                            {
+                              id: 'light' as const,
+                              label: da ? 'Lyst' : 'Light',
+                              tooltip: da ? 'Skift til lyst tema' : 'Switch to light mode',
+                              Icon: Sun,
+                            },
+                            {
+                              id: 'dark' as const,
+                              label: da ? 'Mørkt' : 'Dark',
+                              tooltip: da ? 'Skift til mørkt tema' : 'Switch to dark mode',
+                              Icon: Moon,
+                            },
+                            {
+                              id: 'system' as const,
+                              label: da ? 'System' : 'System',
+                              tooltip: da
+                                ? 'Følg enhedens systemtema'
+                                : 'Follow device system theme',
+                              Icon: Monitor,
+                            },
+                          ] as const
+                        ).map(({ id, label, tooltip, Icon }) => {
+                          const active = themePreference === id;
+                          return (
+                            <button
+                              key={id}
+                              type="button"
+                              aria-pressed={active}
+                              aria-label={tooltip}
+                              title={tooltip}
+                              onClick={() => onChangeTheme(id)}
+                              className={`px-2 py-1 inline-flex items-center gap-1 rounded font-medium transition-colors whitespace-nowrap focus-visible:outline-2 focus-visible:outline-[#3A4C86] dark:focus-visible:outline-[#93A8E8] focus-visible:outline-offset-1 ${
+                                active
+                                  ? 'bg-[#FFFFFF] dark:bg-[#1E293B] text-[#0F172A] dark:text-[#F1F5F9] border border-[#CBD5E1] dark:border-[#334155]'
+                                  : 'text-[#64748B] dark:text-[#94A3B8] hover:text-[#0F172A] dark:hover:text-[#F1F5F9] border border-transparent'
+                              }`}
+                            >
+                              <Icon className="w-3 h-3 shrink-0" aria-hidden="true" />
+                              <span>{label}</span>
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
+                    <div className="text-[11px] text-[#64748B] dark:text-[#94A3B8] text-right">
+                      {themePreference === 'system'
+                        ? da
+                          ? `Følger systemet (${resolvedTheme === 'dark' ? 'mørkt' : 'lyst'}) · Print/PDF er altid lyst`
+                          : `Following system (${resolvedTheme}) · Print/PDF always exports light`
+                        : da
+                        ? 'Print / Gem som PDF eksporteres altid med lys baggrund.'
+                        : 'Print / Save as PDF always exports with a clean light background.'}
+                    </div>
+                  </div>
+                )}
+
                 {/* Language */}
-                <div className="flex items-center justify-between gap-3">
-                  <span className="text-[12px] font-medium text-[#334155]">
+                <div className="pt-3 border-t border-[#F1F5F9] dark:border-[#1E293B] flex items-center justify-between gap-3">
+                  <span className="text-[12px] font-medium text-[#334155] dark:text-[#CBD5E1]">
                     {da ? 'Sprog' : 'Language'}
                   </span>
                   <div
                     role="group"
                     aria-label={da ? 'Sprog' : 'Language'}
-                    className="inline-flex items-center p-0.5 bg-[#EDF1F5] border border-[#DFE5EC] rounded-md text-[11.5px]"
+                    className="inline-flex items-center p-0.5 bg-[#EDF1F5] dark:bg-[#0F172A] border border-[#DFE5EC] dark:border-[#1E293B] rounded-md text-[11.5px]"
                   >
                     {(
                       [
@@ -696,8 +776,8 @@ export const SettingsDrawer: React.FC<SettingsDrawerProps> = ({
                           onClick={() => onChangeLanguage(opt.code)}
                           className={`px-2.5 py-1 rounded font-medium transition-colors whitespace-nowrap ${
                             active
-                              ? 'bg-[#FFFFFF] text-[#0F172A] border border-[#CBD5E1]'
-                              : 'text-[#64748B] hover:text-[#0F172A] border border-transparent'
+                              ? 'bg-[#FFFFFF] dark:bg-[#1E293B] text-[#0F172A] dark:text-[#F1F5F9] border border-[#CBD5E1] dark:border-[#334155]'
+                              : 'text-[#64748B] dark:text-[#94A3B8] hover:text-[#0F172A] dark:hover:text-[#F1F5F9] border border-transparent'
                           }`}
                         >
                           {opt.label}
@@ -708,15 +788,15 @@ export const SettingsDrawer: React.FC<SettingsDrawerProps> = ({
                 </div>
 
                 {/* Currency */}
-                <div className="pt-3 border-t border-[#F1F5F9] space-y-1.5">
+                <div className="pt-3 border-t border-[#F1F5F9] dark:border-[#1E293B] space-y-1.5">
                   <div className="flex items-center justify-between gap-3">
-                    <span className="text-[12px] font-medium text-[#334155]">
+                    <span className="text-[12px] font-medium text-[#334155] dark:text-[#CBD5E1]">
                       {da ? 'Standardvaluta' : 'Default currency'}
                     </span>
                     <div
                       role="group"
                       aria-label={da ? 'Valuta' : 'Currency'}
-                      className="inline-flex items-center p-0.5 bg-[#EDF1F5] border border-[#DFE5EC] rounded-md text-[11.5px]"
+                      className="inline-flex items-center p-0.5 bg-[#EDF1F5] dark:bg-[#0F172A] border border-[#DFE5EC] dark:border-[#1E293B] rounded-md text-[11.5px]"
                     >
                       {(
                         [
@@ -733,8 +813,8 @@ export const SettingsDrawer: React.FC<SettingsDrawerProps> = ({
                             onClick={() => onChangeCurrency(opt.code)}
                             className={`px-2.5 py-1 rounded font-medium transition-colors whitespace-nowrap ${
                               active
-                                ? 'bg-[#FFFFFF] text-[#0F172A] border border-[#CBD5E1]'
-                                : 'text-[#64748B] hover:text-[#0F172A] border border-transparent'
+                                ? 'bg-[#FFFFFF] dark:bg-[#1E293B] text-[#0F172A] dark:text-[#F1F5F9] border border-[#CBD5E1] dark:border-[#334155]'
+                                : 'text-[#64748B] dark:text-[#94A3B8] hover:text-[#0F172A] dark:hover:text-[#F1F5F9] border border-transparent'
                             }`}
                           >
                             {opt.label}
@@ -743,7 +823,7 @@ export const SettingsDrawer: React.FC<SettingsDrawerProps> = ({
                       })}
                     </div>
                   </div>
-                  <div className="text-[11px] text-[#64748B] text-right tabular">
+                  <div className="text-[11px] text-[#64748B] dark:text-[#94A3B8] text-right tabular">
                     {da ? 'Omregningskurs:' : 'Conversion rate:'} 1 EUR ={' '}
                     {eurRate.toFixed(2).replace('.', da ? ',' : '.')} DKK
                   </div>
@@ -754,10 +834,10 @@ export const SettingsDrawer: React.FC<SettingsDrawerProps> = ({
               <section
                 ref={businessSectionRef}
                 tabIndex={-1}
-                className={`p-4 rounded-lg bg-[#FFFFFF] border space-y-3 focus:outline-none transition-colors ${
+                className={`p-4 rounded-lg bg-[#FFFFFF] dark:bg-[#111827] border space-y-3 focus:outline-none transition-colors ${
                   highlightedSection === 'business'
-                    ? 'border-[#94A3B8]'
-                    : 'border-[#E2E8F0]'
+                    ? 'border-[#94A3B8] dark:border-[#475569]'
+                    : 'border-[#E2E8F0] dark:border-[#1E293B]'
                 }`}
               >
                 <div className="flex items-start justify-between gap-3">
@@ -767,11 +847,11 @@ export const SettingsDrawer: React.FC<SettingsDrawerProps> = ({
                         aria-hidden="true"
                         className="w-2 h-2 rounded-[2px] bg-[#4A5D9E] shrink-0"
                       />
-                      <h3 className="text-[13px] font-semibold text-[#0F172A]">
+                      <h3 className="text-[13px] font-semibold text-[#0F172A] dark:text-[#F1F5F9]">
                         {da ? 'Virksomhedsspor (valgfrit)' : 'Business track (optional)'}
                       </h3>
                     </div>
-                    <p className="text-[11.5px] text-[#64748B] mt-1 leading-relaxed">
+                    <p className="text-[11.5px] text-[#64748B] dark:text-[#94A3B8] mt-1 leading-relaxed">
                       {da
                         ? 'Viser den adskilte Virksomhed-sektion på Overblik (enkeltmandsvirksomhed, ApS & A/S med Etableringsbudget, Driftsbudget, 25% moms og skattereserve). Privat forbliver altid helt adskilt.'
                         : 'Shows the separated Business section on Overview (sole proprietorships, ApS & A/S with Startup Budget, Operating Budget, 25% Danish VAT, and tax reserves). Personal always stays strictly separated.'}
@@ -784,8 +864,8 @@ export const SettingsDrawer: React.FC<SettingsDrawerProps> = ({
                     onClick={() => onToggleBusinessMode(!businessModeEnabled)}
                     className={`h-7 px-3 rounded-md border text-[11.5px] font-medium transition-colors whitespace-nowrap shrink-0 ${
                       businessModeEnabled || businessBudgetCount > 0
-                        ? 'border-[#BAC7E2] bg-[#F2F4FA] text-[#3A4C86] hover:bg-[#E7ECF7]'
-                        : 'border-[#CBD5E1] bg-[#FFFFFF] text-[#0F172A] hover:bg-[#F8FAFC]'
+                        ? 'border-[#BAC7E2] dark:border-[#26355C] bg-[#F2F4FA] dark:bg-[#141D33] text-[#3A4C86] dark:text-[#93A8E8] hover:bg-[#E7ECF7] dark:hover:bg-[#1E2C4D]'
+                        : 'border-[#CBD5E1] dark:border-[#334155] bg-[#FFFFFF] dark:bg-[#111827] text-[#0F172A] dark:text-[#F1F5F9] hover:bg-[#F8FAFC] dark:hover:bg-[#1E293B]/70'
                     }`}
                   >
                     {businessModeEnabled
@@ -799,7 +879,7 @@ export const SettingsDrawer: React.FC<SettingsDrawerProps> = ({
                 </div>
 
                 {businessBudgetCount > 0 && !businessModeEnabled && (
-                  <p className="text-[11px] text-[#475569] bg-[#F8FAFC] border border-[#E2E8F0] rounded-md px-2.5 py-2 tabular">
+                  <p className="text-[11px] text-[#475569] dark:text-[#94A3B8] bg-[#F8FAFC] dark:bg-[#0F172A] border border-[#E2E8F0] dark:border-[#1E293B] rounded-md px-2.5 py-2 tabular">
                     {da
                       ? `Du har ${businessBudgetCount} eksisterende virksomhedsbudget${businessBudgetCount === 1 ? '' : 'ter'}, så sektionen vises automatisk på Overblik.`
                       : `You have ${businessBudgetCount} existing business budget${businessBudgetCount === 1 ? '' : 's'}, so the section remains visible on Overview automatically.`}
@@ -808,12 +888,12 @@ export const SettingsDrawer: React.FC<SettingsDrawerProps> = ({
               </section>
 
               {/* 2. Experience / Complexity Preference */}
-              <section className="p-4 rounded-lg bg-[#FFFFFF] border border-[#E2E8F0] space-y-3">
+              <section className="p-4 rounded-lg bg-[#FFFFFF] dark:bg-[#111827] border border-[#E2E8F0] dark:border-[#1E293B] space-y-3">
                 <div>
-                  <h3 className="text-[13px] font-semibold text-[#0F172A]">
+                  <h3 className="text-[13px] font-semibold text-[#0F172A] dark:text-[#F1F5F9]">
                     {da ? 'Erfaring & moduler' : 'Experience & modules'}
                   </h3>
-                  <p className="text-[11.5px] text-[#64748B] mt-0.5 leading-relaxed">
+                  <p className="text-[11.5px] text-[#64748B] dark:text-[#94A3B8] mt-0.5 leading-relaxed">
                     {da
                       ? 'Styr om Virksomheds- & Momsmoduler (Avanceret) skal være låst i Privat-budgetter. I Virksomhedsbudgetter er de altid tilgængelige.'
                       : 'Choose whether Business & VAT Modules (Advanced) stay locked inside Personal budgets. Business budgets always have full access.'}
@@ -827,22 +907,22 @@ export const SettingsDrawer: React.FC<SettingsDrawerProps> = ({
                     aria-pressed={experienceLevel === 'beginner'}
                     className={`w-full p-3 rounded-md border text-left transition-colors ${
                       experienceLevel === 'beginner'
-                        ? 'border-[#172A3A] bg-[#F8FAFC]'
-                        : 'border-[#E2E8F0] bg-[#FFFFFF] hover:border-[#CBD5E1]'
+                        ? 'border-[#172A3A] dark:border-[#94A3B8] bg-[#F8FAFC] dark:bg-[#0F172A]'
+                        : 'border-[#E2E8F0] dark:border-[#1E293B] bg-[#FFFFFF] dark:bg-[#111827] hover:border-[#CBD5E1] dark:hover:border-[#475569]'
                     }`}
                   >
                     <div className="flex items-center justify-between gap-2">
-                      <span className="text-[12.5px] font-semibold text-[#0F172A]">
+                      <span className="text-[12.5px] font-semibold text-[#0F172A] dark:text-[#F1F5F9]">
                         {da ? 'Begynder (Enkel i Privat)' : 'Beginner (Streamlined Personal)'}
                       </span>
                       {experienceLevel === 'beginner' && (
-                        <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#157A5B] whitespace-nowrap">
+                        <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#157A5B] dark:text-[#34D399] whitespace-nowrap">
                           <Check className="w-3.5 h-3.5" />
                           {da ? 'Aktiv' : 'Active'}
                         </span>
                       )}
                     </div>
-                    <p className="text-[11.5px] text-[#64748B] mt-1 leading-relaxed">
+                    <p className="text-[11.5px] text-[#64748B] dark:text-[#94A3B8] mt-1 leading-relaxed">
                       {da
                         ? 'Holder Privat-budgetter fokuserede på indtægter, udgifter, overførsel og opsparing. Virksomheds- og momsmoduler forbliver låst i Privat.'
                         : 'Keeps Personal budgets focused on income, expenses, transfers, and savings. Business & VAT modules stay locked in Personal mode.'}
@@ -855,22 +935,22 @@ export const SettingsDrawer: React.FC<SettingsDrawerProps> = ({
                     aria-pressed={experienceLevel === 'experienced'}
                     className={`w-full p-3 rounded-md border text-left transition-colors ${
                       experienceLevel === 'experienced'
-                        ? 'border-[#172A3A] bg-[#F8FAFC]'
-                        : 'border-[#E2E8F0] bg-[#FFFFFF] hover:border-[#CBD5E1]'
+                        ? 'border-[#172A3A] dark:border-[#94A3B8] bg-[#F8FAFC] dark:bg-[#0F172A]'
+                        : 'border-[#E2E8F0] dark:border-[#1E293B] bg-[#FFFFFF] dark:bg-[#111827] hover:border-[#CBD5E1] dark:hover:border-[#475569]'
                     }`}
                   >
                     <div className="flex items-center justify-between gap-2">
-                      <span className="text-[12.5px] font-semibold text-[#0F172A]">
+                      <span className="text-[12.5px] font-semibold text-[#0F172A] dark:text-[#F1F5F9]">
                         {da ? 'Øvet (Lås virksomhedsmoduler op)' : 'Experienced (Unlock business modules)'}
                       </span>
                       {experienceLevel === 'experienced' && (
-                        <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#157A5B] whitespace-nowrap">
+                        <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#157A5B] dark:text-[#34D399] whitespace-nowrap">
                           <Check className="w-3.5 h-3.5" />
                           {da ? 'Aktiv' : 'Active'}
                         </span>
                       )}
                     </div>
-                    <p className="text-[11.5px] text-[#64748B] mt-1 leading-relaxed">
+                    <p className="text-[11.5px] text-[#64748B] dark:text-[#94A3B8] mt-1 leading-relaxed">
                       {da
                         ? 'Giver straks adgang til Virksomheds- & Momsmoduler (runway, moms, P&L og løn) samt oprettelse af Virksomhedsbudgetter.'
                         : 'Immediately unlocks Business & VAT modules (runway, VAT, P&L, and payroll) and Business budget creation.'}
@@ -883,23 +963,23 @@ export const SettingsDrawer: React.FC<SettingsDrawerProps> = ({
               <section
                 ref={archiveSectionRef}
                 tabIndex={-1}
-                className={`p-4 rounded-lg bg-[#FFFFFF] border space-y-3 focus:outline-none transition-colors ${
+                className={`p-4 rounded-lg bg-[#FFFFFF] dark:bg-[#111827] border space-y-3 focus:outline-none transition-colors ${
                   highlightedSection === 'archive'
-                    ? 'border-[#94A3B8]'
-                    : 'border-[#E2E8F0]'
+                    ? 'border-[#94A3B8] dark:border-[#475569]'
+                    : 'border-[#E2E8F0] dark:border-[#1E293B]'
                 }`}
               >
                 <div className="flex items-start justify-between gap-2">
                   <div>
                     <div className="flex items-center gap-1.5">
-                      <Archive className="w-3.5 h-3.5 text-[#172A3A]" />
-                      <h3 className="text-[13px] font-semibold text-[#0F172A]">
+                      <Archive className="w-3.5 h-3.5 text-[#172A3A] dark:text-[#F1F5F9]" />
+                      <h3 className="text-[13px] font-semibold text-[#0F172A] dark:text-[#F1F5F9]">
                         {da
                           ? 'Budgetarkiv & adgangskodebeskyttelse'
                           : 'Budget archive & password protection'}
                       </h3>
                     </div>
-                    <p className="text-[11.5px] text-[#64748B] mt-0.5 leading-relaxed">
+                    <p className="text-[11.5px] text-[#64748B] dark:text-[#94A3B8] mt-0.5 leading-relaxed">
                       {da
                         ? 'Arkivér ældre budgetter og beskyt udvalgte budgetter lokalt med AES-256-GCM adgangskode.'
                         : 'Archive older budgets and password-protect sensitive budgets locally with AES-256-GCM.'}
@@ -911,15 +991,15 @@ export const SettingsDrawer: React.FC<SettingsDrawerProps> = ({
                   <div
                     role="group"
                     aria-label={da ? 'Vælg budgetliste' : 'Select budget list'}
-                    className="inline-flex items-center p-0.5 bg-[#EDF1F5] border border-[#DFE5EC] rounded-md text-[11px]"
+                    className="inline-flex items-center p-0.5 bg-[#EDF1F5] dark:bg-[#0F172A] border border-[#DFE5EC] dark:border-[#1E293B] rounded-md text-[11px]"
                   >
                     <button
                       type="button"
                       onClick={() => setArchiveView('active')}
                       className={`px-2.5 py-1 rounded font-medium transition-colors whitespace-nowrap tabular ${
                         archiveView === 'active'
-                          ? 'bg-[#FFFFFF] text-[#0F172A] border border-[#CBD5E1]'
-                          : 'text-[#64748B] hover:text-[#0F172A] border border-transparent'
+                          ? 'bg-[#FFFFFF] dark:bg-[#1E293B] text-[#0F172A] dark:text-[#F1F5F9] border border-[#CBD5E1] dark:border-[#334155]'
+                          : 'text-[#64748B] dark:text-[#94A3B8] hover:text-[#0F172A] dark:hover:text-[#F1F5F9] border border-transparent'
                       }`}
                     >
                       {da ? 'Aktive' : 'Active'} ({activeBudgets.length})
@@ -929,22 +1009,22 @@ export const SettingsDrawer: React.FC<SettingsDrawerProps> = ({
                       onClick={() => setArchiveView('archived')}
                       className={`px-2.5 py-1 rounded font-medium transition-colors whitespace-nowrap tabular ${
                         archiveView === 'archived'
-                          ? 'bg-[#FFFFFF] text-[#0F172A] border border-[#CBD5E1]'
-                          : 'text-[#64748B] hover:text-[#0F172A] border border-transparent'
+                          ? 'bg-[#FFFFFF] dark:bg-[#1E293B] text-[#0F172A] dark:text-[#F1F5F9] border border-[#CBD5E1] dark:border-[#334155]'
+                          : 'text-[#64748B] dark:text-[#94A3B8] hover:text-[#0F172A] dark:hover:text-[#F1F5F9] border border-transparent'
                       }`}
                     >
                       {da ? 'Arkiverede' : 'Archived'} ({archivedBudgets.length})
                     </button>
                   </div>
                   {lockedCount > 0 && (
-                    <span className="text-[11px] font-medium text-[#3A4C86] tabular">
+                    <span className="text-[11px] font-medium text-[#3A4C86] dark:text-[#93A8E8] tabular">
                       {lockedCount} {da ? 'beskyttet' : 'locked'}
                     </span>
                   )}
                 </div>
 
                 {displayedBudgets.length === 0 ? (
-                  <div className="px-3 py-2.5 rounded-md bg-[#F8FAFC] border border-[#E2E8F0] text-[11.5px] text-[#64748B]">
+                  <div className="px-3 py-2.5 rounded-md bg-[#F8FAFC] dark:bg-[#0F172A] border border-[#E2E8F0] dark:border-[#1E293B] text-[11.5px] text-[#64748B] dark:text-[#94A3B8]">
                     {archiveView === 'archived'
                       ? da
                         ? 'Ingen arkiverede budgetter endnu.'
@@ -954,7 +1034,7 @@ export const SettingsDrawer: React.FC<SettingsDrawerProps> = ({
                       : 'No active budgets yet.'}
                   </div>
                 ) : (
-                  <div className="divide-y divide-[#E2E8F0] rounded-md border border-[#E2E8F0] bg-[#FFFFFF] overflow-hidden max-h-[220px] overflow-y-auto">
+                  <div className="divide-y divide-[#E2E8F0] dark:divide-[#1E293B] rounded-md border border-[#E2E8F0] dark:border-[#1E293B] bg-[#FFFFFF] dark:bg-[#111827] overflow-hidden max-h-[220px] overflow-y-auto">
                     {displayedBudgets.map((b) => {
                       const locked = isBudgetLocked(b);
                       const isProtectedOpen = protectedSessionIds.has(b.id);
@@ -964,7 +1044,7 @@ export const SettingsDrawer: React.FC<SettingsDrawerProps> = ({
                         <div key={b.id} className="px-3 py-2.5 space-y-2">
                           <div className="flex items-center justify-between gap-2">
                             <div className="min-w-0">
-                              <div className="flex items-center gap-1.5 text-[12px] font-semibold text-[#0F172A] truncate">
+                              <div className="flex items-center gap-1.5 text-[12px] font-semibold text-[#0F172A] dark:text-[#F1F5F9] truncate">
                                 <span
                                   aria-hidden="true"
                                   className={`w-1.5 h-1.5 rounded-[1.5px] shrink-0 ${theme.swatch}`}
@@ -974,8 +1054,8 @@ export const SettingsDrawer: React.FC<SettingsDrawerProps> = ({
                                   <span
                                     className={`inline-flex items-center gap-1 text-[10.5px] font-medium shrink-0 ${
                                       isProtectedOpen
-                                        ? 'text-[#157A5B]'
-                                        : 'text-[#3A4C86]'
+                                        ? 'text-[#157A5B] dark:text-[#34D399]'
+                                        : 'text-[#3A4C86] dark:text-[#93A8E8]'
                                     }`}
                                   >
                                     <Lock className="w-3 h-3 shrink-0" />
@@ -991,7 +1071,7 @@ export const SettingsDrawer: React.FC<SettingsDrawerProps> = ({
                                   </span>
                                 )}
                               </div>
-                              <div className="text-[10.5px] text-[#64748B] tabular">
+                              <div className="text-[10.5px] text-[#64748B] dark:text-[#94A3B8] tabular">
                                 {getModeLabel(b.mode, language)} · {yr}
                                 {isProtectedOpen
                                   ? ` · ${da ? 'Låst ved afslutning aktiv' : 'Auto-lock on exit active'}`
@@ -1012,7 +1092,7 @@ export const SettingsDrawer: React.FC<SettingsDrawerProps> = ({
                                       : 'Open temporarily — auto-locks on exit'
                                     : undefined
                                 }
-                                className="text-[11px] font-medium text-[#3A4C86] hover:underline shrink-0"
+                                className="text-[11px] font-medium text-[#3A4C86] dark:text-[#93A8E8] hover:underline shrink-0"
                               >
                                 {da ? 'Åbn' : 'Open'}
                               </button>
@@ -1024,7 +1104,7 @@ export const SettingsDrawer: React.FC<SettingsDrawerProps> = ({
                               <button
                                 type="button"
                                 onClick={() => onRestoreArchivedBudget(b.id)}
-                                className="h-6 px-2 inline-flex items-center gap-1 rounded bg-[#172A3A] text-[10.5px] font-medium text-[#FFFFFF] hover:bg-[#223B50] whitespace-nowrap"
+                                className="h-6 px-2 inline-flex items-center gap-1 rounded bg-[#172A3A] dark:bg-[#F1F5F9] dark:text-[#0B1120] text-[10.5px] font-medium text-[#FFFFFF] hover:bg-[#223B50] dark:hover:bg-[#E2E8F0] whitespace-nowrap"
                               >
                                 <ArchiveRestore className="w-3 h-3" />
                                 <span>{da ? 'Gendan fra arkiv' : 'Restore'}</span>
@@ -1033,7 +1113,7 @@ export const SettingsDrawer: React.FC<SettingsDrawerProps> = ({
                               <button
                                 type="button"
                                 onClick={() => onArchiveBudget(b.id)}
-                                className="h-6 px-2 inline-flex items-center gap-1 rounded border border-[#CBD5E1] bg-[#FFFFFF] text-[10.5px] font-medium text-[#475569] hover:text-[#0F172A] whitespace-nowrap"
+                                className="h-6 px-2 inline-flex items-center gap-1 rounded border border-[#CBD5E1] dark:border-[#334155] bg-[#FFFFFF] dark:bg-[#111827] text-[10.5px] font-medium text-[#475569] dark:text-[#94A3B8] hover:text-[#0F172A] dark:hover:text-[#F1F5F9] whitespace-nowrap"
                               >
                                 <Archive className="w-3 h-3" />
                                 <span>{da ? 'Arkivér' : 'Archive'}</span>
@@ -1045,7 +1125,7 @@ export const SettingsDrawer: React.FC<SettingsDrawerProps> = ({
                                 <button
                                   type="button"
                                   onClick={() => onLockProtectedBudgetNow(b.id)}
-                                  className="h-6 px-2 inline-flex items-center gap-1 rounded border border-[#172A3A] bg-[#172A3A] text-[10.5px] font-medium text-[#FFFFFF] hover:bg-[#223B50] whitespace-nowrap"
+                                  className="h-6 px-2 inline-flex items-center gap-1 rounded border border-[#172A3A] dark:border-[#94A3B8] bg-[#172A3A] dark:bg-[#F1F5F9] dark:text-[#0B1120] text-[10.5px] font-medium text-[#FFFFFF] hover:bg-[#223B50] dark:hover:bg-[#E2E8F0] whitespace-nowrap"
                                 >
                                   <Lock className="w-3 h-3" />
                                   <span>{da ? 'Lås nu' : 'Lock now'}</span>
@@ -1058,7 +1138,7 @@ export const SettingsDrawer: React.FC<SettingsDrawerProps> = ({
                                       ? 'Deaktivér adgangskodebeskyttelse permanent'
                                       : 'Permanently disable password protection'
                                   }
-                                  className="h-6 px-2 inline-flex items-center gap-1 rounded border border-[#FECDD3] bg-[#FFFFFF] text-[10.5px] font-medium text-[#B42840] hover:bg-[#FFF1F2] whitespace-nowrap"
+                                  className="h-6 px-2 inline-flex items-center gap-1 rounded border border-[#FECDD3] dark:border-[#6B1D30] bg-[#FFFFFF] dark:bg-[#111827] text-[10.5px] font-medium text-[#B42840] dark:text-[#FB7185] hover:bg-[#FFF1F2] dark:hover:bg-[#4C1423]/70 whitespace-nowrap"
                                 >
                                   <ShieldOff className="w-3 h-3" />
                                   <span>{da ? 'Fjern lås' : 'Remove lock'}</span>
@@ -1078,7 +1158,7 @@ export const SettingsDrawer: React.FC<SettingsDrawerProps> = ({
                                         ? 'Lås midlertidigt op for visning — låses automatisk ved afslutning'
                                         : 'Temporarily unlock to view — auto-locks on exit'
                                     }
-                                    className="h-6 px-2 inline-flex items-center gap-1 rounded border border-[#CBD5E1] bg-[#FFFFFF] text-[10.5px] font-medium text-[#3A4C86] hover:bg-[#F8FAFC] whitespace-nowrap"
+                                    className="h-6 px-2 inline-flex items-center gap-1 rounded border border-[#CBD5E1] dark:border-[#334155] bg-[#FFFFFF] dark:bg-[#111827] text-[10.5px] font-medium text-[#3A4C86] dark:text-[#93A8E8] hover:bg-[#F8FAFC] dark:hover:bg-[#1E293B]/70 whitespace-nowrap"
                                   >
                                     <Unlock className="w-3 h-3" />
                                     <span>
@@ -1094,7 +1174,7 @@ export const SettingsDrawer: React.FC<SettingsDrawerProps> = ({
                                       ? 'Deaktivér AES-256-GCM adgangskodebeskyttelse permanent'
                                       : 'Permanently disable AES-256-GCM password protection'
                                   }
-                                  className="h-6 px-2 inline-flex items-center gap-1 rounded border border-[#FECDD3] bg-[#FFFFFF] text-[10.5px] font-medium text-[#B42840] hover:bg-[#FFF1F2] whitespace-nowrap"
+                                  className="h-6 px-2 inline-flex items-center gap-1 rounded border border-[#FECDD3] dark:border-[#6B1D30] bg-[#FFFFFF] dark:bg-[#111827] text-[10.5px] font-medium text-[#B42840] dark:text-[#FB7185] hover:bg-[#FFF1F2] dark:hover:bg-[#4C1423]/70 whitespace-nowrap"
                                 >
                                   <ShieldOff className="w-3 h-3" />
                                   <span>{da ? 'Fjern lås' : 'Remove lock'}</span>
@@ -1104,9 +1184,9 @@ export const SettingsDrawer: React.FC<SettingsDrawerProps> = ({
                               <button
                                 type="button"
                                 onClick={() => onRequestLockBudget(b)}
-                                className="h-6 px-2 inline-flex items-center gap-1 rounded border border-[#CBD5E1] bg-[#FFFFFF] text-[10.5px] font-medium text-[#334155] hover:bg-[#F8FAFC] whitespace-nowrap"
+                                className="h-6 px-2 inline-flex items-center gap-1 rounded border border-[#CBD5E1] dark:border-[#334155] bg-[#FFFFFF] dark:bg-[#111827] text-[10.5px] font-medium text-[#334155] dark:text-[#CBD5E1] hover:bg-[#F8FAFC] dark:hover:bg-[#1E293B]/70 whitespace-nowrap"
                               >
-                                <Lock className="w-3 h-3 text-[#64748B]" />
+                                <Lock className="w-3 h-3 text-[#64748B] dark:text-[#94A3B8]" />
                                 <span>{da ? 'Beskyt' : 'Protect'}</span>
                               </button>
                             )}
@@ -1117,9 +1197,9 @@ export const SettingsDrawer: React.FC<SettingsDrawerProps> = ({
                                 onClose();
                                 onOpenExportForBudget(b.id);
                               }}
-                              className="h-6 px-2 inline-flex items-center gap-1 rounded border border-[#CBD5E1] bg-[#FFFFFF] text-[10.5px] font-medium text-[#334155] hover:bg-[#F8FAFC] whitespace-nowrap"
+                              className="h-6 px-2 inline-flex items-center gap-1 rounded border border-[#CBD5E1] dark:border-[#334155] bg-[#FFFFFF] dark:bg-[#111827] text-[10.5px] font-medium text-[#334155] dark:text-[#CBD5E1] hover:bg-[#F8FAFC] dark:hover:bg-[#1E293B]/70 whitespace-nowrap"
                             >
-                              <FileDown className="w-3 h-3 text-[#64748B]" />
+                              <FileDown className="w-3 h-3 text-[#64748B] dark:text-[#94A3B8]" />
                               <span>{da ? 'Eksportér' : 'Export'}</span>
                             </button>
                           </div>
@@ -1131,31 +1211,31 @@ export const SettingsDrawer: React.FC<SettingsDrawerProps> = ({
               </section>
 
               {/* 4. Local Data Backup & Reset */}
-              <section className="p-4 rounded-lg bg-[#FFFFFF] border border-[#E2E8F0] space-y-3">
+              <section className="p-4 rounded-lg bg-[#FFFFFF] dark:bg-[#111827] border border-[#E2E8F0] dark:border-[#1E293B] space-y-3">
                 <div className="flex items-start justify-between gap-3">
                   <div>
-                    <h3 className="text-[13px] font-semibold text-[#0F172A]">
+                    <h3 className="text-[13px] font-semibold text-[#0F172A] dark:text-[#F1F5F9]">
                       {da ? 'Lokal data, backup & nulstilling' : 'Local data, backup & reset'}
                     </h3>
-                    <p className="text-[11.5px] text-[#64748B] mt-0.5 leading-relaxed">
+                    <p className="text-[11.5px] text-[#64748B] dark:text-[#94A3B8] mt-0.5 leading-relaxed">
                       {da
                         ? 'Alle dine tal gemmes kun lokalt i denne browser — ingen konto, ingen sky.'
                         : 'All your figures stay stored locally in this browser — no account, no cloud.'}
                     </p>
                   </div>
-                  <ShieldCheck className="w-4 h-4 text-[#157A5B] shrink-0 mt-0.5" />
+                  <ShieldCheck className="w-4 h-4 text-[#157A5B] dark:text-[#34D399] shrink-0 mt-0.5" />
                 </div>
 
-                <div className="px-3 py-2 rounded-md bg-[#F8FAFC] border border-[#E2E8F0] flex items-center justify-between text-[11.5px] text-[#475569] tabular">
+                <div className="px-3 py-2 rounded-md bg-[#F8FAFC] dark:bg-[#0F172A] border border-[#E2E8F0] dark:border-[#1E293B] flex items-center justify-between text-[11.5px] text-[#475569] dark:text-[#94A3B8] tabular">
                   <span>{da ? 'Gemte lokale budgetter' : 'Stored local budgets'}</span>
-                  <span className="font-semibold text-[#0F172A]">
+                  <span className="font-semibold text-[#0F172A] dark:text-[#F1F5F9]">
                     {totalBudgets} ({personalBudgetCount}{' '}
                     {da ? 'Privat' : 'Personal'} · {businessBudgetCount}{' '}
                     {da ? 'Virksomhed' : 'Business'})
                   </span>
                 </div>
 
-                <p className="text-[11px] text-[#64748B] leading-relaxed">
+                <p className="text-[11px] text-[#64748B] dark:text-[#94A3B8] leading-relaxed">
                   {da
                     ? 'Lokal browserlagring er bundet til dette domæne og overføres ikke automatisk mellem domæner eller enheder. Brug eksport/gendannelse (.json) i Data & Backup for at flytte budgetter.'
                     : 'Local browser storage is isolated to this domain and does not automatically transfer across domains or devices. Export and restore a .json backup in Data & Backup to move budgets.'}
@@ -1167,23 +1247,23 @@ export const SettingsDrawer: React.FC<SettingsDrawerProps> = ({
                     onClose();
                     onOpenDataVault();
                   }}
-                  className="w-full h-9 px-3 rounded-md border border-[#CBD5E1] bg-[#FFFFFF] hover:bg-[#F8FAFC] text-[12px] font-medium text-[#0F172A] flex items-center justify-between transition-colors"
+                  className="w-full h-9 px-3 rounded-md border border-[#CBD5E1] dark:border-[#334155] bg-[#FFFFFF] dark:bg-[#111827] hover:bg-[#F8FAFC] dark:hover:bg-[#1E293B]/70 text-[12px] font-medium text-[#0F172A] dark:text-[#F1F5F9] flex items-center justify-between transition-colors"
                 >
                   <span className="inline-flex items-center gap-2">
-                    <HardDrive className="w-3.5 h-3.5 text-[#475569]" />
+                    <HardDrive className="w-3.5 h-3.5 text-[#475569] dark:text-[#94A3B8]" />
                     <span>{da ? 'Åbn Data & Backup (arkiv, backup & nulstil)' : 'Open Data & Backup (archive, backup & reset)'}</span>
                   </span>
-                  <ArrowRight className="w-3.5 h-3.5 text-[#64748B]" />
+                  <ArrowRight className="w-3.5 h-3.5 text-[#64748B] dark:text-[#94A3B8]" />
                 </button>
               </section>
 
               {/* 4. Optional Local AI Setup */}
-              <section className="p-4 rounded-lg bg-[#FFFFFF] border border-[#E2E8F0] space-y-3">
+              <section className="p-4 rounded-lg bg-[#FFFFFF] dark:bg-[#111827] border border-[#E2E8F0] dark:border-[#1E293B] space-y-3">
                 <div>
-                  <h3 className="text-[13px] font-semibold text-[#0F172A]">
+                  <h3 className="text-[13px] font-semibold text-[#0F172A] dark:text-[#F1F5F9]">
                     {da ? 'Lokal AI-opsætning (Valgfri)' : 'Local AI setup (Optional)'}
                   </h3>
-                  <p className="text-[11.5px] text-[#64748B] mt-0.5 leading-relaxed">
+                  <p className="text-[11.5px] text-[#64748B] dark:text-[#94A3B8] mt-0.5 leading-relaxed">
                     {da
                       ? 'Budgetassistenten bruger som standard hurtig lokal beregning uden download. Her kan du valgfrit aktivere en lokal sprogmodel (WebGPU eller lokal Ollama) på din egen enhed.'
                       : 'By default, the Budget Assistant uses fast local math with zero download. Optionally configure an on-device language model (WebGPU or local Ollama) here.'}
@@ -1197,10 +1277,10 @@ export const SettingsDrawer: React.FC<SettingsDrawerProps> = ({
                     onClose();
                     onOpenLocalAiSetup();
                   }}
-                  className="w-full h-9 px-3 rounded-md border border-[#CBD5E1] bg-[#FFFFFF] hover:bg-[#F8FAFC] disabled:opacity-50 disabled:cursor-not-allowed text-[12px] font-medium text-[#0F172A] flex items-center justify-between transition-colors"
+                  className="w-full h-9 px-3 rounded-md border border-[#CBD5E1] dark:border-[#334155] bg-[#FFFFFF] dark:bg-[#111827] hover:bg-[#F8FAFC] dark:hover:bg-[#1E293B]/70 disabled:opacity-50 disabled:cursor-not-allowed text-[12px] font-medium text-[#0F172A] dark:text-[#F1F5F9] flex items-center justify-between transition-colors"
                 >
                   <span className="inline-flex items-center gap-2">
-                    <Compass className="w-3.5 h-3.5 text-[#3A4C86]" />
+                    <Compass className="w-3.5 h-3.5 text-[#3A4C86] dark:text-[#93A8E8]" />
                     <span>
                       {hasActiveBudget
                         ? da
@@ -1211,24 +1291,24 @@ export const SettingsDrawer: React.FC<SettingsDrawerProps> = ({
                         : 'Create or open a budget for AI setup'}
                     </span>
                   </span>
-                  <ArrowRight className="w-3.5 h-3.5 text-[#64748B]" />
+                  <ArrowRight className="w-3.5 h-3.5 text-[#64748B] dark:text-[#94A3B8]" />
                 </button>
               </section>
 
               {/* 5. Mini Help Center */}
               {onOpenHelp && (
-                <section className="p-4 rounded-lg bg-[#FFFFFF] border border-[#E2E8F0] space-y-3">
+                <section className="p-4 rounded-lg bg-[#FFFFFF] dark:bg-[#111827] border border-[#E2E8F0] dark:border-[#1E293B] space-y-3">
                   <div>
                     <div className="flex items-center gap-1.5">
                       <HelpCircle
                         aria-hidden="true"
-                        className="w-3.5 h-3.5 text-[#0F172A] shrink-0"
+                        className="w-3.5 h-3.5 text-[#0F172A] dark:text-[#F1F5F9] shrink-0"
                       />
-                      <h3 className="text-[13px] font-semibold text-[#0F172A]">
+                      <h3 className="text-[13px] font-semibold text-[#0F172A] dark:text-[#F1F5F9]">
                         {da ? 'Hjælp' : 'Help'}
                       </h3>
                     </div>
-                    <p className="text-[11.5px] text-[#64748B] mt-0.5 leading-relaxed">
+                    <p className="text-[11.5px] text-[#64748B] dark:text-[#94A3B8] mt-0.5 leading-relaxed">
                       {da
                         ? 'Korte svar om .json-backup, 2FA, lokal AI/Ollama, domænelagring og adskilte virksomhedsbudgetter.'
                         : 'Short answers on .json backups, 2FA, local AI/Ollama, domain storage, and separated business budgets.'}
@@ -1241,28 +1321,28 @@ export const SettingsDrawer: React.FC<SettingsDrawerProps> = ({
                       onClose();
                       onOpenHelp();
                     }}
-                    className="w-full h-9 px-3 rounded-md border border-[#CBD5E1] bg-[#FFFFFF] hover:bg-[#F8FAFC] text-[12px] font-medium text-[#0F172A] flex items-center justify-between transition-colors"
+                    className="w-full h-9 px-3 rounded-md border border-[#CBD5E1] dark:border-[#334155] bg-[#FFFFFF] dark:bg-[#111827] hover:bg-[#F8FAFC] dark:hover:bg-[#1E293B]/70 text-[12px] font-medium text-[#0F172A] dark:text-[#F1F5F9] flex items-center justify-between transition-colors"
                   >
                     <span className="inline-flex items-center gap-2">
-                      <HelpCircle className="w-3.5 h-3.5 text-[#475569]" />
+                      <HelpCircle className="w-3.5 h-3.5 text-[#475569] dark:text-[#94A3B8]" />
                       <span>{da ? 'Åbn Hjælp' : 'Open Help'}</span>
                     </span>
-                    <ArrowRight className="w-3.5 h-3.5 text-[#64748B]" />
+                    <ArrowRight className="w-3.5 h-3.5 text-[#64748B] dark:text-[#94A3B8]" />
                   </button>
                 </section>
               )}
             </div>
 
             {/* Footer */}
-            <div className="px-5 py-3 border-t border-[#E2E8F0] bg-[#FFFFFF] flex items-center justify-between gap-3 text-[12px]">
+            <div className="px-5 py-3 border-t border-[#E2E8F0] dark:border-[#1E293B] bg-[#FFFFFF] dark:bg-[#111827] flex items-center justify-between gap-3 text-[12px]">
               <div className="min-w-0 flex flex-col">
-                <span className="text-[11px] text-[#64748B] truncate">
+                <span className="text-[11px] text-[#64748B] dark:text-[#94A3B8] truncate">
                   {da ? 'Gemmes automatisk lokalt' : 'Saved automatically locally'}
                 </span>
                 <span
                   title={BUILD_TIMESTAMP ? `Build: ${BUILD_TIMESTAMP}` : BUILD_LABEL}
                   data-build-version={BUILD_LABEL}
-                  className="text-[10.5px] text-[#94A3B8] tabular truncate select-all"
+                  className="text-[10.5px] text-[#94A3B8] dark:text-[#64748B] tabular truncate select-all"
                 >
                   {BUILD_LABEL}
                 </span>
@@ -1270,9 +1350,9 @@ export const SettingsDrawer: React.FC<SettingsDrawerProps> = ({
               <button
                 type="button"
                 onClick={onClose}
-                className="h-8 px-3.5 inline-flex items-center gap-1.5 rounded-md border border-[#CBD5E1] bg-[#FFFFFF] font-medium text-[#0F172A] hover:bg-[#F1F5F9] whitespace-nowrap shrink-0"
+                className="h-8 px-3.5 inline-flex items-center gap-1.5 rounded-md border border-[#CBD5E1] dark:border-[#334155] bg-[#FFFFFF] dark:bg-[#111827] font-medium text-[#0F172A] dark:text-[#F1F5F9] hover:bg-[#F1F5F9] dark:hover:bg-[#1E293B] whitespace-nowrap shrink-0"
               >
-                <ArrowLeft className="w-3.5 h-3.5 text-[#64748B]" />
+                <ArrowLeft className="w-3.5 h-3.5 text-[#64748B] dark:text-[#94A3B8]" />
                 <span>{da ? 'Tilbage' : 'Back'}</span>
               </button>
             </div>

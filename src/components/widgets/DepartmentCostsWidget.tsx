@@ -76,10 +76,10 @@ export const DepartmentCostsWidget: React.FC<DepartmentCostsWidgetProps> = ({
 
   return (
     <div className="flex flex-col gap-3.5">
-      <div className="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-[#F1F5F9] text-[12px] tabular">
-        <span className="text-[#64748B]">
+      <div className="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-[#F1F5F9] dark:border-[#1E293B] text-[12px] tabular">
+        <span className="text-[#64748B] dark:text-[#94A3B8]">
           {da ? 'Allokeret' : 'Allocated'}{' '}
-          <strong className="font-semibold text-[#0F172A]">
+          <strong className="font-semibold text-[#0F172A] dark:text-[#F1F5F9]">
             {formatMoney(totalActualDkk, currency, { eurRate })}
           </strong>{' '}
           {da ? 'af' : 'of'} {formatMoney(totalBudgetDkk, currency, { eurRate })}
@@ -87,7 +87,7 @@ export const DepartmentCostsWidget: React.FC<DepartmentCostsWidgetProps> = ({
         <button
           type="button"
           onClick={() => setAdding((v) => !v)}
-          className="no-print inline-flex items-center gap-1 font-medium text-[#4338CA] hover:text-[#312E81] transition-colors whitespace-nowrap"
+          className="no-print inline-flex items-center gap-1 font-medium text-[#4338CA] dark:text-[#93A8E8] hover:text-[#312E81] dark:hover:text-[#B5C6F5] transition-colors whitespace-nowrap"
         >
           <Plus className="w-3.5 h-3.5" />
           <span>
@@ -105,14 +105,14 @@ export const DepartmentCostsWidget: React.FC<DepartmentCostsWidgetProps> = ({
       {adding && (
         <form
           onSubmit={handleAdd}
-          className="no-print grid grid-cols-12 gap-2 p-3 rounded-md bg-[#F8FAFC] border border-[#E2E8F0]"
+          className="no-print grid grid-cols-12 gap-2 p-3 rounded-md bg-[#F8FAFC] dark:bg-[#0F172A] border border-[#E2E8F0] dark:border-[#1E293B]"
         >
           <input
             type="text"
             value={deptName}
             onChange={(e) => setDeptName(e.target.value)}
             placeholder={da ? 'Afdelingsnavn' : 'Department name'}
-            className="col-span-12 sm:col-span-4 h-8 px-2.5 text-[12px] bg-[#FFFFFF] border border-[#CBD5E1] rounded"
+            className="col-span-12 sm:col-span-4 h-8 px-2.5 text-[12px] bg-[#FFFFFF] dark:bg-[#111827] border border-[#CBD5E1] dark:border-[#334155] rounded"
             required
           />
           <input
@@ -122,7 +122,7 @@ export const DepartmentCostsWidget: React.FC<DepartmentCostsWidgetProps> = ({
             value={budgetInput}
             onChange={(e) => setBudgetInput(e.target.value)}
             placeholder={`Budget (${currency})`}
-            className="col-span-6 sm:col-span-3 h-8 px-2 text-[12px] bg-[#FFFFFF] border border-[#CBD5E1] rounded tabular"
+            className="col-span-6 sm:col-span-3 h-8 px-2 text-[12px] bg-[#FFFFFF] dark:bg-[#111827] border border-[#CBD5E1] dark:border-[#334155] rounded tabular"
             required
           />
           <input
@@ -132,20 +132,20 @@ export const DepartmentCostsWidget: React.FC<DepartmentCostsWidgetProps> = ({
             value={spendInput}
             onChange={(e) => setSpendInput(e.target.value)}
             placeholder={`OPEX (${currency})`}
-            className="col-span-6 sm:col-span-3 h-8 px-2 text-[12px] bg-[#FFFFFF] border border-[#CBD5E1] rounded tabular"
+            className="col-span-6 sm:col-span-3 h-8 px-2 text-[12px] bg-[#FFFFFF] dark:bg-[#111827] border border-[#CBD5E1] dark:border-[#334155] rounded tabular"
           />
           <button
             type="submit"
-            className="col-span-12 sm:col-span-2 h-8 px-2 text-[12px] font-medium bg-[#0F172A] text-[#FFFFFF] rounded hover:bg-[#1E293B]"
+            className="col-span-12 sm:col-span-2 h-8 px-2 text-[12px] font-medium bg-[#0F172A] dark:bg-[#F1F5F9] dark:text-[#0B1120] text-[#FFFFFF] rounded hover:bg-[#1E293B] dark:hover:bg-[#E2E8F0]"
           >
             {da ? 'Tilføj' : 'Add'}
           </button>
         </form>
       )}
 
-      <div className="divide-y divide-[#F1F5F9]">
+      <div className="divide-y divide-[#F1F5F9] dark:divide-[#1E293B]">
         {rows.length === 0 && !adding && (
-          <div className="py-5 text-center text-[12px] text-[#64748B]">
+          <div className="py-5 text-center text-[12px] text-[#64748B] dark:text-[#94A3B8]">
             {da
               ? 'Ingen afdelingsbudgetter oprettet endnu.'
               : 'No department budgets created yet.'}
@@ -164,8 +164,8 @@ export const DepartmentCostsWidget: React.FC<DepartmentCostsWidgetProps> = ({
             <div key={dept.id} className="group py-3 first:pt-0 last:pb-0">
               <div className="flex items-baseline justify-between gap-2 text-[12px]">
                 <div className="min-w-0">
-                  <span className="font-semibold text-[#0F172A]">{dept.department}</span>
-                  <span className="ml-2 text-[11px] text-[#64748B] tabular">
+                  <span className="font-semibold text-[#0F172A] dark:text-[#F1F5F9]">{dept.department}</span>
+                  <span className="ml-2 text-[11px] text-[#64748B] dark:text-[#94A3B8] tabular">
                     {da ? 'Løn' : 'Payroll'} {formatMoney(dept.payrollDkk, currency, { eurRate })}{' '}
                     · OPEX{' '}
                     <InlineEditableAmount
@@ -176,7 +176,7 @@ export const DepartmentCostsWidget: React.FC<DepartmentCostsWidgetProps> = ({
                       onSaveDkk={(val) =>
                         onUpdateDepartment(dept.id, 'nonPayrollSpendDkk', val)
                       }
-                      className="text-[11px] text-[#475569] font-medium"
+                      className="text-[11px] text-[#475569] dark:text-[#94A3B8] font-medium"
                       inputWidthClass="w-20"
                       title={
                         da
@@ -188,10 +188,10 @@ export const DepartmentCostsWidget: React.FC<DepartmentCostsWidgetProps> = ({
                 </div>
 
                 <div className="inline-flex items-center gap-1.5 shrink-0 tabular">
-                  <span className="font-semibold text-[#0F172A]">
+                  <span className="font-semibold text-[#0F172A] dark:text-[#F1F5F9]">
                     {formatMoney(dept.totalSpendDkk, currency, { eurRate })}
                   </span>
-                  <span className="text-[#94A3B8]">/</span>
+                  <span className="text-[#94A3B8] dark:text-[#64748B]">/</span>
                   <InlineEditableAmount
                     amountDkk={dept.monthlyBudgetDkk}
                     currency={currency}
@@ -200,7 +200,7 @@ export const DepartmentCostsWidget: React.FC<DepartmentCostsWidgetProps> = ({
                     onSaveDkk={(val) =>
                       onUpdateDepartment(dept.id, 'monthlyBudgetDkk', val)
                     }
-                    className="text-[#64748B]"
+                    className="text-[#64748B] dark:text-[#94A3B8]"
                     title={
                       da
                         ? `Redigér månedligt budget for ${dept.department}`
@@ -211,7 +211,7 @@ export const DepartmentCostsWidget: React.FC<DepartmentCostsWidgetProps> = ({
                     type="button"
                     onClick={() => onDeleteDepartment(dept.id)}
                     aria-label={da ? `Fjern ${dept.department}` : `Remove ${dept.department}`}
-                    className="no-print text-[#94A3B8] hover:text-[#BE123C] opacity-0 group-hover:opacity-100 transition-opacity ml-0.5"
+                    className="no-print text-[#94A3B8] dark:text-[#64748B] hover:text-[#BE123C] dark:hover:text-[#FDA4AF] opacity-0 group-hover:opacity-100 transition-opacity ml-0.5"
                   >
                     <Trash2 className="w-3.5 h-3.5" />
                   </button>
@@ -219,7 +219,7 @@ export const DepartmentCostsWidget: React.FC<DepartmentCostsWidgetProps> = ({
               </div>
 
               <div className="mt-2 flex items-center gap-2.5">
-                <div className="flex-1 h-1.5 bg-[#F1F5F9] rounded-full overflow-hidden">
+                <div className="flex-1 h-1.5 bg-[#F1F5F9] dark:bg-[#1E293B] rounded-full overflow-hidden">
                   <div
                     className={`h-full rounded-full ${barColor}`}
                     style={{ width: `${Math.min(100, dept.pct)}%` }}
@@ -228,10 +228,10 @@ export const DepartmentCostsWidget: React.FC<DepartmentCostsWidgetProps> = ({
                 <span
                   className={`text-[11px] tabular w-16 text-right ${
                     isOver
-                      ? 'text-[#BE123C] font-medium'
+                      ? 'text-[#BE123C] dark:text-[#FB7185] font-medium'
                       : isNear
-                      ? 'text-[#B45309] font-medium'
-                      : 'text-[#64748B]'
+                      ? 'text-[#B45309] dark:text-[#FBBF24] font-medium'
+                      : 'text-[#64748B] dark:text-[#94A3B8]'
                   }`}
                 >
                   {isOver

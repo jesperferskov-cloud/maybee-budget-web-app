@@ -70,21 +70,21 @@ export const BudgetAllocationWidget: React.FC<BudgetAllocationWidgetProps> = ({
   return (
     <div className="flex flex-col gap-3.5">
       {/* Fixed vs Variable Summary Split */}
-      <div className="pb-3 border-b border-[#F1F5F9] flex flex-col gap-2">
+      <div className="pb-3 border-b border-[#F1F5F9] dark:border-[#1E293B] flex flex-col gap-2">
         <div className="flex flex-wrap items-center justify-between gap-2 text-[12px]">
           <div className="flex items-center gap-3 tabular">
-            <span className="text-[#475569]">
+            <span className="text-[#475569] dark:text-[#94A3B8]">
               {da ? 'Faste' : 'Fixed'}{' '}
-              <strong className="font-semibold text-[#0F172A]">
+              <strong className="font-semibold text-[#0F172A] dark:text-[#F1F5F9]">
                 {formatMoney(fixedTotalDkk, currency, { eurRate })}
               </strong>
             </span>
-            <span className="text-[#CBD5E1]" aria-hidden="true">
+            <span className="text-[#CBD5E1] dark:text-[#334155]" aria-hidden="true">
               ·
             </span>
-            <span className="text-[#475569]">
+            <span className="text-[#475569] dark:text-[#94A3B8]">
               {da ? 'Variable / OPEX' : 'Variable / OPEX'}{' '}
-              <strong className="font-semibold text-[#4338CA]">
+              <strong className="font-semibold text-[#4338CA] dark:text-[#93A8E8]">
                 {formatMoney(variableAndOpexDkk, currency, { eurRate })}
               </strong>
             </span>
@@ -93,7 +93,7 @@ export const BudgetAllocationWidget: React.FC<BudgetAllocationWidgetProps> = ({
           <button
             type="button"
             onClick={() => setAdding((v) => !v)}
-            className="no-print inline-flex items-center gap-1 text-[12px] font-medium text-[#4338CA] hover:text-[#312E81] transition-colors whitespace-nowrap"
+            className="no-print inline-flex items-center gap-1 text-[12px] font-medium text-[#4338CA] dark:text-[#93A8E8] hover:text-[#312E81] dark:hover:text-[#B5C6F5] transition-colors whitespace-nowrap"
           >
             <Plus className="w-3.5 h-3.5" />
             <span>
@@ -109,9 +109,9 @@ export const BudgetAllocationWidget: React.FC<BudgetAllocationWidgetProps> = ({
         </div>
 
         {/* Proportions bar */}
-        <div className="h-1.5 bg-[#E2E8F0] rounded-full overflow-hidden flex">
+        <div className="h-1.5 bg-[#E2E8F0] dark:bg-[#1E293B] rounded-full overflow-hidden flex">
           <div
-            className="h-full bg-[#0F172A]"
+            className="h-full bg-[#0F172A] dark:bg-[#F1F5F9] dark:text-[#0B1120]"
             style={{ width: `${Math.min(100, fixedSharePct)}%` }}
             title={`${da ? 'Faste' : 'Fixed'}: ${formatPercent(fixedSharePct, 0, language)}`}
           />
@@ -132,20 +132,20 @@ export const BudgetAllocationWidget: React.FC<BudgetAllocationWidgetProps> = ({
       {adding && (
         <form
           onSubmit={handleAdd}
-          className="no-print grid grid-cols-12 gap-2 p-3 rounded-md bg-[#F8FAFC] border border-[#E2E8F0]"
+          className="no-print grid grid-cols-12 gap-2 p-3 rounded-md bg-[#F8FAFC] dark:bg-[#0F172A] border border-[#E2E8F0] dark:border-[#1E293B]"
         >
           <input
             type="text"
             value={newName}
             onChange={(e) => setNewName(e.target.value)}
             placeholder={da ? 'Kategorinavn' : 'Category name'}
-            className="col-span-12 sm:col-span-5 h-8 px-2.5 text-[12px] bg-[#FFFFFF] border border-[#CBD5E1] rounded text-[#0F172A]"
+            className="col-span-12 sm:col-span-5 h-8 px-2.5 text-[12px] bg-[#FFFFFF] dark:bg-[#111827] border border-[#CBD5E1] dark:border-[#334155] rounded text-[#0F172A] dark:text-[#F1F5F9]"
             required
           />
           <select
             value={newGroup}
             onChange={(e) => setNewGroup(e.target.value as BudgetGroup)}
-            className="col-span-6 sm:col-span-3 h-8 px-2 text-[12px] bg-[#FFFFFF] border border-[#CBD5E1] rounded text-[#0F172A]"
+            className="col-span-6 sm:col-span-3 h-8 px-2 text-[12px] bg-[#FFFFFF] dark:bg-[#111827] border border-[#CBD5E1] dark:border-[#334155] rounded text-[#0F172A] dark:text-[#F1F5F9]"
           >
             <option value="fixed">{da ? 'Fast' : 'Fixed'}</option>
             <option value="variable">{da ? 'Variabel' : 'Variable'}</option>
@@ -158,21 +158,21 @@ export const BudgetAllocationWidget: React.FC<BudgetAllocationWidgetProps> = ({
             value={newLimit}
             onChange={(e) => setNewLimit(e.target.value)}
             placeholder={da ? `Loft (${currency})` : `Cap (${currency})`}
-            className="col-span-6 sm:col-span-2 h-8 px-2 text-[12px] bg-[#FFFFFF] border border-[#CBD5E1] rounded text-[#0F172A] tabular"
+            className="col-span-6 sm:col-span-2 h-8 px-2 text-[12px] bg-[#FFFFFF] dark:bg-[#111827] border border-[#CBD5E1] dark:border-[#334155] rounded text-[#0F172A] dark:text-[#F1F5F9] tabular"
             required
           />
           <button
             type="submit"
-            className="col-span-12 sm:col-span-2 h-8 px-2.5 text-[12px] font-medium bg-[#0F172A] text-[#FFFFFF] rounded hover:bg-[#1E293B] transition-colors whitespace-nowrap"
+            className="col-span-12 sm:col-span-2 h-8 px-2.5 text-[12px] font-medium bg-[#0F172A] dark:bg-[#F1F5F9] dark:text-[#0B1120] text-[#FFFFFF] rounded hover:bg-[#1E293B] dark:hover:bg-[#E2E8F0] transition-colors whitespace-nowrap"
           >
             {da ? 'Tilføj' : 'Add'}
           </button>
         </form>
       )}
 
-      <div className="divide-y divide-[#F1F5F9]">
+      <div className="divide-y divide-[#F1F5F9] dark:divide-[#1E293B]">
         {workspace.budgets.length === 0 && !adding && (
-          <div className="py-5 text-center text-[12px] text-[#64748B]">
+          <div className="py-5 text-center text-[12px] text-[#64748B] dark:text-[#94A3B8]">
             {da
               ? 'Ingen budgetkategorier tilføjet endnu.'
               : 'No budget categories added yet.'}
@@ -190,25 +190,25 @@ export const BudgetAllocationWidget: React.FC<BudgetAllocationWidgetProps> = ({
             : isNear
             ? 'bg-[#B45309]'
             : cat.group === 'fixed'
-            ? 'bg-[#0F172A]'
+            ? 'bg-[#0F172A] dark:bg-[#F1F5F9] dark:text-[#0B1120]'
             : 'bg-[#4338CA]';
 
           return (
             <div key={cat.id} className="group py-2.5 first:pt-0 last:pb-0">
               <div className="flex items-center justify-between gap-2 text-[12px]">
                 <div className="flex items-center gap-2 min-w-0">
-                  <span className="font-medium text-[#0F172A] truncate">{cat.name}</span>
-                  <span className="text-[#94A3B8]" aria-hidden="true">
+                  <span className="font-medium text-[#0F172A] dark:text-[#F1F5F9] truncate">{cat.name}</span>
+                  <span className="text-[#94A3B8] dark:text-[#64748B]" aria-hidden="true">
                     ·
                   </span>
-                  <span className="text-[11px] text-[#64748B]">{groupLabel(cat.group)}</span>
+                  <span className="text-[11px] text-[#64748B] dark:text-[#94A3B8]">{groupLabel(cat.group)}</span>
                 </div>
 
                 <div className="flex items-center gap-1.5 shrink-0 tabular">
-                  <span className="font-medium text-[#0F172A]">
+                  <span className="font-medium text-[#0F172A] dark:text-[#F1F5F9]">
                     {formatMoney(spentDkk, currency, { eurRate })}
                   </span>
-                  <span className="text-[#94A3B8]">/</span>
+                  <span className="text-[#94A3B8] dark:text-[#64748B]">/</span>
 
                   <InlineEditableAmount
                     amountDkk={cat.monthlyLimitDkk}
@@ -216,7 +216,7 @@ export const BudgetAllocationWidget: React.FC<BudgetAllocationWidgetProps> = ({
                     eurRate={eurRate}
                     language={language}
                     onSaveDkk={(val) => onUpdateLimit(cat.id, val)}
-                    className="text-[#64748B]"
+                    className="text-[#64748B] dark:text-[#94A3B8]"
                     title={
                       da
                         ? `Redigér månedsloft for ${cat.name}`
@@ -228,7 +228,7 @@ export const BudgetAllocationWidget: React.FC<BudgetAllocationWidgetProps> = ({
                     type="button"
                     onClick={() => onDeleteCategory(cat.id)}
                     aria-label={da ? `Fjern ${cat.name}` : `Remove ${cat.name}`}
-                    className="no-print text-[#94A3B8] hover:text-[#BE123C] opacity-0 group-hover:opacity-100 transition-opacity"
+                    className="no-print text-[#94A3B8] dark:text-[#64748B] hover:text-[#BE123C] dark:hover:text-[#FDA4AF] opacity-0 group-hover:opacity-100 transition-opacity"
                   >
                     <Trash2 className="w-3 h-3" />
                   </button>
@@ -236,7 +236,7 @@ export const BudgetAllocationWidget: React.FC<BudgetAllocationWidgetProps> = ({
               </div>
 
               <div className="mt-1.5 flex items-center gap-2.5">
-                <div className="flex-1 h-1.5 bg-[#F1F5F9] rounded-full overflow-hidden">
+                <div className="flex-1 h-1.5 bg-[#F1F5F9] dark:bg-[#1E293B] rounded-full overflow-hidden">
                   <div
                     className={`h-full rounded-full ${barColor}`}
                     style={{ width: `${clampedPct}%` }}
@@ -245,10 +245,10 @@ export const BudgetAllocationWidget: React.FC<BudgetAllocationWidgetProps> = ({
                 <span
                   className={`text-[11px] tabular w-16 text-right ${
                     isOver
-                      ? 'text-[#BE123C] font-medium'
+                      ? 'text-[#BE123C] dark:text-[#FB7185] font-medium'
                       : isNear
-                      ? 'text-[#B45309] font-medium'
-                      : 'text-[#64748B]'
+                      ? 'text-[#B45309] dark:text-[#FBBF24] font-medium'
+                      : 'text-[#64748B] dark:text-[#94A3B8]'
                   }`}
                 >
                   {isOver

@@ -382,7 +382,7 @@ export const AppLockScreen: React.FC<AppLockScreenProps> = ({
   const totpJoined = totpDigits.join('');
 
   return (
-    <div className="min-h-screen bg-[#F8FAFC] text-[#0F172A] flex flex-col">
+    <div className="min-h-screen bg-[#F8FAFC] dark:bg-[#0B1120] text-[#0F172A] dark:text-[#F1F5F9] flex flex-col">
       {/* Quiet Viewport Corner Globe Locale & Currency Switch */}
       <div className="w-full max-w-[1440px] mx-auto px-4 sm:px-6 pt-4 flex items-center justify-end">
         <LocaleGlobeDropdown
@@ -397,9 +397,9 @@ export const AppLockScreen: React.FC<AppLockScreenProps> = ({
       {/* Centered Focused Lock Card */}
       <main className="flex-1 flex items-center justify-center px-4 py-8">
         <div className="w-full max-w-[424px] space-y-4">
-          <div className="bg-[#FFFFFF] border border-[#E2E8F0] rounded-lg overflow-hidden">
+          <div className="bg-[#FFFFFF] dark:bg-[#111827] border border-[#E2E8F0] dark:border-[#1E293B] rounded-lg overflow-hidden">
             {/* Card Header with Brand Mark & Discreet Lock Icon */}
-            <div className="px-6 py-5 border-b border-[#E2E8F0] space-y-3.5">
+            <div className="px-6 py-5 border-b border-[#E2E8F0] dark:border-[#1E293B] space-y-3.5">
               <div className="flex items-center justify-between gap-3">
                 <div className="flex items-center gap-2.5">
                   <svg
@@ -416,7 +416,7 @@ export const AppLockScreen: React.FC<AppLockScreenProps> = ({
                       width="17"
                       height="17"
                       rx="4"
-                      stroke="#172A3A"
+                      className="stroke-[#172A3A] dark:stroke-[#F1F5F9]"
                       strokeWidth="1.5"
                     />
                     <line
@@ -424,7 +424,7 @@ export const AppLockScreen: React.FC<AppLockScreenProps> = ({
                       y1="6.5"
                       x2="14"
                       y2="6.5"
-                      stroke="#6B5E4F"
+                      className="stroke-[#6B5E4F] dark:stroke-[#D6C7B5]"
                       strokeWidth="1.5"
                     />
                     <line
@@ -432,7 +432,7 @@ export const AppLockScreen: React.FC<AppLockScreenProps> = ({
                       y1="10"
                       x2="11.5"
                       y2="10"
-                      stroke="#1A6B62"
+                      className="stroke-[#1A6B62] dark:stroke-[#34D399]"
                       strokeWidth="1.5"
                     />
                     <line
@@ -440,19 +440,19 @@ export const AppLockScreen: React.FC<AppLockScreenProps> = ({
                       y1="13.5"
                       x2="14"
                       y2="13.5"
-                      stroke="#3A4C86"
+                      className="stroke-[#3A4C86] dark:stroke-[#93A8E8]"
                       strokeWidth="1.5"
                     />
                   </svg>
                   <span className="text-[15px] tracking-[-0.02em] whitespace-nowrap">
-                    <span className="font-semibold text-[#0F172A]">maybee</span>{' '}
-                    <span className="font-medium text-[#526273]">budget</span>
+                    <span className="font-semibold text-[#0F172A] dark:text-[#F1F5F9]">maybee</span>{' '}
+                    <span className="font-medium text-[#526273] dark:text-[#94A3B8]">budget</span>
                   </span>
                 </div>
 
                 <div
                   aria-hidden="true"
-                  className="w-8 h-8 rounded-md bg-[#F8FAFC] border border-[#E2E8F0] inline-flex items-center justify-center text-[#475569] shrink-0"
+                  className="w-8 h-8 rounded-md bg-[#F8FAFC] dark:bg-[#0F172A] border border-[#E2E8F0] dark:border-[#1E293B] inline-flex items-center justify-center text-[#475569] dark:text-[#94A3B8] shrink-0"
                 >
                   {step === 'passcode' ? (
                     <Lock className="w-4 h-4" />
@@ -465,7 +465,7 @@ export const AppLockScreen: React.FC<AppLockScreenProps> = ({
               </div>
 
               <div>
-                <h1 className="text-[16px] font-semibold text-[#0F172A] tracking-[-0.01em]">
+                <h1 className="text-[16px] font-semibold text-[#0F172A] dark:text-[#F1F5F9] tracking-[-0.01em]">
                   {step === 'passcode'
                     ? da
                       ? 'Lås maybee budget op'
@@ -478,7 +478,7 @@ export const AppLockScreen: React.FC<AppLockScreenProps> = ({
                     ? 'Indtast 6-cifret kode fra din authenticator-app'
                     : 'Enter 6-digit code from your authenticator app'}
                 </h1>
-                <p className="text-[12.5px] text-[#64748B] mt-1 leading-relaxed">
+                <p className="text-[12.5px] text-[#64748B] dark:text-[#94A3B8] mt-1 leading-relaxed">
                   {step === 'passcode'
                     ? da
                       ? 'Indtast din app-adgangskode for at fortsætte.'
@@ -493,7 +493,7 @@ export const AppLockScreen: React.FC<AppLockScreenProps> = ({
                 </p>
 
                 {step === 'passcode' && reasonBadgeText && (
-                  <p className="text-[11.5px] text-[#475569] mt-2 pt-2 border-t border-[#F1F5F9]">
+                  <p className="text-[11.5px] text-[#475569] dark:text-[#94A3B8] mt-2 pt-2 border-t border-[#F1F5F9] dark:border-[#1E293B]">
                     {reasonBadgeText}
                   </p>
                 )}
@@ -506,7 +506,7 @@ export const AppLockScreen: React.FC<AppLockScreenProps> = ({
                 <div>
                   <label
                     htmlFor="app-lock-passcode"
-                    className="block text-[12px] font-medium text-[#334155] mb-1.5"
+                    className="block text-[12px] font-medium text-[#334155] dark:text-[#CBD5E1] mb-1.5"
                   >
                     {da ? 'App-adgangskode' : 'App passcode'}
                   </label>
@@ -523,7 +523,7 @@ export const AppLockScreen: React.FC<AppLockScreenProps> = ({
                       autoComplete="current-password"
                       disabled={submitting || cooldownLeftSec > 0}
                       placeholder={da ? 'Indtast app-adgangskode' : 'Enter app passcode'}
-                      className="w-full h-10 pl-3 pr-10 rounded-md border border-[#CBD5E1] bg-[#FFFFFF] text-[14px] text-[#0F172A] focus:outline-none focus:border-[#172A3A] disabled:bg-[#F8FAFC] disabled:text-[#94A3B8]"
+                      className="w-full h-10 pl-3 pr-10 rounded-md border border-[#CBD5E1] dark:border-[#334155] bg-[#FFFFFF] dark:bg-[#111827] text-[14px] text-[#0F172A] dark:text-[#F1F5F9] focus:outline-none focus:border-[#172A3A] dark:focus:border-[#93A8E8] disabled:bg-[#F8FAFC] dark:disabled:bg-[#0F172A] disabled:text-[#94A3B8] dark:disabled:text-[#475569]"
                       required
                     />
                     <button
@@ -538,7 +538,7 @@ export const AppLockScreen: React.FC<AppLockScreenProps> = ({
                           ? 'Vis adgangskode'
                           : 'Show passcode'
                       }
-                      className="absolute right-2 top-1/2 -translate-y-1/2 w-7 h-7 inline-flex items-center justify-center rounded text-[#64748B] hover:text-[#0F172A]"
+                      className="absolute right-2 top-1/2 -translate-y-1/2 w-7 h-7 inline-flex items-center justify-center rounded text-[#64748B] dark:text-[#94A3B8] hover:text-[#0F172A] dark:hover:text-[#F1F5F9]"
                     >
                       {showPasscode ? (
                         <EyeOff className="w-4 h-4" />
@@ -550,8 +550,8 @@ export const AppLockScreen: React.FC<AppLockScreenProps> = ({
                 </div>
 
                 {securityConfig.totpEnabled && (
-                  <div className="text-[11.5px] text-[#64748B] flex items-center gap-1.5 tabular">
-                    <Smartphone className="w-3.5 h-3.5 text-[#475569] shrink-0" />
+                  <div className="text-[11.5px] text-[#64748B] dark:text-[#94A3B8] flex items-center gap-1.5 tabular">
+                    <Smartphone className="w-3.5 h-3.5 text-[#475569] dark:text-[#94A3B8] shrink-0" />
                     <span>
                       {da
                         ? 'Trin 1 af 2 · Herefter bekræftes med din authenticator-app.'
@@ -563,7 +563,7 @@ export const AppLockScreen: React.FC<AppLockScreenProps> = ({
                 {error && (
                   <div
                     role="alert"
-                    className="px-3 py-2 rounded-md bg-[#FFF1F2] border border-[#FECDD3] text-[12px] text-[#B42840] flex items-start gap-2"
+                    className="px-3 py-2 rounded-md bg-[#FFF1F2] dark:bg-[#3B111C]/55 border border-[#FECDD3] dark:border-[#6B1D30] text-[12px] text-[#B42840] dark:text-[#FB7185] flex items-start gap-2"
                   >
                     <AlertTriangle className="w-3.5 h-3.5 shrink-0 mt-0.5" />
                     <span className="tabular">{error}</span>
@@ -573,7 +573,7 @@ export const AppLockScreen: React.FC<AppLockScreenProps> = ({
                 <button
                   type="submit"
                   disabled={submitting || cooldownLeftSec > 0}
-                  className="w-full h-10 px-4 rounded-md bg-[#172A3A] text-[#FFFFFF] text-[13px] font-medium hover:bg-[#223B50] disabled:opacity-50 transition-colors tabular"
+                  className="w-full h-10 px-4 rounded-md bg-[#172A3A] dark:bg-[#F1F5F9] dark:text-[#0B1120] text-[#FFFFFF] text-[13px] font-medium hover:bg-[#223B50] dark:hover:bg-[#E2E8F0] disabled:opacity-50 transition-colors tabular"
                 >
                   {cooldownLeftSec > 0
                     ? da
@@ -594,10 +594,10 @@ export const AppLockScreen: React.FC<AppLockScreenProps> = ({
                 {!useRecoveryMode ? (
                   <div className="space-y-2">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="text-[12px] font-medium text-[#334155]">
+                      <span className="text-[12px] font-medium text-[#334155] dark:text-[#CBD5E1]">
                         {da ? '6-cifret engangskode' : '6-digit verification code'}
                       </span>
-                      <span className="text-[11px] text-[#64748B] tabular">
+                      <span className="text-[11px] text-[#64748B] dark:text-[#94A3B8] tabular">
                         {da ? 'Trin 2 af 2' : 'Step 2 of 2'}
                       </span>
                     </div>
@@ -616,7 +616,7 @@ export const AppLockScreen: React.FC<AppLockScreenProps> = ({
                           {index === 3 && (
                             <span
                               aria-hidden="true"
-                              className="text-[#CBD5E1] font-mono text-[16px] select-none px-0.5"
+                              className="text-[#CBD5E1] dark:text-[#334155] font-mono text-[16px] select-none px-0.5"
                             >
                               –
                             </span>
@@ -642,7 +642,7 @@ export const AppLockScreen: React.FC<AppLockScreenProps> = ({
                                 : `Digit ${index + 1} of 6`
                             }
                             disabled={submitting || cooldownLeftSec > 0}
-                            className="w-11 h-12 rounded-md border border-[#CBD5E1] bg-[#FFFFFF] font-mono text-[20px] font-semibold tabular text-center text-[#0F172A] focus:outline-none focus:border-[#172A3A] disabled:bg-[#F8FAFC] disabled:text-[#94A3B8]"
+                            className="w-11 h-12 rounded-md border border-[#CBD5E1] dark:border-[#334155] bg-[#FFFFFF] dark:bg-[#111827] font-mono text-[20px] font-semibold tabular text-center text-[#0F172A] dark:text-[#F1F5F9] focus:outline-none focus:border-[#172A3A] dark:focus:border-[#93A8E8] disabled:bg-[#F8FAFC] dark:disabled:bg-[#0F172A] disabled:text-[#94A3B8] dark:disabled:text-[#475569]"
                           />
                         </React.Fragment>
                       ))}
@@ -652,7 +652,7 @@ export const AppLockScreen: React.FC<AppLockScreenProps> = ({
                   <div>
                     <label
                       htmlFor="app-lock-recovery"
-                      className="block text-[12px] font-medium text-[#334155] mb-1.5"
+                      className="block text-[12px] font-medium text-[#334155] dark:text-[#CBD5E1] mb-1.5"
                     >
                       {da
                         ? 'Engangs-gendannelseskode (XXXX-XXXX)'
@@ -671,7 +671,7 @@ export const AppLockScreen: React.FC<AppLockScreenProps> = ({
                       spellCheck={false}
                       disabled={submitting || cooldownLeftSec > 0}
                       placeholder="ABCD-EFGH"
-                      className="w-full h-11 px-3 rounded-md border border-[#CBD5E1] bg-[#FFFFFF] text-[16px] font-mono tabular tracking-[0.14em] text-center text-[#0F172A] uppercase focus:outline-none focus:border-[#172A3A] disabled:bg-[#F8FAFC]"
+                      className="w-full h-11 px-3 rounded-md border border-[#CBD5E1] dark:border-[#334155] bg-[#FFFFFF] dark:bg-[#111827] text-[16px] font-mono tabular tracking-[0.14em] text-center text-[#0F172A] dark:text-[#F1F5F9] uppercase focus:outline-none focus:border-[#172A3A] dark:focus:border-[#93A8E8] disabled:bg-[#F8FAFC] dark:disabled:bg-[#0F172A]"
                       required
                     />
                   </div>
@@ -680,7 +680,7 @@ export const AppLockScreen: React.FC<AppLockScreenProps> = ({
                 {error && (
                   <div
                     role="alert"
-                    className="px-3 py-2 rounded-md bg-[#FFF1F2] border border-[#FECDD3] text-[12px] text-[#B42840] flex items-start gap-2"
+                    className="px-3 py-2 rounded-md bg-[#FFF1F2] dark:bg-[#3B111C]/55 border border-[#FECDD3] dark:border-[#6B1D30] text-[12px] text-[#B42840] dark:text-[#FB7185] flex items-start gap-2"
                   >
                     <AlertTriangle className="w-3.5 h-3.5 shrink-0 mt-0.5" />
                     <span className="tabular">{error}</span>
@@ -694,7 +694,7 @@ export const AppLockScreen: React.FC<AppLockScreenProps> = ({
                     cooldownLeftSec > 0 ||
                     (!useRecoveryMode && totpJoined.length !== 6)
                   }
-                  className="w-full h-10 px-4 rounded-md bg-[#172A3A] text-[#FFFFFF] text-[13px] font-medium hover:bg-[#223B50] disabled:opacity-50 transition-colors tabular"
+                  className="w-full h-10 px-4 rounded-md bg-[#172A3A] dark:bg-[#F1F5F9] dark:text-[#0B1120] text-[#FFFFFF] text-[13px] font-medium hover:bg-[#223B50] dark:hover:bg-[#E2E8F0] disabled:opacity-50 transition-colors tabular"
                 >
                   {cooldownLeftSec > 0
                     ? da
@@ -709,7 +709,7 @@ export const AppLockScreen: React.FC<AppLockScreenProps> = ({
                     : 'Verify'}
                 </button>
 
-                <div className="pt-2.5 border-t border-[#F1F5F9] flex flex-wrap items-center justify-between gap-2 text-[12px]">
+                <div className="pt-2.5 border-t border-[#F1F5F9] dark:border-[#1E293B] flex flex-wrap items-center justify-between gap-2 text-[12px]">
                   <button
                     type="button"
                     onClick={() => {
@@ -720,7 +720,7 @@ export const AppLockScreen: React.FC<AppLockScreenProps> = ({
                       setError('');
                       setStep('passcode');
                     }}
-                    className="inline-flex items-center gap-1 text-[#64748B] hover:text-[#0F172A]"
+                    className="inline-flex items-center gap-1 text-[#64748B] dark:text-[#94A3B8] hover:text-[#0F172A] dark:hover:text-[#F1F5F9]"
                   >
                     <ArrowLeft className="w-3.5 h-3.5" />
                     <span>{da ? 'Tilbage' : 'Back'}</span>
@@ -733,9 +733,9 @@ export const AppLockScreen: React.FC<AppLockScreenProps> = ({
                         setUseRecoveryMode((v) => !v);
                         setError('');
                       }}
-                      className="inline-flex items-center gap-1 font-medium text-[#475569] hover:text-[#0F172A] underline-offset-2 hover:underline"
+                      className="inline-flex items-center gap-1 font-medium text-[#475569] dark:text-[#94A3B8] hover:text-[#0F172A] dark:hover:text-[#F1F5F9] underline-offset-2 hover:underline"
                     >
-                      <KeyRound className="w-3.5 h-3.5 text-[#64748B]" />
+                      <KeyRound className="w-3.5 h-3.5 text-[#64748B] dark:text-[#94A3B8]" />
                       <span>
                         {useRecoveryMode
                           ? da
@@ -752,8 +752,8 @@ export const AppLockScreen: React.FC<AppLockScreenProps> = ({
             )}
 
             {/* Calm Local-Only Privacy Footer */}
-            <div className="px-6 py-3 bg-[#F8FAFC] border-t border-[#E2E8F0] flex items-start gap-2 text-[11.5px] text-[#64748B]">
-              <ShieldCheck className="w-3.5 h-3.5 text-[#157A5B] shrink-0 mt-0.5" />
+            <div className="px-6 py-3 bg-[#F8FAFC] dark:bg-[#0F172A] border-t border-[#E2E8F0] dark:border-[#1E293B] flex items-start gap-2 text-[11.5px] text-[#64748B] dark:text-[#94A3B8]">
+              <ShieldCheck className="w-3.5 h-3.5 text-[#157A5B] dark:text-[#34D399] shrink-0 mt-0.5" />
               <span>
                 {da
                   ? '100% lokal verificering i din browser. Ingen adgangskoder eller budgetdata sendes til nogen server.'
@@ -768,14 +768,14 @@ export const AppLockScreen: React.FC<AppLockScreenProps> = ({
               <button
                 type="button"
                 onClick={() => setShowResetPanel(true)}
-                className="text-[11.5px] text-[#64748B] hover:text-[#0F172A] underline-offset-2 hover:underline"
+                className="text-[11.5px] text-[#64748B] dark:text-[#94A3B8] hover:text-[#0F172A] dark:hover:text-[#F1F5F9] underline-offset-2 hover:underline"
               >
                 {da ? 'Glemt lokal adgangskode?' : 'Forgot local passcode?'}
               </button>
             ) : (
-              <div className="p-4 rounded-lg bg-[#FFFFFF] border border-[#E2E8F0] text-left space-y-3">
-                <div className="flex items-start gap-2 text-[12px] text-[#334155]">
-                  <AlertTriangle className="w-4 h-4 text-[#A65F14] shrink-0 mt-0.5" />
+              <div className="p-4 rounded-lg bg-[#FFFFFF] dark:bg-[#111827] border border-[#E2E8F0] dark:border-[#1E293B] text-left space-y-3">
+                <div className="flex items-start gap-2 text-[12px] text-[#334155] dark:text-[#CBD5E1]">
+                  <AlertTriangle className="w-4 h-4 text-[#A65F14] dark:text-[#FBBF24] shrink-0 mt-0.5" />
                   <p className="leading-relaxed">
                     {da
                       ? 'Da alle data gemmes udelukkende lokalt i denne browser, kan en glemt adgangskode ikke nulstilles via e-mail. Du kan kun fjerne låsen ved at slette alle lokale budgetter og sikkerhedsindstillinger på denne enhed.'
@@ -785,7 +785,7 @@ export const AppLockScreen: React.FC<AppLockScreenProps> = ({
                 <div>
                   <label
                     htmlFor="emergency-reset-confirm"
-                    className="block text-[11.5px] font-medium text-[#475569] mb-1"
+                    className="block text-[11.5px] font-medium text-[#475569] dark:text-[#94A3B8] mb-1"
                   >
                     {da
                       ? `Skriv "${resetKeyword}" for at bekræfte fuld lokal nulstilling`
@@ -797,7 +797,7 @@ export const AppLockScreen: React.FC<AppLockScreenProps> = ({
                     value={confirmResetText}
                     onChange={(e) => setConfirmResetText(e.target.value)}
                     placeholder={resetKeyword}
-                    className="w-full h-8 px-2.5 rounded-md border border-[#CBD5E1] text-[12px] text-[#0F172A]"
+                    className="w-full h-8 px-2.5 rounded-md border border-[#CBD5E1] dark:border-[#334155] text-[12px] text-[#0F172A] dark:text-[#F1F5F9]"
                   />
                 </div>
                 <div className="flex items-center justify-end gap-2">
@@ -807,7 +807,7 @@ export const AppLockScreen: React.FC<AppLockScreenProps> = ({
                       setShowResetPanel(false);
                       setConfirmResetText('');
                     }}
-                    className="h-8 px-3 rounded-md border border-[#CBD5E1] bg-[#FFFFFF] text-[11.5px] font-medium text-[#475569] hover:text-[#0F172A]"
+                    className="h-8 px-3 rounded-md border border-[#CBD5E1] dark:border-[#334155] bg-[#FFFFFF] dark:bg-[#111827] text-[11.5px] font-medium text-[#475569] dark:text-[#94A3B8] hover:text-[#0F172A] dark:hover:text-[#F1F5F9]"
                   >
                     {da ? 'Annullér' : 'Cancel'}
                   </button>
