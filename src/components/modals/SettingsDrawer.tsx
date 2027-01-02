@@ -11,6 +11,7 @@ import {
   Eye,
   FileDown,
   HardDrive,
+  HelpCircle,
   KeyRound,
   Lock,
   RefreshCw,
@@ -37,6 +38,7 @@ import { DOMAIN_THEME } from '../../utils/domainTheme';
 import { getModeLabel } from '../../utils/i18n';
 import { isBudgetLocked } from '../../utils/vault';
 import { SecurityModalAction } from './SecuritySetupModal';
+import { HelpSettingsSectionTarget } from './HelpCenterDrawer';
 
 const INACTIVITY_OPTIONS: InactivityTimeoutMinutes[] = [2, 5, 10, 15, 30, 0];
 
@@ -54,6 +56,10 @@ interface SettingsDrawerProps {
   securityConfig: AppSecurityConfig;
   protectedSessionIds: ReadonlySet<string>;
   focusSecurityToken?: number;
+  focusSectionRequest?: {
+    section: HelpSettingsSectionTarget;
+    token: number;
+  } | null;
   onClose: () => void;
   onChangeLanguage: (lang: LanguageCode) => void;
   onChangeCurrency: (currency: CurrencyCode) => void;
@@ -68,11 +74,11 @@ interface SettingsDrawerProps {
   onLockProtectedBudgetNow: (budgetId: string) => void;
   onOpenDataVault: () => void;
   onOpenLocalAiSetup: () => void;
+  onOpenHelp?: () => void;
   onOpenBudget: (budgetId: string) => void;
   onArchiveBudget: (budgetId: string) => void;
   onRestoreArchivedBudget: (budgetId: string) => void;
   onRequestLockBudget: (budget: WorkspaceDataset) => void;
-  onRequestUnlockBudget: (budget: WorkspaceDataset) => void;
   onRequestRemoveBudgetLock: (budget: WorkspaceDataset) => void;
   onOpenExportForBudget: (budgetId: string) => void;
 }
@@ -91,6 +97,7 @@ export const SettingsDrawer: React.FC<SettingsDrawerProps> = ({
   securityConfig,
   protectedSessionIds,
   focusSecurityToken = 0,
+  focusSectionRequest = null,
   onClose,
   onChangeLanguage,
   onChangeCurrency,
@@ -102,11 +109,11 @@ export const SettingsDrawer: React.FC<SettingsDrawerProps> = ({
   onLockProtectedBudgetNow,
   onOpenDataVault,
   onOpenLocalAiSetup,
+  onOpenHelp,
   onOpenBudget,
   onArchiveBudget,
   onRestoreArchivedBudget,
   onRequestLockBudget,
-  onRequestUnlockBudget,
   onRequestRemoveBudgetLock,
   onOpenExportForBudget,
 }) => {
@@ -114,8 +121,16 @@ export const SettingsDrawer: React.FC<SettingsDrawerProps> = ({
   const totalBudgets = personalBudgetCount + businessBudgetCount;
   const [archiveView, setArchiveView] = useState<'active' | 'archived'>('active');
   const [securityHighlightActive, setSecurityHighlightActive] = useState(false);
+  const [highlightedSection, setHighlightedSection] =
+    useState<HelpSettingsSectionTarget | null>(null);
   const securitySectionRef = useRef<HTMLElement | null>(null);
+  const languageSectionRef = useRef<HTMLElement | null>(null);
+  const businessSectionRef = useRef<HTMLElement | null>(null);
+  const archiveSectionRef = useRef<HTMLElement | null>(null);
   const lastHandledFocusTokenRef = useRef<number>(focusSecurityToken);
+  const lastHandledSectionTokenRef = useRef<number>(
+    focusSectionRequest?.token ?? 0
+  );
 
   const activeBudgets = budgets.filter((b) => !b.archived);
   const archivedBudgets = budgets.filter((b) => Boolean(b.archived));
@@ -128,6 +143,7 @@ export const SettingsDrawer: React.FC<SettingsDrawerProps> = ({
   useEffect(() => {
     if (!isOpen) {
       setSecurityHighlightActive(false);
+      setHighlightedSection(null);
       return;
     }
     const onKeyDown = (e: KeyboardEvent) => {
@@ -142,6 +158,7 @@ export const SettingsDrawer: React.FC<SettingsDrawerProps> = ({
     if (focusSecurityToken <= lastHandledFocusTokenRef.current) return;
     lastHandledFocusTokenRef.current = focusSecurityToken;
     setSecurityHighlightActive(true);
+    setHighlightedSection('security');
 
     const timer = window.setTimeout(() => {
       const el = securitySectionRef.current;
@@ -152,6 +169,34 @@ export const SettingsDrawer: React.FC<SettingsDrawerProps> = ({
 
     return () => window.clearTimeout(timer);
   }, [isOpen, focusSecurityToken]);
+
+  useEffect(() => {
+    if (!isOpen || !focusSectionRequest) return;
+    if (focusSectionRequest.token <= lastHandledSectionTokenRef.current) return;
+    lastHandledSectionTokenRef.current = focusSectionRequest.token;
+    setHighlightedSection(focusSectionRequest.section);
+    if (focusSectionRequest.section === 'security') {
+      setSecurityHighlightActive(true);
+    }
+
+    const timer = window.setTimeout(() => {
+      const refMap: Record<
+        HelpSettingsSectionTarget,
+        React.RefObject<HTMLElement | null>
+      > = {
+        security: securitySectionRef,
+        language: languageSectionRef,
+        business: businessSectionRef,
+        archive: archiveSectionRef,
+      };
+      const el = refMap[focusSectionRequest.section].current;
+      if (!el) return;
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      el.focus({ preventScroll: true });
+    }, 120);
+
+    return () => window.clearTimeout(timer);
+  }, [isOpen, focusSectionRequest]);
 
   return (
     <AnimatePresence>
@@ -606,7 +651,15 @@ export const SettingsDrawer: React.FC<SettingsDrawerProps> = ({
               </section>
 
               {/* 2. Language & Currency */}
-              <section className="p-4 rounded-lg bg-[#FFFFFF] border border-[#E2E8F0] space-y-4">
+              <section
+                ref={languageSectionRef}
+                tabIndex={-1}
+                className={`p-4 rounded-lg bg-[#FFFFFF] border space-y-4 focus:outline-none transition-colors ${
+                  highlightedSection === 'language'
+                    ? 'border-[#94A3B8]'
+                    : 'border-[#E2E8F0]'
+                }`}
+              >
                 <div>
                   <h3 className="text-[13px] font-semibold text-[#0F172A]">
                     {da ? 'Sprog & standardvaluta' : 'Language & default currency'}
@@ -698,7 +751,15 @@ export const SettingsDrawer: React.FC<SettingsDrawerProps> = ({
               </section>
 
               {/* 2B. Optional Business Track ("Virksomhedsspor") */}
-              <section className="p-4 rounded-lg bg-[#FFFFFF] border border-[#E2E8F0] space-y-3">
+              <section
+                ref={businessSectionRef}
+                tabIndex={-1}
+                className={`p-4 rounded-lg bg-[#FFFFFF] border space-y-3 focus:outline-none transition-colors ${
+                  highlightedSection === 'business'
+                    ? 'border-[#94A3B8]'
+                    : 'border-[#E2E8F0]'
+                }`}
+              >
                 <div className="flex items-start justify-between gap-3">
                   <div className="min-w-0">
                     <div className="flex items-center gap-2">
@@ -819,7 +880,15 @@ export const SettingsDrawer: React.FC<SettingsDrawerProps> = ({
               </section>
 
               {/* 3. Budget Archive & Password Protection */}
-              <section className="p-4 rounded-lg bg-[#FFFFFF] border border-[#E2E8F0] space-y-3">
+              <section
+                ref={archiveSectionRef}
+                tabIndex={-1}
+                className={`p-4 rounded-lg bg-[#FFFFFF] border space-y-3 focus:outline-none transition-colors ${
+                  highlightedSection === 'archive'
+                    ? 'border-[#94A3B8]'
+                    : 'border-[#E2E8F0]'
+                }`}
+              >
                 <div className="flex items-start justify-between gap-2">
                   <div>
                     <div className="flex items-center gap-1.5">
@@ -1145,6 +1214,43 @@ export const SettingsDrawer: React.FC<SettingsDrawerProps> = ({
                   <ArrowRight className="w-3.5 h-3.5 text-[#64748B]" />
                 </button>
               </section>
+
+              {/* 5. Mini Help Center */}
+              {onOpenHelp && (
+                <section className="p-4 rounded-lg bg-[#FFFFFF] border border-[#E2E8F0] space-y-3">
+                  <div>
+                    <div className="flex items-center gap-1.5">
+                      <HelpCircle
+                        aria-hidden="true"
+                        className="w-3.5 h-3.5 text-[#0F172A] shrink-0"
+                      />
+                      <h3 className="text-[13px] font-semibold text-[#0F172A]">
+                        {da ? 'Hjælp' : 'Help'}
+                      </h3>
+                    </div>
+                    <p className="text-[11.5px] text-[#64748B] mt-0.5 leading-relaxed">
+                      {da
+                        ? 'Korte svar om .json-backup, 2FA, lokal AI/Ollama, domænelagring og adskilte virksomhedsbudgetter.'
+                        : 'Short answers on .json backups, 2FA, local AI/Ollama, domain storage, and separated business budgets.'}
+                    </p>
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={() => {
+                      onClose();
+                      onOpenHelp();
+                    }}
+                    className="w-full h-9 px-3 rounded-md border border-[#CBD5E1] bg-[#FFFFFF] hover:bg-[#F8FAFC] text-[12px] font-medium text-[#0F172A] flex items-center justify-between transition-colors"
+                  >
+                    <span className="inline-flex items-center gap-2">
+                      <HelpCircle className="w-3.5 h-3.5 text-[#475569]" />
+                      <span>{da ? 'Åbn Hjælp' : 'Open Help'}</span>
+                    </span>
+                    <ArrowRight className="w-3.5 h-3.5 text-[#64748B]" />
+                  </button>
+                </section>
+              )}
             </div>
 
             {/* Footer */}

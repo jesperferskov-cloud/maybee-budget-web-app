@@ -15,14 +15,6 @@ export interface DomainThemeTokens {
   hoverBg: string;
 }
 
-export function getDomainForMode(mode: BudgetMode): BudgetDomain {
-  return mode === 'personal' ? 'private' : 'business';
-}
-
-export function getModeForDomain(domain: BudgetDomain): BudgetMode {
-  return domain === 'private' ? 'personal' : 'smb';
-}
-
 export const DOMAIN_THEME: Record<BudgetMode, DomainThemeTokens> = {
   // Warm neutral / sand for Privat
   personal: {

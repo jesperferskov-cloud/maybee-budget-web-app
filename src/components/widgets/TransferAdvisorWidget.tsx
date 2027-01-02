@@ -1005,8 +1005,8 @@ export const TransferAdvisorWidget: React.FC<TransferAdvisorWidgetProps> = ({
                       : `How to recover from your starting deficit (${formattedCurrentOpening})`
                     : showZeroStartReassurance
                     ? da
-                      ? 'Sådan undgår du minus, når kontoen starter på 0,00 kr.'
-                      : 'How to avoid dipping below zero when starting at 0.00'
+                      ? `Sådan undgår du minus, når kontoen starter på ${formatMoney(0, currency, { eurRate })}`
+                      : `How to avoid dipping below zero when starting at ${formatMoney(0, currency, { eurRate })}`
                     : usePlainLabels
                     ? da
                       ? 'To enkle måder at holde kontoen i plus hele året'
@@ -1284,21 +1284,21 @@ export const TransferAdvisorWidget: React.FC<TransferAdvisorWidgetProps> = ({
                     ) : recommendedOpeningDkk > 0 ? (
                       da ? (
                         <>
-                          Når kontoen starter på 0,00 kr., kan store regninger eller kvartalsbetalinger
+                          Når kontoen starter på {formatMoney(0, currency, { eurRate })}, kan store regninger eller kvartalsbetalinger
                           (f.eks. i <strong className="font-medium text-[#0F172A]">{zeroDipMonthName}</strong>) give et dyk.
                           Et engangsbeløb på kontoen fra start forhindrer minus, før regningerne rammer.
                         </>
                       ) : (
                         <>
-                          Starting from 0.00 can cause a dip when large bills or quarterly payments hit
+                          Starting from {formatMoney(0, currency, { eurRate })} can cause a dip when large bills or quarterly payments hit
                           (like in <strong className="font-medium text-[#0F172A]">{zeroDipMonthName}</strong>).
                           Adding a one-time starting amount prevents the dip before it happens.
                         </>
                       )
                     ) : da ? (
-                      'Din konto går ikke i minus i løbet af året — 0,00 kr. i startsaldo er allerede nok.'
+                      `Din konto går ikke i minus i løbet af året — ${formatMoney(0, currency, { eurRate })} i startsaldo er allerede nok.`
                     ) : (
-                      'Your account never dips below zero across the year — a 0.00 starting balance is already enough.'
+                      `Your account never dips below zero across the year — a ${formatMoney(0, currency, { eurRate })} starting balance is already enough.`
                     )}
                   </p>
                 </div>

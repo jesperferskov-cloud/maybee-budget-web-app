@@ -853,10 +853,6 @@ export function tryParseCsvDate(raw: string | undefined): string | null {
   return null;
 }
 
-export function normalizeCsvDate(raw: string, fallbackIso?: string): string {
-  return tryParseCsvDate(raw) ?? fallbackIso ?? new Date().toISOString().slice(0, 10);
-}
-
 /**
  * Detects summary / total / KPI / balance rows in budget spreadsheets so they are
  * automatically unchecked and never double-counted as transactions.

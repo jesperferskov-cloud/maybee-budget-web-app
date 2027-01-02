@@ -1446,11 +1446,11 @@ export const LocalAnalystDrawer: React.FC<LocalAnalystDrawerProps> = ({
                   <p className="leading-relaxed">
                     {da
                       ? vatEnabled
-                        ? 'Spørg f.eks. hvordan du kan spare 2.000 kr./md., tjekke likviditet ved termin og 30-12 eller afstemme moms- og skattereserven. Budgetassistenten regner direkte på dine faktiske tal lokalt og viser effekten, før noget ændres.'
-                        : 'Spørg f.eks. hvordan du kan spare 2.000 kr./md. eller tjekke likviditet ved termin og 30-12. Budgetassistenten regner direkte på dine faktiske tal lokalt og viser effekten, før noget ændres.'
+                        ? `Spørg f.eks. hvordan du kan spare ${currency === 'DKK' ? '2.000 kr.' : '€250'}/md., tjekke likviditet ved termin og 30-12 eller afstemme moms- og skattereserven. Budgetassistenten regner direkte på dine faktiske tal lokalt og viser effekten, før noget ændres.`
+                        : `Spørg f.eks. hvordan du kan spare ${currency === 'DKK' ? '2.000 kr.' : '€250'}/md. eller tjekke likviditet ved termin og 30-12. Budgetassistenten regner direkte på dine faktiske tal lokalt og viser effekten, før noget ændres.`
                       : vatEnabled
-                      ? 'Explore questions like saving 2,000 kr./mo, checking quarter-end / Dec 30 liquidity, or reviewing VAT and tax provisions. Everything runs locally on your actual numbers with a live simulation preview before any change is applied.'
-                      : 'Explore questions like saving 2,000 kr./mo or checking quarter-end / Dec 30 liquidity. Everything runs locally on your actual numbers with a live simulation preview before any change is applied.'}
+                      ? `Explore questions like saving ${currency === 'DKK' ? '2,000 kr.' : '€250'}/mo, checking quarter-end / Dec 30 liquidity, or reviewing VAT and tax provisions. Everything runs locally on your actual numbers with a live simulation preview before any change is applied.`
+                      : `Explore questions like saving ${currency === 'DKK' ? '2,000 kr.' : '€250'}/mo or checking quarter-end / Dec 30 liquidity. Everything runs locally on your actual numbers with a live simulation preview before any change is applied.`}
                   </p>
                 </div>
               )}
@@ -2106,8 +2106,8 @@ export const LocalAnalystDrawer: React.FC<LocalAnalystDrawerProps> = ({
                   disabled={isAnalyzing}
                   placeholder={
                     da
-                      ? 'Skriv et spørgsmål eller sparemål (f.eks. "Spar 3.500 kr./md.")...'
-                      : 'Ask a budget question or savings goal (e.g. "Save 3,500 kr./mo")...'
+                      ? `Skriv et spørgsmål eller sparemål (f.eks. "Spar ${currency === 'DKK' ? '3.500 kr.' : '€450'}/md.")...`
+                      : `Ask a budget question or savings goal (e.g. "Save ${currency === 'DKK' ? '3,500 kr.' : '€450'}/mo")...`
                   }
                   className="flex-1 min-w-0 min-h-[36px] max-h-36 py-2 px-3 rounded-md bg-[#F8FAFC] border border-[#CBD5E1] text-[12px] leading-[1.45] text-[#0F172A] placeholder:text-[#94A3B8] resize-none overflow-y-auto focus:bg-[#FFFFFF] focus:outline-none focus:border-[#4338CA]"
                 />

@@ -923,7 +923,9 @@ export const BudgetFormModal: React.FC<BudgetFormModalProps> = ({
                   <div className="flex items-center gap-1.5 text-[12.5px] font-semibold text-[#111C28]">
                     <Layers className="w-3.5 h-3.5 text-[#172A3A]" />
                     <span>
-                      {da ? 'Manuel opstart (0,00 kr.)' : 'Manual setup (0.00)'}
+                      {da
+                        ? `Manuel opstart (${formatMoney(0, currency, { eurRate })})`
+                        : `Manual setup (${formatMoney(0, currency, { eurRate })})`}
                     </span>
                   </div>
                   <div className="text-[11px] text-[#64748B] mt-0.5 leading-snug">

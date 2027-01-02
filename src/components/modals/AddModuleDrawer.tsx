@@ -23,9 +23,6 @@ interface AddModuleDrawerProps {
   language: LanguageCode;
   currency: CurrencyCode;
   eurRate: number;
-  isExperiencedUser: boolean;
-  onUnlockExperiencedMode: () => void;
-  onSwitchToBusiness?: () => void;
   onClose: () => void;
   onToggleBuiltInModule: (moduleId: BuiltInModuleId) => void;
   onApplyBlockPreset?: (moduleIds: BuiltInModuleId[], presetId?: string) => void;

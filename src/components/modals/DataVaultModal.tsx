@@ -19,6 +19,7 @@ import {
 import { LanguageCode, LedgerState, WorkspaceDataset } from '../../types/budget';
 import { exportWorkspaceToCsv } from '../../utils/csv';
 import { DOMAIN_THEME } from '../../utils/domainTheme';
+import { formatMoney } from '../../utils/format';
 import { getModeLabel } from '../../utils/i18n';
 import {
   getBudgetPartition,
@@ -1150,8 +1151,8 @@ export const DataVaultModal: React.FC<DataVaultModalProps> = ({
               </h3>
               <p className="text-[12px] text-[#64748B] mt-0.5">
                 {da
-                  ? 'Nulstil det aktive budget til 0,00 kr., eller slet lokale data for et enkelt område eller hele browseren.'
-                  : 'Reset the active budget back to 0.00, or clear local data for one partition or the entire browser.'}
+                  ? `Nulstil det aktive budget til ${formatMoney(0, fullState.currency, { eurRate: fullState.eurRate })}, eller slet lokale data for et enkelt område eller hele browseren.`
+                  : `Reset the active budget back to ${formatMoney(0, fullState.currency, { eurRate: fullState.eurRate })}, or clear local data for one partition or the entire browser.`}
               </p>
             </div>
 
@@ -1164,8 +1165,8 @@ export const DataVaultModal: React.FC<DataVaultModalProps> = ({
                   </div>
                   <div className="text-[11px] text-[#64748B] mt-0.5">
                     {da
-                      ? 'Sætter alle beløb, posteringer og mål i dette budget tilbage til 0,00 kr. Beholder navn og opsætning.'
-                      : 'Zeroes all amounts, entries, and goals in this budget back to 0.00 while preserving name and layout.'}
+                      ? `Sætter alle beløb, posteringer og mål i dette budget tilbage til ${formatMoney(0, fullState.currency, { eurRate: fullState.eurRate })}. Beholder navn og opsætning.`
+                      : `Zeroes all amounts, entries, and goals in this budget back to ${formatMoney(0, fullState.currency, { eurRate: fullState.eurRate })} while preserving name and layout.`}
                   </div>
                 </div>
 

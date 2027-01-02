@@ -197,8 +197,8 @@ export const AmbientAssistantStrip: React.FC<AmbientAssistantStripProps> = ({
               }
               placeholder={
                 da
-                  ? 'Spørg f.eks. "Hvad hvis jeg vil spare 2.000 kr./md.?"'
-                  : 'Ask e.g. "What if I want to save 2,000 kr./mo?"'
+                  ? `Spørg f.eks. "Hvad hvis jeg vil spare ${currency === 'DKK' ? '2.000 kr.' : '€250'}/md.?"`
+                  : `Ask e.g. "What if I want to save ${currency === 'DKK' ? '2,000 kr.' : '€250'}/mo?"`
               }
               className="flex-1 h-8 px-3 rounded-md bg-[#F8FAFC] border border-[#CBD5E1] text-[12px] text-[#0F172A] placeholder:text-[#94A3B8] focus:bg-[#FFFFFF] focus:outline-none focus:border-[#3A4C86]"
             />

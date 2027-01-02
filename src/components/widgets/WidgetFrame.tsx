@@ -31,7 +31,7 @@ interface WidgetFrameProps {
   children: React.ReactNode;
 }
 
-export function getColSpanClass(span: GridSpan, forceFullWidth = false): string {
+function getColSpanClass(span: GridSpan, forceFullWidth = false): string {
   if (forceFullWidth) return 'col-span-12';
   switch (span) {
     case 4:

@@ -808,11 +808,6 @@ export const CURRENT_ASSET_STARTUP_CATEGORIES: StartupCostCategory[] = [
   'other',
 ];
 
-export const ALL_STARTUP_CATEGORIES: StartupCostCategory[] = [
-  ...FIXED_ASSET_STARTUP_CATEGORIES,
-  ...CURRENT_ASSET_STARTUP_CATEGORIES,
-];
-
 export function getStartupCategoryGroup(
   cat: StartupCostCategory
 ): 'fixed_assets' | 'current_assets' {

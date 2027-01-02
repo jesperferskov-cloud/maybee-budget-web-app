@@ -8,6 +8,7 @@ import {
   Copy,
   FileDown,
   HardDrive,
+  HelpCircle,
   Layers,
   LayoutGrid,
   Lock,
@@ -45,6 +46,10 @@ import {
   SecurityModalAction,
   SecuritySetupModal,
 } from './components/modals/SecuritySetupModal';
+import {
+  HelpCenterDrawer,
+  HelpSettingsSectionTarget,
+} from './components/modals/HelpCenterDrawer';
 import { SettingsDrawer } from './components/modals/SettingsDrawer';
 import { AnnualMatrixWidget } from './components/widgets/AnnualMatrixWidget';
 import { ApArSummaryWidget } from './components/widgets/ApArSummaryWidget';
@@ -207,7 +212,12 @@ export default function App() {
   const [addModuleOpen, setAddModuleOpen] = useState(false);
   const [vaultOpen, setVaultOpen] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
+  const [helpOpen, setHelpOpen] = useState(false);
   const [securityFocusToken, setSecurityFocusToken] = useState(0);
+  const [settingsFocusRequest, setSettingsFocusRequest] = useState<{
+    section: HelpSettingsSectionTarget;
+    token: number;
+  } | null>(null);
   const [analystOpen, setAnalystOpen] = useState(false);
   const [isWorkspaceHeaderCompact, setIsWorkspaceHeaderCompact] = useState(false);
   const [analystSettingsTrigger, setAnalystSettingsTrigger] = useState(0);
@@ -491,6 +501,7 @@ export default function App() {
   // Clears transient UI drawers, modals, and decrypted in-memory snapshots upon locking
   const clearTransientSessionState = () => {
     setSettingsOpen(false);
+    setHelpOpen(false);
     setVaultOpen(false);
     setExportModal({ open: false });
     setAnalystOpen(false);
@@ -844,6 +855,17 @@ export default function App() {
   const handleOpenSecuritySettings = () => {
     setSettingsOpen(true);
     setSecurityFocusToken((n) => n + 1);
+  };
+
+  const handleOpenSettingsSection = (section: HelpSettingsSectionTarget) => {
+    setSettingsOpen(true);
+    if (section === 'security') {
+      setSecurityFocusToken((n) => n + 1);
+    }
+    setSettingsFocusRequest((prev) => ({
+      section,
+      token: (prev?.token ?? 0) + 1,
+    }));
   };
 
   const handleLockAppNow = () => {
@@ -3992,7 +4014,6 @@ export default function App() {
             <CashflowChartWidget
               workspace={activeWorkspace}
               language={lang}
-              metrics={metrics}
               currency={state.currency}
               eurRate={state.eurRate}
             />
@@ -4954,6 +4975,21 @@ export default function App() {
                         </button>
                       </>
                     )}
+
+                    <span aria-hidden="true" className="text-[#CBD5E1] text-[11px]">
+                      ·
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => setHelpOpen(true)}
+                      className="inline-flex items-center gap-1 text-[11.5px] font-medium text-[#526273] hover:text-[#111C28] underline-offset-2 hover:underline transition-colors whitespace-nowrap"
+                    >
+                      <HelpCircle
+                        aria-hidden="true"
+                        className="w-3 h-3 text-[#64748B] shrink-0"
+                      />
+                      <span>{da ? 'Hjælp' : 'Help'}</span>
+                    </button>
                   </div>
 
                   <div className="flex flex-wrap items-center gap-2 shrink-0">
@@ -5292,6 +5328,20 @@ export default function App() {
               <span aria-hidden="true" className="text-[#CBD5E1]">
                 ·
               </span>
+              <button
+                type="button"
+                onClick={() => setHelpOpen(true)}
+                className="inline-flex items-center gap-1 font-medium text-[#475569] hover:text-[#0F172A] underline-offset-2 hover:underline transition-colors whitespace-nowrap"
+              >
+                <HelpCircle
+                  aria-hidden="true"
+                  className="w-3 h-3 text-[#64748B] shrink-0"
+                />
+                <span>{da ? 'Hjælp' : 'Help'}</span>
+              </button>
+              <span aria-hidden="true" className="text-[#CBD5E1]">
+                ·
+              </span>
               <span
                 title={BUILD_TIMESTAMP ? `Build: ${BUILD_TIMESTAMP}` : BUILD_LABEL}
                 data-build-version={BUILD_LABEL}
@@ -5369,10 +5419,6 @@ export default function App() {
             language={lang}
             currency={state.currency}
             eurRate={state.eurRate}
-            isExperiencedUser={learningProgress.isExperiencedMode}
-            onUnlockExperiencedMode={() =>
-              handleChangeExperienceLevel('experienced')
-            }
             onClose={() => setAddModuleOpen(false)}
             onToggleBuiltInModule={handleToggleBuiltInModule}
             onApplyBlockPreset={handleApplyBlockPreset}
@@ -5401,6 +5447,7 @@ export default function App() {
           securityConfig={securityConfig}
           protectedSessionIds={protectedSessionIds}
           focusSecurityToken={securityFocusToken}
+          focusSectionRequest={settingsFocusRequest}
           onClose={() => setSettingsOpen(false)}
           onChangeLanguage={handleLanguageChange}
           onChangeCurrency={handleCurrencyChange}
@@ -5423,15 +5470,59 @@ export default function App() {
               setAnalystOpen(true);
             }
           }}
+          onOpenHelp={() => setHelpOpen(true)}
           onOpenBudget={handleOpenBudget}
           onArchiveBudget={handleArchiveBudget}
           onRestoreArchivedBudget={handleRestoreArchivedBudget}
           onRequestLockBudget={handleRequestLockBudget}
-          onRequestUnlockBudget={handleRequestUnlockBudget}
           onRequestRemoveBudgetLock={handleRequestRemoveBudgetLock}
           onOpenExportForBudget={(budgetId) =>
             setExportModal({ open: true, budgetId })
           }
+        />
+
+        <HelpCenterDrawer
+          isOpen={helpOpen}
+          language={lang}
+          hasAnyBudget={state.budgets.length > 0}
+          hasActiveUnlockedBudget={Boolean(
+            activeWorkspace && !isBudgetLocked(activeWorkspace)
+          )}
+          isOverviewView={
+            state.activeView === 'overview' ||
+            !activeWorkspace ||
+            isBudgetLocked(activeWorkspace)
+          }
+          onClose={() => setHelpOpen(false)}
+          onOpenSecuritySettings={handleOpenSecuritySettings}
+          onOpenSettingsSection={handleOpenSettingsSection}
+          onOpenDataVault={() => {
+            flushPendingSave();
+            setVaultOpen(true);
+          }}
+          onOpenExport={() =>
+            setExportModal({
+              open: true,
+              budgetId: activeWorkspace?.id ?? state.budgets[0]?.id,
+            })
+          }
+          onOpenLocalAiSetup={() => {
+            if (activeWorkspace && !isBudgetLocked(activeWorkspace)) {
+              setAnalystSettingsTrigger((n) => n + 1);
+              setAnalystOpen(true);
+            }
+          }}
+          onOpenImportCsv={() => {
+            if (activeWorkspace && !isBudgetLocked(activeWorkspace)) {
+              setImportOpen(true);
+            }
+          }}
+          onOpenAddModule={() => {
+            if (activeWorkspace && !isBudgetLocked(activeWorkspace)) {
+              setAddModuleOpen(true);
+            }
+          }}
+          onGoToOverview={() => handleSelectView('overview')}
         />
 
         <SecuritySetupModal

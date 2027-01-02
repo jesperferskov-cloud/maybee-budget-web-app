@@ -5,7 +5,6 @@ import {
   computeWorkspaceAnnualSummary,
   getDefaultAnnualBasis,
 } from '../../utils/annualCalculations';
-import { DerivedMetrics } from '../../utils/calculations';
 import { formatMoney } from '../../utils/format';
 import {
   getMonthFullNames,
@@ -16,7 +15,6 @@ import {
 interface CashflowChartWidgetProps {
   workspace: WorkspaceDataset;
   language?: LanguageCode;
-  metrics: DerivedMetrics;
   currency: CurrencyCode;
   eurRate: number;
 }

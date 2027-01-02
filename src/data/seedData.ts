@@ -663,5 +663,3 @@ export function createEmptyLedgerState(
     testModeActive: false,
   };
 }
-
-export const INITIAL_LEDGER_STATE: LedgerState = createEmptyLedgerState('da', 'DKK');

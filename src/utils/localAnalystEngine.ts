@@ -141,6 +141,7 @@ export function getAmbientStarterPrompts(
 
   // Empty budget: calm, beginner-friendly prompts
   if (!hasAnyBudgetData) {
+    const emptySaveAmt = currency === 'DKK' ? (da ? '1.500 kr.' : '1,500 kr.') : '€200';
     if (da) {
       return [
         {
@@ -151,7 +152,7 @@ export function getAmbientStarterPrompts(
         {
           id: 'ambient-start-save',
           label: 'Planlæg opsparingsmål',
-          prompt: 'Jeg vil spare 1.500 kr. om måneden — hvordan planlægger jeg det bedst?',
+          prompt: `Jeg vil spare ${emptySaveAmt} om måneden — hvordan planlægger jeg det bedst?`,
         },
         {
           id: 'ambient-start-health',
@@ -169,7 +170,7 @@ export function getAmbientStarterPrompts(
       {
         id: 'ambient-start-save',
         label: 'Plan a savings goal',
-        prompt: 'I want to save 1,500 per month — how should I plan for it?',
+        prompt: `I want to save ${emptySaveAmt} per month — how should I plan for it?`,
       },
       {
         id: 'ambient-start-health',
@@ -378,71 +379,6 @@ export function getAmbientStarterPrompts(
   }
 
   return prompts.slice(0, 3);
-}
-
-export function getQuickPrompts(
-  lang: LanguageCode,
-  vatEnabled = true
-): QuickPromptItem[] {
-  if (lang === 'da') {
-    const prompts: QuickPromptItem[] = [
-      {
-        id: 'save-2000',
-        label: 'Spar 2.000 kr./md.',
-        prompt: 'Jeg vil spare 2.000 kr. om måneden — hvor kan jeg finde pengene?',
-      },
-      {
-        id: 'top-drains',
-        label: 'Største udgiftsposter',
-        prompt: 'Hvilke udgiftsposter trækker mest på min månedlige saldo?',
-      },
-    ];
-    if (vatEnabled) {
-      prompts.push({
-        id: 'vat-tax-audit',
-        label: 'Tjek moms & skattereserve',
-        prompt:
-          'Er min moms- og skattereserve realistisk ud fra mine indtægter og udgifter?',
-      });
-    } else {
-      prompts.push({
-        id: 'buffer-check',
-        label: 'Sæsonudsving & buffer',
-        prompt:
-          'Hvor meget skal jeg sætte til side hver måned for at undgå minus ved kommende spidsudgifter?',
-      });
-    }
-    return prompts;
-  }
-
-  const promptsEn: QuickPromptItem[] = [
-    {
-      id: 'save-2000',
-      label: 'Save 2,000 kr./mo',
-      prompt: 'I want to save 2,000 kr. per month — where can I find the money?',
-    },
-    {
-      id: 'top-drains',
-      label: 'Largest expense drains',
-      prompt: 'Which expense items drain my monthly balance the most?',
-    },
-  ];
-  if (vatEnabled) {
-    promptsEn.push({
-      id: 'vat-tax-audit',
-      label: 'Audit VAT & tax reserve',
-      prompt:
-        'Is my Danish VAT and tax reserve realistic based on my income and expenses?',
-    });
-  } else {
-    promptsEn.push({
-      id: 'buffer-check',
-      label: 'Upcoming spikes & buffer',
-      prompt:
-        'How much should I set aside monthly to stay balanced through upcoming seasonal expenses?',
-    });
-  }
-  return promptsEn;
 }
 
 // Keywords for classifying how flexible/discretionary an expense item is
